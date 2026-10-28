@@ -10,7 +10,7 @@
 | Primary keyword | risk-based code review |
 | Secondary keywords used | auto-merge AI pull requests, pull request risk score, can AI approve pull requests (an H3), branch protection for AI agents (an H3), merge policy |
 | Length | 3,789 words in the body, 355 in the FAQ (validator count; tables are about a third of the body). Shows as a 16 min read |
-| Author / reviewer | Gaurav Passi / Shanker Dhand (cluster A) |
+| Author | Saswata Sengupta, Upcore Technologies (bylines decided 2026-10-28; no separate reviewer) |
 | Drafted | 2026-10-28, AI-assisted |
 
 ## What the top results miss, and how this article fills it
@@ -53,7 +53,7 @@ Not used on purpose: a widely quoted "58% of PRs merge without human review" Ver
 
 Illustrative numbers (labeled as such on the page): every rubric point value, the 200/400 line bands, the 90-day incident window, the 0-20 / 21-50 / 51+ bands, the worked-example scores, "a few hundred pull requests" in the loosening rule.
 
-## Questions for the author (Gaurav)
+## Questions for the author (Saswata; forward to whoever ran the pilots)
 
 From the backlog item:
 1. What starting merge thresholds did we use in pilots, and which factors carried the most weight? (Without an answer every number stays "illustrative".)
@@ -68,12 +68,12 @@ Also:
 
 ## Things I was unsure about
 
-- **Length.** 3,789 body words is above WRITER.md's typical 1,500-2,500 for learn. About a third is tables (rubric, bands, two settings tables, CODEOWNERS, decision log). Candidates to cut if Shanker wants it shorter: the GitLab table (could become 4 bullets), the "Mistakes to avoid" list (partly recaps earlier sections), the third worked example.
+- **Length.** 3,789 body words is above WRITER.md's typical 1,500-2,500 for learn. About a third is tables (rubric, bands, two settings tables, CODEOWNERS, decision log). Candidates to cut if you want it shorter: the GitLab table (could become 4 bullets), the "Mistakes to avoid" list (partly recaps earlier sections), the third worked example.
 - **Code-owner review with 0 required approvals (GitHub Pattern A).** GitHub's docs describe "Require review from Code Owners" as an independent option; I did not test a live repo with 0 required approvals plus code-owner review. Worth a 5-minute check on a scratch repo before publishing.
-- **GitLab risk gate.** A pipeline job that blocks until an approval exists has to be re-run when approvals change; the article says so but doesn't say how (webhook or manual retry). Fine for a guide, but Shanker may want to name the mechanism Upcore uses.
+- **GitLab risk gate.** A pipeline job that blocks until an approval exists has to be re-run when approvals change; the article says so but doesn't say how (webhook or manual retry). Fine for a guide, but It may be worth naming the mechanism Upcore uses.
 - **Wiring.** Cluster A has no JSON articles with a related list (its three pages are Python builders without one), so the article was added to `/insights/human-in-the-loop` related (cluster E, replacing the manufacturing playbook) and to the `/ai-native-engineering` Further reading list in `reading.py` (second of four). The pillar `/learn/what-is-ai-native-engineering` does not link to it; a link from its "Risk-scored merging" building block (in `build_guide.py`) would be the strongest internal link, but WRITER.md doesn't cover editing Python builders for a new article, so I left it for you to decide.
 - **Link targets N02 and N09** (`link_to` in the backlog) are not published yet, so the article doesn't link to them. Add links when they go live.
-- **Disclosure line (fixed).** The generator now says "Drafted with AI assistance. Reviewed by Shanker Dhand before publication." instead of claiming an approval that had not happened yet.
+- **Disclosure line.** The page says "Drafted with AI assistance. Reviewed by Saswata Sengupta before publication."; publishing only happens after Saswata approves it.
 
 ## Approval checklist
 
@@ -82,7 +82,7 @@ Also:
 3. [ ] No keyword overlap with an existing URL (grep of content/*.json and builders: "risk-scored merge" appears as a feature on service pages, no page targets "risk-based code review")
 4. [ ] The original asset is present (rubric, hard stops, bands, worked examples, two wiring patterns, GitHub/CODEOWNERS/GitLab settings, decision-log schema)
 5. [ ] Links resolve (validator: all internal links resolve; all 23 external links, every one also listed in `sources`, returned 200 on 2026-10-28)
-6. [ ] Author and reviewer set (gaurav-passi / shanker-dhand)
+6. [ ] Author set (saswata-sengupta)
 7. [ ] Dates set (published 2026-10-28, reset at publish; updated empty)
 8. [ ] The CTA matches the persona (VP Engineering/CTO; booking CTA from the library template; aside links /ai-native-engineering)
 9. [ ] It reads like a practitioner wrote it

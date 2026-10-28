@@ -72,7 +72,7 @@
     {
       "id": "N01",
       "type": "new",
-      "status": "queued",
+      "status": "drafting",
       "queue": 1,
       "week": 1,
       "score": 25,

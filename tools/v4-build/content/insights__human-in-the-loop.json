@@ -14,10 +14,10 @@
    "Four criteria for a first agent that succeeds: high volume, a clear metric, low error cost and a human in the loop."
   ],
   [
-   "/insights/manufacturing-ai-quality-control",
-   "Playbook",
-   "Why Manufacturing Teams Catch Defects Too Late",
-   "How an AI quality control agent finds defect patterns across shifts and lines while parts are still in-house."
+   "/learn/risk-based-merge-ai-pull-requests",
+   "Guide",
+   "Risk-Based Code Review for AI Pull Requests",
+   "The same oversight question in software delivery: which AI-written changes merge on their own, and which wait for a person."
   ],
   [
    "/learn/how-ai-agents-work",

@@ -33,6 +33,8 @@ ARTICLES = {
         'What building the process yourself involves, when that is the right call and where an outside team saves time.'],
     '/learn/how-to-review-ai-generated-code': ['Guide', 'How to review AI-generated code',
         'How AI-written pull requests fail, what to automate first, and a review checklist for each level of risk.'],
+    '/learn/risk-based-merge-ai-pull-requests': ['Guide', 'Risk-based code review for AI pull requests',
+        'A scoring rubric, merge limits you loosen on evidence, GitHub and GitLab settings, and a decision log.'],
     # Governance
     '/learn/ai-data-governance': ['Guide', 'AI Data Governance: Enterprise Checklist',
         'Data residency, access controls, audit logging and incident response, plus the questions every AI vendor must answer.'],
@@ -81,7 +83,7 @@ FURTHER_READING = {
              '/compare/ai-native-engineering-vs-ai-coding-tools', '/compare/upcore-vs-building-in-house'],
     # Services
     'aine': ['/learn/what-is-ai-native-engineering', '/learn/how-to-review-ai-generated-code',
-             '/compare/ai-native-engineering-vs-ai-coding-tools', '/compare/upcore-vs-building-in-house'],
+             '/learn/risk-based-merge-ai-pull-requests', '/compare/ai-native-engineering-vs-ai-coding-tools'],
     'gov': ['/learn/ai-data-governance', '/learn/hipaa-compliant-ai', '/learn/how-to-review-ai-generated-code',
             '/insights/human-in-the-loop'],
     'bpa': ['/learn/ai-workforce-platform', '/insights/choosing-first-ai-agent', '/insights/human-in-the-loop',

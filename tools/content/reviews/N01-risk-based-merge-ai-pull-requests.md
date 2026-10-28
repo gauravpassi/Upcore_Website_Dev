@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Preview | https://upcore-website-nydmp1src-gauravpassis-projects.vercel.app/learn/risk-based-merge-ai-pull-requests (behind Vercel Authentication: log in to the gauravpassis-projects team to view) |
-| Branch | `content/risk-based-merge-ai-pull-requests` (cut from `seo/foundation` for the pilot, not `origin/main`) |
+| Preview | https://upcore-website-12jbvwf4j-gauravpassis-projects.vercel.app/learn/risk-based-merge-ai-pull-requests (behind Vercel Authentication: log in to the gauravpassis-projects team to view) |
+| Branch | `content/risk-based-merge-ai-pull-requests` (cut from `seo/foundation` for the pilot, not `origin/main`; rebased onto the fixed batch on 2026-10-28) |
 | Final URL | https://www.upcoretech.com/learn/risk-based-merge-ai-pull-requests |
 | Title | Risk-Based Code Review: When AI PRs Can Auto-Merge \| Upcore (59 characters) |
 | Meta | Risk-based code review for AI-written pull requests: a scoring rubric, merge limits you loosen on evidence, GitHub and GitLab settings and a decision log. (154 characters) |
@@ -73,7 +73,7 @@ Also:
 - **GitLab risk gate.** A pipeline job that blocks until an approval exists has to be re-run when approvals change; the article says so but doesn't say how (webhook or manual retry). Fine for a guide, but Shanker may want to name the mechanism Upcore uses.
 - **Wiring.** Cluster A has no JSON articles with a related list (its three pages are Python builders without one), so the article was added to `/insights/human-in-the-loop` related (cluster E, replacing the manufacturing playbook) and to the `/ai-native-engineering` Further reading list in `reading.py` (second of four). The pillar `/learn/what-is-ai-native-engineering` does not link to it; a link from its "Risk-scored merging" building block (in `build_guide.py`) would be the strongest internal link, but WRITER.md doesn't cover editing Python builders for a new article, so I left it for you to decide.
 - **Link targets N02 and N09** (`link_to` in the backlog) are not published yet, so the article doesn't link to them. Add links when they go live.
-- **Disclosure line.** The byline already says "reviewed and approved by Shanker Dhand" on the preview, before he has reviewed it. That is the generator's fixed wording.
+- **Disclosure line (fixed).** The generator now says "Drafted with AI assistance. Reviewed by Shanker Dhand before publication." instead of claiming an approval that had not happened yet.
 
 ## Approval checklist
 

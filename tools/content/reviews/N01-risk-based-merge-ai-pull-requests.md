@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Preview | https://upcore-website-12jbvwf4j-gauravpassis-projects.vercel.app/learn/risk-based-merge-ai-pull-requests (behind Vercel Authentication: log in to the gauravpassis-projects team to view) |
+| Preview | https://upcore-website-ahkfy0gys-gauravpassis-projects.vercel.app/learn/risk-based-merge-ai-pull-requests (behind Vercel Authentication: log in to the gauravpassis-projects team to view) |
 | Branch | `content/risk-based-merge-ai-pull-requests` (cut from `seo/foundation` for the pilot, not `origin/main`; rebased onto the fixed batch on 2026-10-28) |
 | Final URL | https://www.upcoretech.com/learn/risk-based-merge-ai-pull-requests |
 | Title | Risk-Based Code Review: When AI PRs Can Auto-Merge \| Upcore (59 characters) |

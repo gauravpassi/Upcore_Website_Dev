@@ -20,7 +20,7 @@ import os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import chrome as C
 
-FONTS = '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />'
+FONTS = C.FONTS  # self-hosted Geist (fonts/), same as the generated pages
 HEAD = {'full': FONTS + '\n<link rel="stylesheet" href="/css/upcore-v4.css?v={V}" />\n<link rel="stylesheet" href="/css/upcore-v5.css?v={V}" />',
         'chrome': FONTS + '\n<link rel="stylesheet" href="/css/upcore-chrome.css?v={V}" />'}
 JS = '<script src="/js/upcore-v4.js?v={V}" defer></script>\n<script src="/js/upcore-v5.js?v={V}" defer></script>'

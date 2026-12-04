@@ -112,50 +112,6 @@
   /* ------------------------------------------------------------ open-grid icon draw (controls) */
   $$('.flow-main .ctrl').forEach(function (c) { onView(c, function () { c.classList.add('is-in'); }); });
 
-  /* ------------------------------------------------------------ pipeline scrollytelling */
-  $$('.sec--pipe').forEach(function (sec) {
-    var pipe = $('.pipe', sec), count = $('.pipe-count b', sec), label = $('.pipe-count em', sec);
-    var stages = $$('.pipe-stage', sec);
-    if (!pipe || !stages.length || !hasIO) return;
-    var cur = -1;
-    var set = function (i) {
-      if (i === cur) return; cur = i;
-      pipe.classList.add('has-cur');
-      stages.forEach(function (s, j) { s.classList.toggle('is-cur', j === i); });
-      if (count) { count.textContent = (i + 1 < 10 ? '0' : '') + (i + 1); count.classList.remove('tick'); void count.offsetWidth; if (!reduce) count.classList.add('tick'); }
-      if (label) { var h = $('h3', stages[i]); label.textContent = h ? h.textContent.replace(/^Stage \d+:\s*/, '') : ''; }
-    };
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) set(stages.indexOf(e.target)); });
-    }, { rootMargin: '-46% 0px -50% 0px' });
-    stages.forEach(function (s) { io.observe(s); });
-  });
-
-  /* ------------------------------------------------------------ quote carousel */
-  $$('[data-quotes]').forEach(function (qc) {
-    var items = $$('.qc-item', qc), dots = $$('.qc-dot', qc), i = 0, timer = 0, held = false, off = false, DUR = 8000;
-    if (items.length < 2) { $('.qc-nav', qc) && ($('.qc-nav', qc).hidden = true); return; }
-    qc.style.setProperty('--qc-dur', DUR / 1000 + 's');
-    var show = function (n) {
-      i = (n + items.length) % items.length;
-      items.forEach(function (it, j) { it.classList.toggle('is-on', j === i); });
-      dots.forEach(function (d, j) { d.classList.remove('is-on'); d.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-      void qc.offsetWidth;
-      if (dots[i]) dots[i].classList.add('is-on');
-      schedule();
-    };
-    var schedule = function () { clearTimeout(timer); if (reduce || held || off) return; timer = setTimeout(function () { show(i + 1); }, DUR); };
-    if (reduce) qc.classList.add('no-auto');
-    dots.forEach(function (d, j) { d.addEventListener('click', function () { show(j); }); });
-    var hold = function (v) { held = v; qc.classList.toggle('is-held', v); if (!v) show(i); else clearTimeout(timer); };
-    qc.addEventListener('mouseenter', function () { hold(true); });
-    qc.addEventListener('mouseleave', function () { hold(false); });
-    qc.addEventListener('focusin', function () { hold(true); });
-    qc.addEventListener('focusout', function (e) { if (!qc.contains(e.relatedTarget)) hold(false); });
-    if (hasIO) new IntersectionObserver(function (es) { es.forEach(function (e) { off = !e.isIntersecting; if (off) clearTimeout(timer); else schedule(); }); }).observe(qc);
-    show(0);
-  });
-
   /* ------------------------------------------------------------ marquees + cta lines: pause off-screen */
   $$('[data-marquee]').forEach(offWatch);
   $$('.cta-band').forEach(offWatch);
@@ -375,7 +331,7 @@
     }, { passive: true });
   });
 
-  /* ------------------------------------------------------------ AI-Native Engineering: nine-stage explorer (tabs on desktop, list on phones) */
+  /* ------------------------------------------------------------ tabbed explorer (Security: compliance frameworks; tabs on desktop, list on phones) */
   $$('[data-stages]').forEach(function (stx) {
     var tabs = $$('.stx-tab', stx), panels = $$('.stx-panel', stx), rail = $('.stx-rail', stx), cur = 0;
     var mq = matchMedia('(max-width: 900px)');

@@ -3,7 +3,7 @@ Cinematic scroll scenes in the deck's language, alternating dark and light:
 hero (live feature run) -> the problem -> research -> three ways to build -> four layers -> rules ->
 the 11 steps (pinned) + try a gate -> hooks -> security -> documentation -> proof + client results ->
 lanes (planned) -> the pilot -> FAQ -> further reading -> CTA.
-Styles: css/upcore-kit.css. Motion: js/upcore-kit.js (GSAP + ScrollTrigger from cdnjs, loaded only here).
+Styles: css/upcore-kit.css. Motion: js/upcore-kit.js (GSAP + ScrollTrigger, self-hosted in js/vendor/, loaded only here).
 Facts come from the kit deck only; time savings stay labelled illustrative. See docs/FEATURES.md A1.
 Run from the repo root: python tools/v4-build/build_aine.py"""
 import os, sys, re, json, html as H
@@ -16,8 +16,10 @@ GSAP = '3.13.0'
 HEAD_EXTRA = (f'<link rel="stylesheet" href="/css/upcore-kit.css?v={C.V}" />\n'
               '<link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="/images/hero/aine-beam-desktop-1280.avif 1280w, /images/hero/aine-beam-desktop.avif 1672w" imagesizes="100vw" fetchpriority="high" />\n'
               '<link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="/images/hero/aine-beam-mobile-768.avif 768w, /images/hero/aine-beam-mobile.avif 1024w" imagesizes="100vw" fetchpriority="high" />\n')
-JS_EXTRA = (f'<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/{GSAP}/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>\n'
-            f'<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/{GSAP}/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>\n'
+# Self-hosted since 2026-12-04 (same files as the cdnjs release, verified against its SRI hashes) to save a
+# third-party connection on phones.
+JS_EXTRA = (f'<script src="/js/vendor/gsap-{GSAP}.min.js" defer></script>\n'
+            f'<script src="/js/vendor/ScrollTrigger-{GSAP}.min.js" defer></script>\n'
             f'<script src="/js/upcore-kit.js?v={C.V}" defer></script>\n')
 
 P = {
@@ -77,11 +79,11 @@ hero = f'''<section class="kit-hero" aria-labelledby="hero-h">
 <div class="kit-scene-wrap">{SCENE}</div>
 <div class="wrap kit-hero-in">
 <div class="kit-hero-copy">
-<nav class="crumb" aria-label="Breadcrumb" data-kit-in><ol><li><a href="/">Home</a></li><li aria-current="page">AI-Native Engineering</li></ol></nav>
-<h1 id="hero-h" class="kit-h1" data-kit-in><span class="kit-h1-k"><span class="kit-dot"></span><b>AI-Native Engineering</b>&middot; run on the Upcore AI Engineering Kit</span><span class="kit-line"><span>The AI executes.</span></span> <span class="kit-line kit-accent"><span>People decide.</span></span></h1>
-<p class="kit-lead" data-kit-in>We build your features with the Upcore AI Engineering Kit. <b>The AI writes the code, your standards shape every line, and your people hold every checkpoint.</b></p>
-<div class="kit-ctas" data-kit-in>{C.btn('hero', cls='btn btn--signal')}<a class="kit-ghost" href="#pipeline"><i>{ic('play', True)}</i>Watch a feature go through</a></div>
-<ul class="kit-trust" data-kit-in><li>ISO 27001</li><li>ISO 9001</li><li>CMMI Level 3</li><li>Claude Certified Architects</li></ul>
+<nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">AI-Native Engineering</li></ol></nav>
+<h1 id="hero-h" class="kit-h1"><span class="kit-h1-k"><span class="kit-dot"></span><b>AI-Native Engineering</b>&middot; run on the Upcore AI Engineering Kit</span><span class="kit-line"><span>The AI executes.</span></span> <span class="kit-line kit-accent"><span>People decide.</span></span></h1>
+<p class="kit-lead">We build your features with the Upcore AI Engineering Kit. <b>The AI writes the code, your standards shape every line, and your people hold every checkpoint.</b></p>
+<div class="kit-ctas">{C.btn('hero', cls='btn btn--signal')}<a class="kit-ghost" href="#pipeline"><i>{ic('play', True)}</i>Watch a feature go through</a></div>
+<ul class="kit-trust"><li>ISO 27001</li><li>ISO 9001</li><li>CMMI Level 3</li><li>Claude Certified Architects</li></ul>
 </div>
 </div>
 <div class="wrap kit-run-row">

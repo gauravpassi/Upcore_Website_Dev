@@ -663,7 +663,11 @@
     });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  // Build the widget once the page has loaded and the main thread is idle (2026-12-04): it is not needed for the
+  // first paint, and building it during page load cost phones a few hundred milliseconds of blocking time.
+  // The booking modal below is wired straight away, so "Book a call" links work from the first click.
+  function later() { if (window.requestIdleCallback) requestIdleCallback(init, { timeout: 3000 }); else setTimeout(init, 1500); }
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
 })();
 
 // ── Discovery-call booking modal (Google Calendar Appointment Scheduling) ───

@@ -6,8 +6,8 @@ import tools as TL
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))  # repo root
 SITE = 'https://www.upcoretech.com'
-V = 26          # cache-buster for css/js/upcore-v4 + v4-analytics
-CHAT_V = 22    # chat-widget.js (bump sitewide when it changes)
+V = 27          # cache-buster for css/js/upcore-v4 + v4-analytics
+CHAT_V = 23    # chat-widget.js (bump sitewide when it changes)
 CTA_V = 3      # cta-tracking.js (bump sitewide when it changes)
 LIVE = True
 OG_IMAGE = SITE + '/images/og/upcore-v4.png'
@@ -135,9 +135,19 @@ def annc(kind, self_key):
 # scripts push to dataLayer (window.upcGTM), and {tagging:'gtm'} is the flag every GTM trigger
 # checks, so legacy pages that still load gtag.js directly are never double counted.
 TRACKING = '''<script>window.dataLayer=window.dataLayer||[];window.upcGTM=true;(function(){function g(){dataLayer.push(arguments)}g('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:[__EEA__],wait_for_update:500});g('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});g('set','ads_data_redaction',true);try{var c=localStorage.getItem('upc_consent');if(c==='granted'||c==='denied')g('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c})}catch(e){}})();dataLayer.push({tagging:'gtm',content_group:'__GROUP__'});</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MH5PB32L');</script>
+<!-- Google Tag Manager, loaded on the visitor's first interaction (decided 2026-12-04, docs/TRACKING.md) -->
+<script>(function(w,d){var on=0,ev=['pointerdown','pointermove','keydown','touchstart','scroll','wheel'];function go(){if(on)return;on=1;ev.forEach(function(e){w.removeEventListener(e,go,{passive:true})});w.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-MH5PB32L';d.head.appendChild(j)}ev.forEach(function(e){w.addEventListener(e,go,{passive:true})});w.upcLoadTags=go})(window,document);</script>
 <!-- End Google Tag Manager -->'''.replace('__EEA__', "'AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'")
+
+# Geist and Geist Mono, self-hosted since 2026-12-04 (fonts/, from Google Fonts, SIL Open Font License): one variable
+# file per subset; latin-ext only downloads when a page uses those characters (for example the rupee sign).
+_LATIN = 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'
+_LATIN_EXT = 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF'
+FONTS = ('<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />\n<style>'
+         + ''.join(f"@font-face{{font-family:'{fam}';font-style:normal;font-weight:{w};font-display:swap;src:url(/fonts/{f}-{sub}.woff2) format('woff2');unicode-range:{rng}}}"
+                   for fam, f, w in (('Geist', 'geist', '400 600'), ('Geist Mono', 'geist-mono', '400 500'))
+                   for sub, rng in (('latin', _LATIN), ('latin-ext', _LATIN_EXT)))
+         + '</style>')
 
 ORG_ID = SITE + '/#organization'
 ORG = {'@type': 'Organization', '@id': ORG_ID, 'name': 'Upcore Technologies', 'url': SITE, 'logo': SITE + '/upcore-logo.png',
@@ -217,9 +227,7 @@ def write(fname, key, title, meta, body, active='', ld=None, og=None, group='pag
 <meta name="twitter:image" content="{OG_IMAGE}" />
 <meta name="theme-color" content="#FFFFFF" />
 <link rel="icon" href="/favicon.ico" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+{FONTS}
 <link rel="stylesheet" href="/css/upcore-v4.css?v={V}" />
 <link rel="stylesheet" href="/css/upcore-v5.css?v={V}" />
 {head_extra}{ld_tag}</head>

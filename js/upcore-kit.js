@@ -34,12 +34,9 @@
   function heroIn() {
     var hero = $('.kit-hero'); if (!hero || !MOTION) return;
     G.set($$('[data-kit-in]', hero), { opacity: 1, animation: 'none' });
-    var tl = G.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from($$('.kit-hero .crumb, .kit-hero .kit-eyebrow', hero), { y: 14, opacity: 0, duration: .9, stagger: .06 }, 0)
-      .from($$('.kit-h1-k', hero), { y: 18, opacity: 0, duration: 1 }, .08)
-      .from($$('.kit-line > span', hero), { yPercent: 108, duration: 1.25, stagger: .11 }, .14)
-      .from($$('.kit-lead, .kit-ctas, .kit-trust', hero), { y: 22, opacity: 0, duration: 1, stagger: .08 }, .5)
-      .from($('.kit-run', hero), { y: 40, opacity: 0, duration: 1.2 }, .3);
+    // The hero copy is on screen from the first paint (the heading is the page's largest element, so animating it
+    // in delayed LCP by seconds on phones). Only the run panel enters.
+    G.from($('.kit-run', hero), { y: 40, opacity: 0, duration: 1.2, ease: 'expo.out' });
   }
 
   // ── Hero: the live feature run ────────────────────────────────────────

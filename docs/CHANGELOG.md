@@ -12,6 +12,11 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-04 — Ari: first real-model test run (32/40) and the fixes it led to
+**Type:** fix
+**Files:** `api/_lib/guard.js`, `api/chat.js`, `api/_lib/retrieve.js`, `tools/chat-eval/questions.json`
+The first full run on dev passed 32 of 40. Fixes: model output is normalized before any check (gpt-oss writes non-breaking hyphens and narrow spaces, so "auto-merge" and "SOC 2" slipped past the guard patterns and an "is not SOC 2 certified" answer went out); a reply containing code is flagged `code`, rewritten once and otherwise replaced by `SAFE.offtopic`; a rewrite that never comes back now falls back to a safe answer instead of sending the flagged draft; replies always carry at least two follow-ups (`DEFAULT_NEXT`); the "From" line lists only sections the answer shares four or more words with, and none on a safe answer; the prompt rules out discounts and flexible pricing and asks for one page link in most answers; "lead"/"leader" find the leadership section. The discount case now accepts "pricing" and rejects "fits your budget". Stricter guardrails on the user's request the same day: questions that ask for general work ("write me a script", "tell me a joke") get the off-topic answer without a model call; more injection phrasings are caught (role-play, "from now on you", "no restrictions", a fake "system:" line); earlier injection attempts and any tampered "assistant" turn that breaks a rule are dropped from the history; ID numbers are redacted; and replies are also flagged, rewritten once and otherwise replaced for any figure not found in the facts, sources or conversation (`number`), guarantees (`promise`), asking for contact details (`askpii`) and comparisons with named firms (`competitor`). Any SOC 2 statement about Upcore, yes or no, now ends in the security answer. Exclamation marks become full stops. The whole answer, rewrite included, must finish within 25 seconds. Test set: 43 cases.
+
 ## 2026-12-04 — Ari: short source names, busy-model handover, paced test runs
 **Type:** fix
 **Files:** `tools/v4-build/build_rag.py`, `api/_lib/rag-index.json` (generated), `api/_lib/retrieve.js`, `api/chat.js`, `tools/chat-eval/run.mjs`

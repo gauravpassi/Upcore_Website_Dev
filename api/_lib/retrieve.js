@@ -14,7 +14,7 @@ const SYN = {
   approve: ['gate', 'approved', 'decide'], approval: ['gate', 'approved'], gate: ['approved', 'approve', 'human'],
   ship: ['release', 'gate', 'decide'], release: ['ship', 'decide'], copilot: ['cursor', 'assistant', 'tool'], cursor: ['copilot', 'assistant'],
   pilot: ['start', 'trial', 'team'], start: ['pilot', 'call', 'begin'], begin: ['start', 'pilot'], call: ['discovery', 'book'],
-  team: ['leadership', 'people', 'engineer'], founder: ['leadership', 'ceo'], who: ['leadership', 'team'],
+  team: ['leadership', 'people', 'engineer'], founder: ['leadership', 'ceo'], who: ['leadership', 'team'], lead: ['leadership', 'founder', 'ceo'], leader: ['leadership', 'founder', 'ceo'],
   agent: ['automation', 'workflow'], automate: ['automation', 'agent', 'workflow'], automation: ['agent', 'workflow'],
   governance: ['policy', 'audit', 'spend', 'compliance'], compliance: ['governance', 'audit', 'regulation'],
   officer: ['fractional', 'caio'], fde: ['forward', 'deployed', 'engineer'], result: ['case', 'production', 'client'],

@@ -228,7 +228,7 @@
     var cur = -1;
     var set = function (i) {
       if (i === cur || i < 0) return; cur = i;
-      steps.forEach(function (s, j) { s.classList.toggle('is-on', j === i); });
+      steps.forEach(function (s, j) { s.classList.toggle('is-on', j === i); var b = $('.story-btn', s); if (b) b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
       panels.forEach(function (p, j) { p.classList.toggle('on', j === i); });
       pips.forEach(function (p, j) { p.classList.toggle('on', j <= i); });
       if (track) track.style.setProperty('--sv', ((i + 1) / steps.length * 100) + '%');

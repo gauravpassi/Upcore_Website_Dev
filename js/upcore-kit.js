@@ -445,6 +445,18 @@
     select(0);
   }
 
-  heroIn(); heroRun(); reveals(); counters(); flood(); bars(); compare(); layers(); rules();
-  steps(); tryGate(); hooksRun(); security(); docs(); proofLine(); lanes();
+  heroIn(); heroRun();
+  // The scenes below the hero are set up on the visitor's first scroll, wheel, touch, pointer press or key
+  // (straight away if the page opens part-way down or without motion). That keeps their setup, about a fifth of a
+  // second on a mid-range phone, out of the page load; nothing below the hero is on screen before then.
+  var EV = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'], scenesOn = false;
+  function scenes() {
+    if (scenesOn) return; scenesOn = true;
+    EV.forEach(function (e) { removeEventListener(e, scenes, { passive: true }); });
+    reveals(); counters(); flood(); bars(); compare(); layers(); rules();
+    steps(); tryGate(); hooksRun(); security(); docs(); proofLine(); lanes();
+    if (MOTION) ST.refresh();
+  }
+  if (!MOTION || window.scrollY > 40 || location.hash) scenes();
+  else EV.forEach(function (e) { addEventListener(e, scenes, { passive: true }); });
 })();

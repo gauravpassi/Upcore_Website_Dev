@@ -6,7 +6,7 @@ import tools as TL
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))  # repo root
 SITE = 'https://www.upcoretech.com'
-V = 27          # cache-buster for css/js/upcore-v4 + v4-analytics
+V = 28          # cache-buster for css/js/upcore-v4 + v4-analytics
 CHAT_V = 23    # chat-widget.js (bump sitewide when it changes)
 CTA_V = 3      # cta-tracking.js (bump sitewide when it changes)
 LIVE = True
@@ -81,7 +81,7 @@ def nav(active='', cta=None):
     seg = ''.join(f'<a href="{URL[k]}"{cur(k)}><span class="di">{svg(k)}</span><span><b>{t}</b><span>{d}</span></span></a>' for k, t, d in SEGMENTS)
     return f'''<header class="nav" data-island>
   <div class="nav-in">
-    <a class="nav-logo" href="{URL['home']}" aria-label="Upcore home"><img class="logo-ink" src="/images/upcore-logo-ink.png" alt="Upcore" width="102" height="26" /><img class="logo-light" src="/images/upcore-logo-ops-toolkit.png" alt="" width="102" height="26" aria-hidden="true" /></a>
+    <a class="nav-logo" href="{URL['home']}" aria-label="Upcore home"><img class="logo-ink" src="/images/upcore-logo-ink-306.png" alt="Upcore" width="102" height="26" /><img class="logo-light" src="/images/upcore-logo-light-306.png" alt="" width="102" height="26" aria-hidden="true" loading="lazy" /></a>
     <nav aria-label="Primary" id="nav-primary"><div class="nav-here" hidden><p class="nav-here-k">On this page</p><div class="nav-here-list"></div></div><ul class="nav-menu" role="list">
       <li><a class="flag" href="{URL['aine']}"{cur('aine')}>AI-Native Engineering</a></li>
       <li><button type="button" aria-expanded="false" aria-controls="drop-solutions">Solutions {CHEV}</button><div class="drop" id="drop-solutions">{sol}</div></li>
@@ -105,7 +105,7 @@ def footer():
     return f'''<footer class="foot">
   <div class="wrap">
     <div class="foot-top">
-      <div class="foot-brand"><img src="/images/upcore-logo-ops-toolkit.png" alt="Upcore" width="102" height="26" loading="lazy" /><p>AI-native engineering, governed from spec to production, and the automation that runs around it.</p></div>
+      <div class="foot-brand"><img src="/images/upcore-logo-light-306.png" alt="Upcore" width="102" height="26" loading="lazy" /><p>AI-native engineering, governed from spec to production, and the automation that runs around it.</p></div>
       <nav class="foot-nav" aria-label="Footer">
         <div><h2 class="foot-h">Solutions</h2><ul>{sol}</ul></div>
         <div><h2 class="foot-h">Who we help</h2><ul>{seg}</ul></div>

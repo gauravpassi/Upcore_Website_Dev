@@ -85,7 +85,7 @@ Applied sitewide per `docs/BRAND-VOICE.md` section 5 (unslop by Damir Sokolovsky
 
 ## AI Engineering Kit scenes (flagship page, 2026-12-04)
 `/ai-native-engineering` uses its own scene layer, `css/upcore-kit.css` + `js/upcore-kit.js`, in the kit deck's language: petrol-navy "night" sections alternating with white, paper and one cyan band; mono labels; the `WAS → NOW` chip (`.kit-wn`); tiny semantic dots only (violet `--k-ai` = AI step, amber = human gate, cyan = automated, white = you). Scenes are product visuals (run panel, terminal, 3D layer stack, rules tree, scanner rows, Drive folder), not card grids.
-- **Motion library:** GSAP 3.13.0 + ScrollTrigger from cdnjs with SRI, loaded on this page only (approved 2026-12-04). Every scene derives its state from scroll or plays once on entry; looping pieces (hero sparks, flood, hooks run) pause off-screen.
+- **Motion library:** GSAP 3.13.0 + ScrollTrigger, self-hosted in `js/vendor/` since 2026-12-04 (the cdnjs release files, checked against their SRI hashes), loaded on this page only (approved 2026-12-04). Every scene derives its state from scroll or plays once on entry; looping pieces (hero sparks, flood, hooks run) pause off-screen.
 - **Fallbacks:** `html.kit-off` (no GSAP or reduced motion) shows every scene finished; hero items carry `data-kit-in` with a 2.6s CSS failsafe; generic reveals use `data-kit-rv`, counters `data-kit-to`. Below 900px the 11-step scene is a vertical timeline.
 - **Copy rule:** facts only from the kit deck; time savings carry the "illustrative, validated in your pilot" note; lanes are labelled "Coming next".
 
@@ -124,4 +124,4 @@ Homepage shows four as an auto-advancing tab suite (`[data-fw]`, pauses on hover
 - Each animated visual has `role="img"` + `aria-label`; tabs are real `role="tab"` with arrow-key support.
 - Canvas pauses off-screen and on hidden tabs; DPR capped at 2.
 - Reduced motion: transitions/animations disabled, canvas hidden, all states shown final.
-- Two font families from Google Fonts (Geist, Geist Mono), `display=swap`.
+- Two font families, Geist and Geist Mono, self-hosted since 2026-12-04 in `fonts/` (variable woff2, latin preloaded, latin-ext fetched only for characters such as the rupee sign; `@font-face` comes from `chrome.FONTS`, `font-display: swap`). Never add a Google Fonts link back.

@@ -288,6 +288,7 @@ a.btn--cyan:hover{box-shadow:none;}
 }
 .btn{font-size:var(--fs-ui);}
 .btn--sm{font-size:var(--fs-sm);}
+.foot{content-visibility:auto;contain-intrinsic-size:auto 640px;}
 @keyframes arrowLoop{0%{transform:translateX(0)}49%{transform:translateX(150%)}50%{transform:translateX(-150%)}100%{transform:translateX(0)}}
 @keyframes islandBump{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
 @keyframes sheetDim{from{opacity:0;}}

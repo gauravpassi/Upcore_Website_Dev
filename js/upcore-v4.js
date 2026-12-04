@@ -181,7 +181,7 @@
   });
 
 
-  onScroll();
+  if (window.scrollY > 0) onScroll(); // at the top of the page there is nothing to update, and reading the page height here forced a full layout during load
 })();
 
 /* Consent Mode v2 banner. Defaults are set in <head> before GTM; this only records a choice.

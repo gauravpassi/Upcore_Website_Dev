@@ -23,8 +23,8 @@ SEG = [('spend', 'Spend'), ('tools', 'Tools'), ('risks', 'Risks')]
 seg_tabs = ''.join(f'<button type="button" role="tab" class="dp-tab{" is-on" if i == 0 else ""}" id="gv-t{i}" aria-controls="gv-p{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">{l}</button>' for i, (k, l) in enumerate(SEG))
 DASH = f'''<figure class="gv-dash" data-seg>
 <p class="sr">Example leadership view with illustrative data: AI spend by team this month, the AI tools in use with their approval status, and AI risks caught with the decision taken.</p>
-<div class="dash-win" aria-hidden="true">
-<div class="gate-top"><span class="gate-dots"><i></i><i></i><i></i></span><span>AI governance &middot; this month</span><span class="gate-pr">Leadership view</span></div>
+<div class="dash-win">
+<div class="gate-top" aria-hidden="true"><span class="gate-dots"><i></i><i></i><i></i></span><span>AI governance &middot; this month</span><span class="gate-pr">Leadership view</span></div>
 <div class="gv-head"><div class="dp-tabs" role="tablist" aria-label="View">{seg_tabs}</div><span class="gv-sum"><b>$29.0k</b> AI spend &middot; <em class="gv-dn">&darr; 11%</em></span></div>
 <div class="gv-p is-on" id="gv-p0" role="tabpanel" aria-labelledby="gv-t0"><p class="gv-cap">AI tool and token spend by team</p><ul class="gv-spend">{spend}</ul></div>
 <div class="gv-p" id="gv-p1" role="tabpanel" aria-labelledby="gv-t1" hidden><p class="gv-cap">Every AI tool in use, with an owner and a status</p><ul class="gv-tools">{tools}</ul></div>
@@ -122,5 +122,5 @@ ld = C.graph('gov', [{'@type': 'Service', 'name': 'AI Governance', 'serviceType'
                       'description': 'An AI inventory, AI spend visibility, data controls, AI-aware security checks and an audit trail, installed in 90 days with a Day-30 walk-away checkpoint.', 'areaServed': C.AREA},
                      K.faq_ld(FAQ)], crumb='AI Governance')
 print('gov', C.write('ai-engineering-governance.html', 'gov', 'AI Governance: Spend, Data Controls &amp; Audit Trails | Upcore',
-      'An inventory of every AI tool, AI spend by team, data controls, security checks on AI-written code and an audit trail, installed in 90 days with a Day-30 walk-away.',
+      'Every AI tool inventoried, AI spend by team, data controls, security checks on AI-written code and an audit trail, in 90 days with a Day-30 walk-away.',
       page, active='gov', ld=ld, group='solution', spine=False, main_cls='is-calm'))

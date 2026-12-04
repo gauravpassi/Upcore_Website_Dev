@@ -43,7 +43,7 @@
       ]
     },
     {
-      "source": "/(.*\\.svg|.*\\.png|.*\\.jpg|.*\\.ico)",
+      "source": "/(.*\\.svg|.*\\.png|.*\\.jpg|.*\\.ico|.*\\.avif|.*\\.webp|.*\\.woff2)",
       "headers": [
         {
           "key": "Cache-Control",

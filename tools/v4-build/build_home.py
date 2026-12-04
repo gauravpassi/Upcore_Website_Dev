@@ -126,7 +126,7 @@ PANELS = [
     + ROW('ok', 'Test cases', 'One register') + '<div class="sv-logged"><i class="st st--ok"></i>Mirrored to Google Drive</div>',
 ]
 story_steps = ''.join(
-    f'<li class="story-step{" is-on" if i == 0 else ""}" data-step="{i}"><button type="button" class="story-btn" aria-label="Show layer {i + 1}: {t}"><span class="h-n">0{i + 1}</span><span class="story-t">{t}</span></button><p>{p}</p><div class="story-mini" data-reveal>{MINI[k]}</div></li>'
+    f'<li class="story-step{" is-on" if i == 0 else ""}" data-step="{i}"><button type="button" class="story-btn"><span class="h-n">0{i + 1}</span><span class="story-t">{t}</span></button><p>{p}</p><div class="story-mini" data-reveal>{MINI[k]}</div></li>'
     for i, (k, t, p) in enumerate(STEPS))
 pips = ''.join(f'<span class="sv-pip{" on" if i == 0 else ""}">{t}</span>' for i, (_, t, _) in enumerate(STEPS))
 panels = ''.join(f'<div class="sv-panel{" on" if i == 0 else ""}" data-p="{i}">{pn}</div>' for i, pn in enumerate(PANELS))

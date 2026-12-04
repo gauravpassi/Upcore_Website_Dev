@@ -2368,3 +2368,19 @@ body{font-size:var(--fs-md);line-height:1.6;}
 .stamp time{opacity:.75;}
 .gate-out .tag{padding:2px 8px;border:1px solid var(--cyan-ink);border-radius:4px;background:transparent;color:var(--cyan-ink);font-size:var(--fs-label);letter-spacing:.02em;transform:rotate(-2deg);}
 .gate-out.hold .tag{border-color:#9A5B00;color:#9A5B00;background:transparent;}
+
+/* @block a11y-2026-12 (Stage 5): inactive homepage story steps are dimmed by colour, not opacity, so every line keeps
+   4.5:1 (3:1 for the large titles); progress pips likewise. */
+.story-step{opacity:1!important;}
+.story-step:not(.is-on) .story-t{color:#7A858B;}
+.story-step:not(.is-on) p,.story-step:not(.is-on) .h-n{color:#5D6B73;}
+.story-step:not(.is-on):hover .story-t{color:var(--ink-2);}
+.sv-pip{color:#5D6B73;}
+.sv-pip.on{color:var(--ink);font-weight:600;}
+/* waiting rows in the homepage gate panel: still lighter than done rows, now 4.6:1 on white */
+.wait .k,.wait .v{color:#6B767C;}
+/* About statement: words not yet lit stay readable (3.8:1, large text) instead of 1.4:1 */
+.ab-lit.is-live .lw{color:#7A858B;}
+.ab-lit.is-live .lw.on{color:var(--ink);}
+/* Stage 5 speed: the footer is laid out only when it nears the screen (nothing scroll-driven comes after it) */
+.foot{content-visibility:auto;contain-intrinsic-size:auto 640px;}

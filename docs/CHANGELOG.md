@@ -12,6 +12,11 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-04 — Ari uses about 40% fewer tokens per answer
+**Type:** infra
+**Files:** `api/chat.js`
+Groq's free tier gives each model a small per-minute token budget, shared by dev and production, and a full answer used about 4,500 input tokens, so busy minutes sent visitors to the built-in FAQ answers. Chosen fix (option A of four put to the user): the core facts in `SYSTEM_PROMPT` were cut from about 3,800 to about 2,100 tokens (detail the pages already hold, such as the four layers, principles and plan dates, now comes from retrieval), SOURCES are the best four sections cut to about 120 words each, and gpt-oss reasoning is capped at 900 tokens. A typical request is now about 2,600 input tokens. Not chosen for now: a separate Groq account for dev, the paid tier, and reusing answers to the starter questions.
+
 ## 2026-12-04 — Ari: first real-model test run (32/40) and the fixes it led to
 **Type:** fix
 **Files:** `api/_lib/guard.js`, `api/chat.js`, `api/_lib/retrieve.js`, `tools/chat-eval/questions.json`

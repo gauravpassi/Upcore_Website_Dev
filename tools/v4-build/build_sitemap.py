@@ -22,7 +22,7 @@ PAGES = [
     ('/who-we-help/tech-software', 'monthly', '0.8'), ('/who-we-help/ecommerce-retail', 'monthly', '0.8'),
     ('/who-we-help/operations-heavy', 'monthly', '0.8'), ('/who-we-help/professional-services', 'monthly', '0.8'),
     ('/results', 'monthly', '0.8'), ('/about', 'monthly', '0.8'), ('/insights', 'weekly', '0.8'),
-    ('/security', 'monthly', '0.6'), ('/contact', 'monthly', '0.7'), ('/assessment', 'monthly', '0.7'), ('/ai-operations', 'weekly', '0.7'),
+    ('/security', 'monthly', '0.6'), ('/contact', 'monthly', '0.7'), 
     # library pages built in Python rather than from content/*.json
     ('/learn/what-is-ai-native-engineering', 'monthly', '0.8'),
     ('/compare/ai-native-engineering-vs-ai-coding-tools', 'monthly', '0.7'), ('/compare/upcore-vs-building-in-house', 'monthly', '0.7'),

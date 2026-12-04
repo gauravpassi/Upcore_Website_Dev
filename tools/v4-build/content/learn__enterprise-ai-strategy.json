@@ -65,20 +65,7 @@
    "An embedded AI lead who inventories every AI pilot and scales the two or three that matter."
   ]
  ],
- "stats": [
-  [
-   "85%",
-   "Of AI projects never reach production"
-  ],
-  [
-   "18 mo",
-   "Average time to first meaningful AI ROI"
-  ],
-  [
-   "3x",
-   "More likely to scale AI with a defined strategy"
-  ]
- ],
+ "stats": [],
  "sections": [
   [
    "why-most-enterprise-ai-strategies-fail",
@@ -110,5 +97,5 @@
   "Fractional AI Officer",
   "/fractional-ai-officer"
  ],
- "updated": "2026-10-07"
+ "updated": ""
 }

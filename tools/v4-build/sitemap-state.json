@@ -1,18 +1,18 @@
 {
  "/": {
-  "hash": "559e1892041fa58770e87670d8ff6da1fea4074d",
+  "hash": "7948307aa372cc88c56775bcff70fdba4025672c",
   "lastmod": "2026-12-04"
  },
  "/about": {
-  "hash": "d0748cf51ccb7ed5ad39312fc0379092111e0530",
+  "hash": "0ac5f3638b2e031ea1d5aef655e3c8c9f1a28bee",
   "lastmod": "2026-12-04"
  },
  "/ai-engineering-governance": {
-  "hash": "93a8904f1a4f46089c9c7fd7a0741fb2c8e19eb2",
+  "hash": "50aaf9860866465188467ac02d87a3d5798d0c27",
   "lastmod": "2026-12-04"
  },
  "/ai-native-engineering": {
-  "hash": "5766115634e51be6d4f1de74311f56f8dd26d6d6",
+  "hash": "2ff7f7e06797c4aa55ec11350cb2524e6df74548",
   "lastmod": "2026-12-04"
  },
  "/ai-operations": {
@@ -24,59 +24,59 @@
   "lastmod": "2026-12-04"
  },
  "/compare/ai-native-engineering-vs-ai-coding-tools": {
-  "hash": "dfbcbb8d59ee09f55270f5902b7ee38e197d1f8b",
+  "hash": "6b78a3a9aa9eb4a636b482d94367153f07945e05",
   "lastmod": "2026-12-04"
  },
  "/compare/upcore-vs-building-in-house": {
-  "hash": "e9115d5add1531e0429f30ee1253efb98d7338c9",
+  "hash": "3cfed06632ec0490f045534275f6256154c45e21",
   "lastmod": "2026-12-04"
  },
  "/contact": {
-  "hash": "0b91b690319946407feb186c33684df758e817e5",
+  "hash": "629da1379f6f22f86d222d5e16f71a901cd272b9",
   "lastmod": "2026-12-04"
  },
  "/forward-deployed-engineer": {
-  "hash": "f77e4d5c42d50ffb5be8505a5dff225267a8832b",
+  "hash": "3613e425cc0c2473d2daf9ee3cd686fd2aab8dea",
   "lastmod": "2026-12-04"
  },
  "/fractional-ai-officer": {
-  "hash": "438e684131214f865ba855e83372c8818d24dd33",
+  "hash": "3c72e6408544f2cd11210425d9e3bf00808e8874",
   "lastmod": "2026-12-04"
  },
  "/insights": {
-  "hash": "0c5248a1b0062d1d5acda9cdbdcf1420d383b7c7",
+  "hash": "e100d1f375d67aac99a306d5c84a94a30ae0faa2",
   "lastmod": "2026-12-04"
  },
  "/learn/what-is-ai-native-engineering": {
-  "hash": "7e386a9d0a07caac8533e5f28e9dc06998b367e9",
+  "hash": "ef216932d3fa2fc3610462bf85a90982b8ab6e71",
   "lastmod": "2026-12-04"
  },
  "/platform": {
-  "hash": "b5920e6d829aeee93546ec3e951407b94b3077d3",
+  "hash": "e82fdc5604bca4d651117a17314f3811f15dff95",
   "lastmod": "2026-12-04"
  },
  "/results": {
-  "hash": "ab59ac4876319eaef0c316091d6d41d60fddd1d0",
+  "hash": "001e73dff5727d67a1d45d860acfdbb49b1dc88b",
   "lastmod": "2026-12-04"
  },
  "/security": {
-  "hash": "a31f0e03c8a8f4ba653a7b46fb48532701cb7dbb",
+  "hash": "daf32c5f2d39b4faf2ac901f3d1b97661804e3d1",
   "lastmod": "2026-12-04"
  },
  "/who-we-help/ecommerce-retail": {
-  "hash": "a2b2c84a69a337e39e58326340437141b15829ef",
+  "hash": "10b29853165f4b39ef13c7c52f24056611381017",
   "lastmod": "2026-12-04"
  },
  "/who-we-help/operations-heavy": {
-  "hash": "8ae070f1b05b2ae91010293d6ce417b8bc9052e2",
+  "hash": "b1c1bd5d16d76f7969a71215b085c479fa12efd7",
   "lastmod": "2026-12-04"
  },
  "/who-we-help/professional-services": {
-  "hash": "05e6c2ee407a0271bf31be2d21586f509b32a0d6",
+  "hash": "bc974cef4754a6b16d7002251c8c87c6e3ecff18",
   "lastmod": "2026-12-04"
  },
  "/who-we-help/tech-software": {
-  "hash": "6a253124f95e3c68133750155739d501d1528421",
+  "hash": "8d8b06c9f714d434151dd9a12c8f646d2fd4d0c6",
   "lastmod": "2026-12-04"
  }
 }

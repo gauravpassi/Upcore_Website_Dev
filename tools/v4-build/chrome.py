@@ -6,8 +6,8 @@ import tools as TL
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))  # repo root
 SITE = 'https://www.upcoretech.com'
-V = 28          # cache-buster for css/js/upcore-v4 + v4-analytics
-CHAT_V = 23    # chat-widget.js (bump sitewide when it changes)
+V = 29          # cache-buster for css/js/upcore-v4 + v4-analytics
+CHAT_V = 24    # chat-widget.js (bump sitewide when it changes)
 CTA_V = 3      # cta-tracking.js (bump sitewide when it changes)
 LIVE = True
 OG_IMAGE = SITE + '/images/og/upcore-v4.png'
@@ -59,7 +59,7 @@ def svg(k):
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ICON[k]}</svg>'
 
 
-def btn(section, cls='btn', label='Book a Discovery Call', pulse=False, magnetic=True):
+def btn(section, cls='btn', label='Book a discovery call', pulse=False, magnetic=True):
     return (f'<a class="{cls}{" btn-pulse" if pulse else ""}" href="#book-governance"{" data-magnetic" if magnetic else ""} data-gtm-cta="book-a-discovery-call" '
             f'data-gtm-cta-type="primary" data-gtm-cta-section="{section}">{label} <span class="btn-ico">{ARROW}</span></a>')
 
@@ -151,14 +151,14 @@ FONTS = ('<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="fo
 
 ORG_ID = SITE + '/#organization'
 ORG = {'@type': 'Organization', '@id': ORG_ID, 'name': 'Upcore Technologies', 'url': SITE, 'logo': SITE + '/upcore-logo.png',
-       'description': 'Upcore Technologies installs governed, AI-native software delivery pipelines for engineering teams and builds AI agents that automate business processes, with AI governance and a Fractional AI Officer service.',
+       'description': 'Upcore Technologies builds software for engineering teams under a governed AI process (a rulebook loaded before any code, 11 steps, four human gates), builds AI agents that automate business processes, with AI governance and a Fractional AI Officer service.',
        'knowsAbout': ['AI-native engineering', 'AI software delivery governance', 'AI governance', 'Business process automation', 'AI agents'],
        'sameAs': ['https://www.linkedin.com/company/upcoretech', 'https://clutch.co/profile/upcore-technologies', 'https://www.designrush.com/agency/profile/upcore-technologies'],
        # Same facts as the /contact page schema (build_contact.py); keep the two in sync.
        'address': {'@type': 'PostalAddress', 'streetAddress': 'Unit No. 625, 6th Floor, Tower-A, Bestech Business Tower, Sector 66',
                    'addressLocality': 'Mohali', 'addressRegion': 'Punjab', 'postalCode': '160062', 'addressCountry': 'IN'},
        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'email': 'gaurav@upcoretechnologies.com', 'telephone': '+91-99881-35327'}}
-AREA = ['US', 'GB', 'AE', 'AU', 'NZ', 'ZA', 'IN']
+AREA = ['US', 'GB', 'ZA', 'AU', 'MU', 'IN']
 
 
 def graph(key, nodes, crumb=None, parents=()):

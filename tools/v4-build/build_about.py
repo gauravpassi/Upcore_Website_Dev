@@ -30,13 +30,13 @@ LIT = ('So that is how we build: a rulebook loaded before any code, checks on ev
        'a person at every risky step and a record of every decision. Then we stay and build with your team.')
 why = f'''<section class="h-sec" aria-labelledby="why-h"><div class="wrap">
 <div class="ab-split"><div>{eyebrow("Why we exist")}<h2 id="why-h" class="h-h2 h-h2--sm" data-reveal>AI made software faster to write. Not easier to trust.</h2></div>
-<div class="ab-prose"><p data-reveal>Teams adopted AI coding tools faster than any review process could keep up. Code shipped that no one had properly reviewed, AI-suggested packages reached production without security checks, and when compliance asked for an audit trail there wasn&rsquo;t one. Nobody owned what the AI produced.</p>
+<div class="ab-prose"><p data-reveal>Teams adopted AI coding tools faster than their review processes could keep up with. Code shipped that no one had properly reviewed. AI-suggested packages reached production without security checks. When compliance asked for an audit trail, there wasn&rsquo;t one. Nobody owned what the AI produced.</p>
 <p data-reveal style="--d:1">The tools were never the problem. What was missing was the process around them, and someone accountable for running it.</p></div></div>
 <p class="ab-lit" data-lit>{LIT}</p>
 </div></section>'''
 
 # ------------------------------------------------------------------ 3. what we do
-SERV = [('aine', 'AI-Native Engineering', 'A governed delivery pipeline from spec to production, run with your engineering team.', True),
+SERV = [('aine', 'AI-Native Engineering', 'We build your features with the Upcore AI Engineering Kit; your developers can join under one rulebook.', True),
         ('gov', 'AI Governance', 'Visibility of AI spend, data controls and audit trails across the company.', False),
         ('bpa', 'Business Process Automation', 'Agents that run repetitive operations work, with a person approving what matters.', False),
         ('fao', 'Fractional AI Officer', 'An embedded AI lead on retainer, accountable for your AI roadmap.', False),
@@ -50,7 +50,7 @@ what = f'''<section class="h-sec h-sec--tight h-sec--alt" aria-labelledby="what-
 # ------------------------------------------------------------------ 4. what we believe
 BELIEFS = [('Control comes before autonomy.', 'AI works inside guardrails you define, and nothing runs at scale without approval where it matters. Autonomy is earned on your own work, not assumed.'),
            ('Context beats model size.', 'An AI that doesn&rsquo;t know your architecture, terminology or edge cases is a prototype, not a production tool. We encode your rules before we automate anything.'),
-           ('Prove it on real work.', 'Every engagement starts with a pilot on one team or one workflow, measured against how you work today, before you commit further.'),
+           ('Prove it on real work.', 'Every engagement starts small: a pilot on one team or one workflow, or a 90-day plan you can stop at Day 30, measured against how you work today.'),
            ('Amplify people. Keep the judgment human.', 'AI takes the repetitive, high-volume work. People keep judgment, relationships and exceptions. That division is what makes the results reliable.')]
 bel = ''.join(f'<li data-reveal style="--d:{i % 2}"><span class="ab-n">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(BELIEFS))
 believe = f'''<section class="h-sec" aria-labelledby="bel-h"><div class="wrap">

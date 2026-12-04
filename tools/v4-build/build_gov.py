@@ -33,19 +33,19 @@ DASH = f'''<figure class="gv-dash" data-seg>
 <figcaption><span>Example with illustrative data</span></figcaption>
 </figure>'''
 hero = K.hero_split([(C.URL['home'], 'Home'), (None, 'AI Governance')], 'For CTOs, CISOs and CFOs',
-                    'AI Governance: get your AI <span class="hl">under control.</span>',
+                    'AI code governance: every AI tool <span class="hl">owned, costed and logged.</span>',
                     'Your teams already use Copilot, Cursor and ChatGPT. Get every AI tool and its cost in one view, sensitive data kept out, AI-written code checked and an audit trail your board can rely on.',
                     C.btn('hero', pulse=True) + '<a class="link" href="#plan">See the 90-day plan</a>', DASH)
 
 # ------------------------------------------------------------------ 2. four gaps, struck through
-GAPS = [('Inventory', 'Shadow AI: nobody can say which AI tools are in use, by whom, or where.', 'Every AI tool, team and repository mapped to an accountable owner, within 72 hours of access.'),
+GAPS = [('Inventory', 'Shadow AI: nobody can say which AI tools are in use, by whom or where.', 'Every AI tool, team and repository mapped to an accountable owner, within 72 hours of access.'),
         ('Spend', 'Invoices and license totals, with no link to teams, products or results.', 'AI spend by team and user, where your tools expose usage data, set against what it produced.'),
         ('Security', 'Scanners built for human-written code miss hallucinated packages and injection patterns.', 'AI-aware checks on every commit, with hallucinated packages blocked before they ship.'),
         ('Audit trail', 'The board or an auditor asks which code was AI-assisted and who reviewed it. There is no answer.', 'A record from prompt to deploy: what changed, which controls applied and who decided.')]
 gaps = f'''<section class="h-sec" id="gaps" aria-labelledby="gap-h"><div class="wrap gap-grid gv-gaps">
 <div class="gap-side">{K.eyebrow("The gap")}<h2 id="gap-h" class="h-h2 h-h2--sm" data-reveal>AI is already inside your org. Nobody owns it.</h2>
 <p class="gv-side" data-reveal style="--d:1">The CTO is shipping product, the CISO is watching the perimeter and finance sees one invoice. The place where AI risk actually sits has no owner.</p>
-<dl class="gv-stats" data-reveal style="--d:2"><div><dt>45%</dt><dd>of AI-generated code contains security flaws <span>Veracode GenAI Code Security Report, 2025</span></dd></div>
+<dl class="gv-stats" data-reveal style="--d:2"><div><dt>45%</dt><dd>of test cases where AI-written code introduced a top-10 security flaw <span>Veracode GenAI Code Security Report, 2025</span></dd></div>
 <div><dt>42%</dt><dd>of companies scrapped most of their AI initiatives in 2025, up from 17% <span>S&amp;P Global Market Intelligence, 2025</span></dd></div></dl></div>
 {FL.strike(GAPS, "Today", "With AI Governance")}</div></section>'''
 
@@ -74,7 +74,7 @@ acc = ''.join(
     f'<div class="gv-lp" id="gv-l{i}" role="region" aria-labelledby="gv-lb{i}"{"" if i == 0 else " hidden"}><p>{d}</p><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></div></li>'
     for i, (n, s, d, items) in enumerate(LAYERS))
 stack = f'''<section class="h-sec h-sec--alt" id="framework" aria-labelledby="fw-h"><div class="wrap">
-{K.head("What we install", "Five layers. One owner. Full control.", "fw-h", "From AI policy and AI code governance to security, compliance and spend, each layer runs inside the tools you already use: your IDEs, Git, CI/CD and monitoring. Choose a layer to see what it covers.")}
+{K.head("What we install", "Five areas of AI code governance, one accountable owner.", "fw-h", "From AI policy and AI code governance to security, compliance and spend, each layer runs inside the tools you already use: your IDEs, Git, CI/CD and monitoring. Choose a layer to see what it covers.")}
 <div class="gv-fw" data-layers><div class="gv-fig" data-reveal="scale">{STACK}</div><ol class="gv-acc">{acc}</ol></div>
 </div></section>'''
 
@@ -88,11 +88,11 @@ COMMIT = ['Your governance environment is visible within 72 hours of access bein
           'If the agreed controls are not in place by Day 90 for reasons within our control, we keep working at no extra management fee.']
 commit = ''.join(f'<li data-reveal style="--d:{i}">{c}</li>' for i, c in enumerate(COMMIT))
 plan = f'''<section class="h-sec" id="plan" aria-labelledby="plan-h"><div class="wrap">
-{K.head("The 90-day plan", "A plan your board, auditor and CTO can back.", "plan-h", "Ninety days with a walk-away checkpoint at Day 30. After Day 90 the work moves from implementation to monthly oversight: new tool approvals, quarterly compliance reports and board summaries.")}
+{K.head("The 90-day plan", "The 90-day AI governance plan.", "plan-h", "Ninety days with a walk-away checkpoint at Day 30. After Day 90 the work moves from implementation to monthly oversight: new tool approvals, quarterly compliance reports and board summaries.")}
 {FL.timeline(PLAN)}
 <div class="gv-commit"><div><p class="h-col">What we commit to</p><p class="gv-cnote">Each commitment depends on you giving us the access, decisions and feedback we ask for on time.</p></div>
 <ol class="gv-clist">{commit}</ol>
-<p class="gv-not"><b>What we don&rsquo;t guarantee:</b> certification, a regulator&rsquo;s or auditor&rsquo;s conclusion, legal compliance in every jurisdiction, or the removal of every vulnerability. Those depend on your systems and on factors outside any vendor&rsquo;s control.</p></div>
+<p class="gv-not"><b>What we don&rsquo;t guarantee:</b> certification, a regulator&rsquo;s or auditor&rsquo;s conclusion, legal compliance in every jurisdiction or the removal of every vulnerability. Those depend on your systems and on factors outside any vendor&rsquo;s control.</p></div>
 </div></section>'''
 
 # ------------------------------------------------------------------ 5. who leads it
@@ -107,10 +107,10 @@ lead = f'''<section class="h-sec h-sec--tight h-sec--alt" aria-labelledby="who-h
 <dl class="h-pilot-spec">{who}</dl></div></section>'''
 
 FAQ = [('How is this different from the security scanners we already run?', 'SAST and SCA tools were built for human-written code. We add checks for the mistakes AI makes, such as hallucinated packages, inverted logic and credential handling, plus the layers scanners don&rsquo;t cover: an AI inventory, policy, spend visibility and an audit trail.'),
-       ('How fast can it start?', 'Your governance environment is visible within 72 hours of access being granted. For regulated enterprises, procurement, legal review and contract signature usually add four to eight weeks first; the 72 hours run from signing. We tell you what to prepare on the discovery call.'),
-       ('Do we have to change our tools or infrastructure?', 'No. We connect to your IDEs, Git, CI/CD and monitoring, start in observe mode so nothing is blocked while we tune, and there is no lock-in during the pilot.'),
+       ('How fast can it start?', 'Your governance environment is visible within 72 hours of access being granted. For regulated enterprises, procurement, legal review and contract signature usually add four to eight weeks first; the 72 hours start once access is granted. We tell you what to prepare on the discovery call.'),
+       ('Do we have to change our tools or infrastructure?', 'No. We connect to your IDEs, Git, CI/CD and monitoring and start in observe mode, so nothing is blocked while we tune. There is no lock-in: you can stop at Day 30 owing only for work done to that date.'),
        ('Can our team run it, or do you run it for us?', 'Either. Done with you: your team leads and we guide, train and co-design, with full knowledge transfer. Done for you: you give us access, your AI tool list and your compliance obligations, and we audit, install, observe and report. One person is accountable in both.'),
-       ('How does this relate to AI-Native Engineering?', f'AI Governance controls the AI your teams already use, across engineering and beyond. <a class="link" href="{C.URL["aine"]}">AI-Native Engineering</a> installs a complete governed delivery pipeline, from spec to production, with these controls built in. You can start with either.'),
+       ('How does this relate to AI-Native Engineering?', f'AI Governance controls the AI your teams already use, across engineering and beyond. <a class="link" href="{C.URL["aine"]}">AI-Native Engineering</a> is how we build your features: the Upcore AI Engineering Kit, with your rulebook loaded before any code, four human gates and security scans that fail closed. You can start with either.'),
        ('What does it cost?', f'AI Governance runs as a Fractional AI Officer engagement on a monthly fee, scoped to your organization&rsquo;s size and how hands-on you want us to be. <a class="link" href="{C.URL["fao"]}#economics">See Fractional AI Officer pricing</a>. You get a written proposal before anything starts.')]
 faq = K.faq(FAQ, 'Questions security leaders ask.')
 final = K.final('Get AI spend, data and code <span class="hl">under control in 90 days.</span>',
@@ -118,9 +118,9 @@ final = K.final('Get AI spend, data and code <span class="hl">under control in 9
                 K.lp_alt('ai-governance', 'gov'))
 
 page = '\n'.join([hero, gaps, stack, plan, lead, faq, K.further_reading('gov'), final])
-ld = C.graph('gov', [{'@type': 'Service', 'name': 'AI Governance', 'serviceType': 'AI governance and AI engineering governance', 'url': C.SITE + C.FINAL_URL['gov'], 'provider': {'@id': C.ORG_ID},
+ld = C.graph('gov', [{'@type': 'Service', 'name': 'AI code governance', 'serviceType': 'AI governance and AI engineering governance', 'url': C.SITE + C.FINAL_URL['gov'], 'provider': {'@id': C.ORG_ID},
                       'description': 'An AI inventory, AI spend visibility, data controls, AI-aware security checks and an audit trail, installed in 90 days with a Day-30 walk-away checkpoint.', 'areaServed': C.AREA},
                      K.faq_ld(FAQ)], crumb='AI Governance')
-print('gov', C.write('ai-engineering-governance.html', 'gov', 'AI Governance: Spend, Data Controls &amp; Audit Trails | Upcore',
+print('gov', C.write('ai-engineering-governance.html', 'gov', 'AI Code Governance Services: Spend, Risk &amp; Audit | Upcore',
       'Every AI tool inventoried, AI spend by team, data controls, security checks on AI-written code and an audit trail, in 90 days with a Day-30 walk-away.',
       page, active='gov', ld=ld, group='solution', spine=False, main_cls='is-calm'))

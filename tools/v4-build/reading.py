@@ -28,9 +28,9 @@ ARTICLES = {
     '/learn/what-is-ai-native-engineering': ['Guide', 'What is AI-native engineering?',
         'How it differs from AI-assisted coding, the building blocks of a governed delivery process and how to start.'],
     '/compare/ai-native-engineering-vs-ai-coding-tools': ['Comparison', 'AI-native engineering vs AI coding tools',
-        'What Copilot, Cursor and Claude Code do well, where they stop, and when you need a delivery process around them.'],
+        'What Copilot, Cursor and Claude Code do well, where they stop and when you need a delivery process around them.'],
     '/compare/upcore-vs-building-in-house': ['Comparison', 'Build it in-house, or bring in Upcore?',
-        'What building the process yourself involves, when that is the right call, and where an outside team saves time.'],
+        'What building the process yourself involves, when that is the right call and where an outside team saves time.'],
     '/learn/how-to-review-ai-generated-code': ['Guide', 'How to review AI-generated code',
         'How AI-written pull requests fail, what to automate first, and a review checklist for each level of risk.'],
     # Governance
@@ -41,14 +41,14 @@ ARTICLES = {
     '/compare/ai-agents-vs-copilot-financial-services': ['Comparison', 'AI Agents vs. Copilot for Financial Services',
         'Where Copilot pilots fall short on data sovereignty and compliance, compared side by side with custom AI agents.'],
     '/insights/human-in-the-loop': ['Framework', 'Human in the Loop Is Not a Feature',
-        'Where people belong in AI decisions, why full autonomy fails in complex work, and how oversight lets AI scale.'],
+        'Where people belong in AI decisions, why full autonomy fails in complex work and how oversight lets AI scale.'],
     # Strategy and first agents
     '/learn/enterprise-ai-strategy': ['Guide', 'Enterprise AI Strategy Framework for Leaders',
         'The five decisions to make before deploying AI, such as build vs buy and cloud vs on-premise, plus a maturity model.'],
     '/insights/roi-business-case-ai-agents': ['Framework', 'How to Build the Business Case for AI Agents',
         'The three numbers a finance team needs to approve an AI project: hours saved, revenue uplift and risk cost avoided.'],
     '/insights/choosing-first-ai-agent': ['Framework', 'How to Choose Your First AI Agent',
-        'Four criteria for a first agent that works, what to avoid, and how one success sets up the next.'],
+        'Four criteria for a first agent that works, what to avoid and how one success sets up the next.'],
     # AI agents
     '/learn/how-ai-agents-work': ['Guide', 'How AI Agents Work: A Plain-English Technical Guide',
         'The perception, reasoning and action loop, agent memory, and how an agent differs from a chatbot or workflow tool.'],
@@ -75,12 +75,12 @@ ARTICLES = {
 
 FURTHER_READING = {
     # Homepage: the AI-native engineering cluster, plus the CTO/CIO governance checklist
-    'home': ['/learn/what-is-ai-native-engineering', '/compare/ai-native-engineering-vs-ai-coding-tools',
-             '/compare/upcore-vs-building-in-house', '/learn/ai-data-governance'],
+    'home': ['/learn/what-is-ai-native-engineering', '/learn/how-to-review-ai-generated-code',
+             '/compare/ai-native-engineering-vs-ai-coding-tools', '/compare/upcore-vs-building-in-house'],
     # Services
     'aine': ['/learn/what-is-ai-native-engineering', '/learn/how-to-review-ai-generated-code',
              '/compare/ai-native-engineering-vs-ai-coding-tools', '/compare/upcore-vs-building-in-house'],
-    'gov': ['/learn/ai-data-governance', '/learn/hipaa-compliant-ai', '/compare/ai-agents-vs-copilot-financial-services',
+    'gov': ['/learn/ai-data-governance', '/learn/hipaa-compliant-ai', '/learn/how-to-review-ai-generated-code',
             '/insights/human-in-the-loop'],
     'bpa': ['/insights/choosing-first-ai-agent', '/insights/human-in-the-loop', '/learn/how-ai-agents-work',
             '/learn/ai-agent-vs-llm'],

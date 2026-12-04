@@ -26,7 +26,7 @@ W_I = {'book': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h
 ways = ''.join(f'<li class="ct-way{" is-main" if k == "book" else ""}" data-reveal style="--d:{i + 3}"><span class="ct-wi">{K.svg_icon(W_I[k])}</span>'
                f'<span class="ct-wc"><b>{t}</b><span>{d}</span><em>{m}</em></span><span class="ct-wa">{a}</span></li>' for i, (k, t, d, m, a) in enumerate(WAYS))
 
-TOPICS = ['AI-Native Engineering', 'AI Governance', 'Process automation', 'Fractional AI Officer', 'Something else']
+TOPICS = ['AI-Native Engineering', 'AI Governance', 'Business Process Automation', 'Fractional AI Officer', 'Fractional FDE', 'Something else']
 topics = ''.join(f'<label class="ct-chip"><input type="radio" name="topic" value="{t}"{" required" if i == 0 else ""} /><span>{t}</span></label>' for i, t in enumerate(TOPICS))
 FORM = f'''<div class="ct-form-wrap" data-reveal="scale" style="--d:2">
 <form class="ct-form" data-contact novalidate aria-labelledby="form-h">
@@ -69,9 +69,9 @@ where = f'''<section class="h-sec h-sec--alt" aria-labelledby="where-h"><div cla
 <div data-reveal style="--d:2"><dt>Phone &amp; WhatsApp</dt><dd><a href="tel:+919988135327">+91 99881 35327</a></dd><dt>Email</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/company/upcoretech" target="_blank" rel="noopener">LinkedIn<span class="sr"> (opens in a new tab)</span></a> &middot; <a href="{C.URL['security']}">Security &amp; trust</a></dd></div>
 </dl></div></section>'''
 
-FAQ = [('What happens on a discovery call?', 'Forty-five minutes on where you are with AI and what you want to fix. We ask about your delivery process or your highest-volume workflows, then send a written plan: what to do first, in what order, and what it should return. You get the plan whether or not we work together.'),
+FAQ = [('What happens on a discovery call?', 'Forty-five minutes on where you are with AI and what you want to fix. We ask about your delivery process or your highest-volume workflows, then send a written plan: what to do first, in what order and what it should return. You get the plan whether or not we work together.'),
        ('Can we sign an NDA before sharing details?', f'Yes. We sign a mutual NDA before any call where sensitive details are shared. Our contracts, data handling and certifications are on the <a class="link" href="{C.URL["security"]}">security page</a>.'),
-       ('Which time zones do you work in?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia and Mauritius. Working hours are agreed in each pilot plan, and your team&rsquo;s analyst is your single point of contact.')]
+       ('Which time zones do you work in?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia, Mauritius and India. Working hours are agreed in each pilot plan, together with your point of contact.')]
 faq = K.faq(FAQ, 'Before you get in touch.')
 
 page = '\n'.join([hero, where, faq])

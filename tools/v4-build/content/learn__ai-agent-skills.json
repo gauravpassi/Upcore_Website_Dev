@@ -65,20 +65,7 @@
    "AI agents that chase documents and payments, answer status questions and update your systems, with people approving what matters."
   ]
  ],
- "stats": [
-  [
-   "12+",
-   "Distinct capability categories in a production enterprise agent"
-  ],
-  [
-   "100%",
-   "Of enterprise workflows require at least 3 agent skills"
-  ],
-  [
-   "30 days",
-   "Upcore deployment time for a fully-skilled enterprise agent"
-  ]
- ],
+ "stats": [],
  "sections": [
   [
    "the-6-foundational-skills-every-enterprise-agent",
@@ -110,5 +97,5 @@
   "Business Process Automation",
   "/platform"
  ],
- "updated": "2026-10-07"
+ "updated": ""
 }

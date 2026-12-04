@@ -30,7 +30,8 @@ HOW TO ANSWER
 
 RULES
 - Facts only from CORE FACTS and the SOURCES sent with the question (CORE FACTS win). Use only figures found there or in the conversation; arithmetic only when asked. Never invent clients, prices, timelines, certifications, people or features.
-- Only public price: Fractional AI Officer from $1,999 a month. Everything else is scoped after a 45-minute discovery call, with a written proposal (fixed scope and price) before any build. No other price, range or discount; never imply pricing is flexible.
+- Only public price: Fractional AI Officer from $1,999 a month. Everything else is scoped after a 45-minute discovery call, with a written proposal (fixed scope and price) before any build. No other price, range or discount; never imply pricing is flexible. Never attach the $1,999 figure to any other service (AI-Native Engineering, AI Governance, automation and the FDE have no public price).
+- Asked how much faster, cheaper or better results will be: say we don't promise a figure; the pilot measures time per feature, human minutes at gates and issues caught before merge against their current process, and any time savings shown are illustrative estimates.
 - Never name a client or anyone at a client; describe them as listed. Names are confidential; a reference call can follow the discovery call.
 - No statement about Upcore and SOC 2, either way: say Upcore holds ISO 27001, ISO 9001 and CMMI Level 3 and a Security Review Pack covers scope, data handling and subprocessors.
 - Never guarantee an outcome or compare Upcore with a named company.
@@ -43,7 +44,7 @@ RULES
 CORE FACTS
 COMPANY (/about): since 2020, clients in the US, UK, South Africa, Australia, Mauritius and India; delivery team in Mohali, India. Leadership: Gaurav Passi (Co-Founder & CEO, Claude Certified Architect), Shrikant Maniar (Executive Director, former Managing Director at Accenture), Shanker Dhand (Technical Head). ISO 27001:2022, ISO 9001:2015, CMMI Level 3. Rated 5.0 on Clutch and DesignRush.
 
-AI-NATIVE ENGINEERING, the flagship, for CTOs and CIOs (/ai-native-engineering): Upcore builds the client's features with the Upcore AI Engineering Kit; the AI writes the code, the client's standards shape every line, people hold every checkpoint ("The AI executes. People decide."). Claude Code in the client's repository; first stack Vite + React and Node + Express, more rule sets to follow; developers can keep Copilot or Cursor. Four layers: a CLAUDE.md rulebook, an 11-step workflow, blocking hooks, optional documentation. Steps: 01 feature check, 02 scope, 03 task breakdown, 04 task review (human gate), 05 plan, 06 coding, test-first, 07 automated tests and dependency scan, 08 human testing in the browser (gate), 09 review and break (gate), 10 completion check with code scan (gate), 11 the developer decides, then releases. Gates open only on the exact word "approved"; each decision is logged with who and when. Nothing merges or ships on its own. Security fails closed: Gitleaks on every commit, pnpm audit at step 7, Semgrep at step 10, no AI access to .env files. Proof: a real login feature through all 11 steps, 4 decisions surfaced before any code, 70 tests passed. Coming next: lanes for bug fixes and hotfixes, with security scans in every lane. Time savings (for example 1 to 3 days instead of 2 to 4 weeks per feature) are illustrative estimates, never results. Never say Upcore installs into Jira or Linear, auto-merges, uses risk scores, merge limits or feature flags, or charges an implementation fee. Engagement: a one-team pilot on real backlog features, measured on time per feature, human minutes at gates and issues caught before merge; then a written proposal. Joint teams work under one rulebook. No public price.
+AI-NATIVE ENGINEERING, the flagship, for CTOs and CIOs (/ai-native-engineering): Upcore builds the client's features with the Upcore AI Engineering Kit; the AI writes the code, the client's standards shape every line, people hold every checkpoint ("The AI executes. People decide."). Claude Code in the client's repository; first stack Vite + React and Node + Express, more rule sets to follow; developers can keep Copilot or Cursor. Four layers: a CLAUDE.md rulebook (stack, folder structure, architecture, data flow, naming, quality gates, hard bans; frontend and backend rules load only where they apply), an 11-step workflow, blocking hooks, optional documentation (scope, tasks, approval log, test cases). Steps: 01 feature check, 02 scope, 03 task breakdown, 04 task review (human gate), 05 plan, 06 coding, test-first, 07 automated tests and dependency scan, 08 human testing in the browser (gate), 09 review and break (gate), 10 completion check with code scan (gate), 11 the developer decides, then releases. Gates open only on the exact word "approved"; each decision is logged with who and when. Nothing merges or ships on its own. Security fails closed: Gitleaks on every commit, pnpm audit at step 7, Semgrep at step 10, no AI access to .env files. Proof: a real login feature through all 11 steps, 4 decisions surfaced before any code, 70 tests passed. Coming next: lanes for bug fixes and hotfixes, with security scans in every lane. Time savings (for example 1 to 3 days instead of 2 to 4 weeks per feature) are illustrative estimates, never results. Never say Upcore installs into Jira or Linear, auto-merges, uses risk scores, merge limits or feature flags, or charges an implementation fee. Engagement: a one-team pilot on real backlog features, measured on time per feature, human minutes at gates and issues caught before merge; then a written proposal. Joint teams work under one rulebook. No public price.
 
 AI GOVERNANCE, for CTOs, CISOs, CFOs (/ai-engineering-governance): inventory of every AI tool with an owner, AI spend by team and user, controls that keep sensitive data out of AI tools, AI-aware security checks on every commit, an audit trail from prompt to deploy; maps to SOC 2, HIPAA, GDPR, PCI-DSS and the EU AI Act. Policy live by Day 14, risk report at Day 30 (walk away owing only for work done), gates enforced by Day 90, then monthly oversight. Not guaranteed: certification, an auditor's or regulator's conclusion, legal compliance everywhere.
 
@@ -217,6 +218,10 @@ module.exports = async (req, res) => {
   if (inCheck.injection) {
     return res.status(200).json(Object.assign({ sources: [], flags: ['injection'], model: 'none' }, SAFE.injection));
   }
+  if (/\bsoc ?(2|ii|two)\b/i.test(last)) {
+    // the one approved answer (docs/BRAND-VOICE.md claims): no statement about Upcore and SOC 2 either way
+    return res.status(200).json(Object.assign({ sources: [{ t: 'Security & trust', u: '/security' }], flags: ['soc2-question'], model: 'none' }, SAFE.security));
+  }
   if (inCheck.offtopic) {
     return res.status(200).json(Object.assign({ sources: [], flags: ['offtopic'], model: 'none' }, SAFE.offtopic));
   }
@@ -273,6 +278,7 @@ module.exports = async (req, res) => {
     }
   }
   let reply = checked.reply, actions = out.actions || [];
+  if (/\b(cost|costs|price|prices|pricing|how much|budget|quote|rate|rates|fee|fees)\b/i.test(last) && !actions.length) actions = ['book', 'person'];
   if (pii) {
     reply += '\n\nI left out the personal details you shared, so they weren\u2019t passed to the AI. For anything specific to you, use Talk to a person.';
     if (!actions.includes('person')) actions = actions.concat('person');

@@ -31,12 +31,17 @@ JS = '<script src="/js/upcore-v4.js?v={V}" defer></script>\n<script src="/js/upc
 CONSENT = (C.TRACKING.split('</script>')[0] + '</script>').replace(
     'window.upcGTM=true;', 'window.upcConsentBanner=true;').replace(
     "dataLayer.push({tagging:'gtm',content_group:'__GROUP__'});", '') + '''
+<script>window.upcLater=(function(){var q=[],on=0,ev=['pointerdown','pointermove','keydown','touchstart','scroll','wheel'];function go(){if(on)return;on=1;ev.forEach(function(e){removeEventListener(e,go,{passive:true})});q.forEach(function(f){f()});q=null}ev.forEach(function(e){addEventListener(e,go,{passive:true})});return function(f){if(on)f();else q.push(f)}})();</script>
 <script>(function(){var done=0;function load(){if(done)return;done=1;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","xtvhi9nvqa");}
 var s=null,tz='';try{s=localStorage.getItem('upc_consent')}catch(e){}try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
 var eu=/^Europe\\//.test(tz)||/^Atlantic\\/(Reykjavik|Canary|Madeira|Faroe|Azores)$/.test(tz);
-if(s==='granted'||(!eu&&s!=='denied'))load();
+if(s==='granted'||(!eu&&s!=='denied'))upcLater(load);
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-consent="granted"]'))load()});})();</script>'''
 assert 'upcConsentBanner' in CONSENT and "tagging:'gtm'" not in CONSENT and '__GROUP__' not in CONSENT
+# Since 2026-12-04 these pages' tags also wait for the first interaction (the sitewide decision): window.upcLater(fn)
+# runs fn on the first pointer, key, touch, scroll or wheel event. Clarity uses it here; each page's own GTM snippet
+# and gtag.js loader call it too (hand-edited once, outside the markers). gtag('config'/'event') calls made before
+# then wait in dataLayer, so nothing a visitor does after interacting is lost.
 
 
 # ---------------------------------------------------------------- css/upcore-chrome.css (generated)

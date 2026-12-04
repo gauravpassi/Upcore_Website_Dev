@@ -11,7 +11,7 @@ import calm as K
 import article as A
 
 AINE = C.URL['aine']
-DEF = A.callout('Definition', '<p><b>AI-native engineering</b> is a way of building software in which AI agents do most of the routine design, coding and testing work, inside a delivery process designed for them: written specs, architecture rules the machine can check, checks that run on every change and block on errors, people who approve the risky steps, and a record of every decision. People set the rules, approve the work at set gates and decide what ships.</p>')
+DEF = A.callout('Definition', '<p><b>AI-native engineering</b> is a way of building software in which AI agents do most of the routine design, coding and testing work inside a delivery process designed for them. That process has written specs, architecture rules the machine can check, checks that run on every change and block on errors, people who approve the risky steps and a record of every decision. People set the rules, approve the work at set gates and decide what ships.</p>')
 
 S = []
 S.append(('definition', 'The short answer', f'''{DEF}
@@ -30,7 +30,7 @@ S.append(('vs-assisted', 'AI-assisted versus AI-native', f'''<p>The difference i
 <p>Neither is wrong. AI assistants are often the right first step. The trouble starts when output rises but the process around it stays the same: review queues grow, architecture drifts and nobody can say what changed or why.</p>'''))
 
 S.append(('why-now', 'Why it matters now', '''<p>When AI writes the first draft, the bottleneck moves. Writing code gets cheaper; reading, checking and trusting it does not. Senior engineers end up reviewing more code they did not write, often without the context of why it was written that way.</p>
-<p>Quality is the other pressure. Veracode&rsquo;s 2025 GenAI Code Security Report found that 45% of AI-generated code contained security flaws. Tools built to scan human-written code were not designed for the mistakes models make, such as importing packages that do not exist or quietly inverting a permission check.</p>
+<p>Quality is the other pressure. Veracode&rsquo;s 2025 GenAI Code Security Report found that in 45% of test cases, AI-written code introduced a top-10 security flaw. Tools built to scan human-written code were not designed for the mistakes models make, such as importing packages that do not exist or quietly inverting a permission check.</p>
 <p>Leadership feels it last but hardest: spend on AI tools rises, and nobody can show the board what it changed, what it broke or who approved it. An AI-native process is how you get those answers without slowing teams down.</p>'''))
 
 BLOCKS = [('A rulebook loaded before any code', 'Stack, folder structure, architecture, naming, quality gates and hard bans, written once per project and loaded in every AI session, with frontend and backend rules only where they apply.'),
@@ -44,7 +44,7 @@ BLOCKS = [('A rulebook loaded before any code', 'Stack, folder structure, archit
 blocks = ''.join(f'<li><b>{t}</b><span>{d}</span></li>' for t, d in BLOCKS)
 S.append(('building-blocks', 'The building blocks', f'''<p>Different teams name the stages differently, but an AI-native delivery process usually has these parts. Each one either gives the AI better input or makes its output cheaper to trust.</p>
 <ol class="ar-steps">{blocks}</ol>
-<p>Rigor scales with the change: a new system runs every step, a routine bug fix a lighter loop, and security scans run every time. What a faster lane skips is logged, not hidden. <a class="link" href="{AINE}#pipeline">See the 11 steps we run</a></p>'''))
+<p>Rigor scales with the change: a new system runs every step and a routine bug fix a lighter loop. Security scans run every time. What a faster lane skips is logged, not hidden. <a class="link" href="{AINE}#pipeline">See the 11 steps we run</a></p>'''))
 
 S.append(('roles', 'How the roles change', '''<p>AI-native engineering does not remove engineers. It changes where their time goes.</p>
 <ul class="ar-list"><li><b>Engineers</b> spend less time typing routine code and more time approving scope and tasks, testing in the browser, trying to break features and deciding releases.</li>
@@ -71,7 +71,7 @@ S.append(('mistakes', 'Common mistakes', '''<ul class="ar-list"><li><b>Buying to
 S.append(('start', 'How to start', f'''<ol class="ar-list ar-list--num"><li><b>Pick one team</b> with a real backlog, not a demo project.</li>
 <li><b>Write down the rules</b> that matter most: a handful of architecture decisions, API conventions and the schema.</li>
 <li><b>Put people at the risky steps:</b> approve tasks before code, test in the browser and review before anything ships.</li>
-<li><b>Agree the measures</b> and capture today&rsquo;s baseline.</li>
+<li><b>Agree on the measures</b> and capture today&rsquo;s baseline.</li>
 <li><b>Run real features through it</b>, then add lighter lanes for routine work only where the evidence supports it.</li></ol>
 <p>That is the shape of the pilot we run with clients: one team, real features from your backlog, measured on time per feature, human minutes at gates and issues caught before merge. <a class="link" href="{AINE}#engagement">How a pilot works</a></p>'''))
 
@@ -79,7 +79,7 @@ FAQ = [('Is AI-native engineering the same as vibe coding?', 'No. Vibe coding us
        ('Do we need new tools?', 'Usually not many. You need an AI coding agent that can load project rules and run checks, your repository, and scanners for secrets, dependencies and code. What changes is the process around them.'),
        ('Will it replace our engineers?', 'It changes their work rather than removing it. Routine code is drafted by AI; engineers write specs, approve the work at each gate and decide what ships.'),
        ('How long does it take to adopt?', 'A first team can usually run a pilot within weeks. Wider rollout depends on how many teams and repositories you have and how quickly the checks earn trust on your own codebase.'),
-       ('How is it governed?', f'Through the process itself: rules are written down, checks block on every change, people approve at set gates, and every step is logged with who decided. For governance of AI use beyond engineering, see <a class="link" href="{C.URL["gov"]}">AI Governance</a>.')]
+       ('How is it governed?', f'Through the process itself: rules are written down, checks block on every change, people approve at set gates and every step is logged with who decided. For governance of AI use beyond engineering, see <a class="link" href="{C.URL["gov"]}">AI Governance</a>.')]
 
 trail = [(C.URL['home'], 'Home'), (C.URL['insights'], 'Insights'), (None, 'What is AI-native engineering?')]
 aside = f'<div class="ar-aside-cta"><p class="h-col">Put it into practice</p><p>See the 11 steps we run, and how a pilot works.</p><a class="link" href="{AINE}">AI-Native Engineering</a></div>'

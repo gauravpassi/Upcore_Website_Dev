@@ -17,7 +17,7 @@ lk = ''.join(f'<li><a href="{h}"><b>{t}</b><span>{d}</span><i aria-hidden="true"
 body = f'''<section class="h-hero h-hero--page" aria-labelledby="hero-h"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
 <p class="h-eyebrow" data-reveal>Page not found</p>
 <h1 id="hero-h" class="t-display" data-split>This page has moved <span class="hl">or no longer exists.</span></h1>
-<p class="t-lead" data-reveal style="--d:3">We recently reorganised the site. These are the places most people are looking for.</p>
+<p class="t-lead" data-reveal style="--d:3">We recently reorganized the site. These are the places most people are looking for.</p>
 <div class="hero-ctas" data-reveal style="--d:4">{C.btn("404", pulse=True)}<a class="link" href="{C.URL["home"]}">Go to the homepage</a></div>
 </div></section>
 <section class="h-sec h-sec--tight" aria-label="Popular pages"><div class="wrap"><div class="h-router h-router--one"><ul>{lk}</ul></div></div></section>'''

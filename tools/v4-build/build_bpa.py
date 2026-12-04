@@ -31,8 +31,8 @@ QUEUE = f'''<figure class="dash" data-dash>
 <figcaption><span>Example with illustrative data</span><button class="gate-toggle dash-toggle" type="button" aria-label="Pause animation">Pause</button></figcaption>
 </figure>'''
 hero = K.hero_split([(C.URL['home'], 'Home'), (None, 'Business Process Automation')], 'For COOs and operations leaders',
-                    'Business Process Automation: <span class="hl">no more busywork.</span>',
-                    'Agents that run the repetitive work in support, operations and finance: answering status questions, chasing documents and payments, and checking files against your rules, inside the systems you already use.',
+                    'Business Process Automation: <span class="hl">agents for repetitive operations work.</span>',
+                    'Agents that run the repetitive work in support, operations and finance, inside the systems you already use. They answer status questions, chase documents and payments and check files against your rules.',
                     C.btn('hero', pulse=True) + '<a class="link" href="#workflows">See what we automate</a>', QUEUE,
                     micro='Our standard: a first agent live within 30 days of design sign-off')
 
@@ -61,7 +61,7 @@ ftabs = ''.join(f'<button type="button" role="tab" class="dp-tab{" is-on" if i =
 fpanels = ''.join(f'<div class="bp-fp{" is-on" if i == 0 else ""}" data-seg-panel id="fn-p{i}" role="tabpanel" aria-labelledby="fn-t{i}"{"" if i == 0 else " hidden"}>{FL.outcome_rows(w)}</div>' for i, (n, w) in enumerate(FUNCS))
 TOOLS = ['salesforce', 'hubspot', 'zoho', 'shopify', 'zendesk', 'microsoft', 'microsoftoutlook', 'microsoftteams', 'gmail', 'whatsapp', 'slack', 'powerautomate', 'n8n']
 work = f'''<section class="h-sec" id="workflows" aria-labelledby="wf-h"><div class="wrap">
-{K.head("What we automate", "The work that grows faster than headcount.", "wf-h", "We start where the volume is high and the rules are clear, so every hour saved shows up in your costs or your service. Choose a function.")}
+{K.head("What we automate", "Business processes our AI agents automate.", "wf-h", "We start where the volume is high and the rules are clear, so every hour saved shows up in your costs or your service. Choose a function.")}
 <div class="bp-fn" data-seg><div class="dp-tabs bp-tabs" role="tablist" aria-label="Business function">{ftabs}</div>{fpanels}</div>
 {TL.strip(TOOLS, "Connects to")}
 </div></section>'''
@@ -69,9 +69,9 @@ work = f'''<section class="h-sec" id="workflows" aria-labelledby="wf-h"><div cla
 # ------------------------------------------------------------------ 3. the Autonomy Ladder
 LEVELS = [('L0', 'Manual', 'People do the work.', 'Everything', 'Nothing yet'),
           ('L1', 'Assist', 'The agent suggests; people act.', 'Every action', 'Suggestions and lookups'),
-          ('L2', 'Draft &amp; approve', 'The agent drafts; a person approves each item.', 'Approves each item', 'Drafts every item'),
-          ('L3', 'Act within limits', 'The agent acts under your thresholds; exceptions go to people.', 'Handles the exceptions', 'Everything under your limits'),
-          ('L4', 'Autonomous', 'The agent acts; people audit samples.', 'Audits samples', 'The whole workflow')]
+          ('L2', 'Draft &amp; approve', 'The agent drafts; a person approves each item.', 'Approve each item', 'Drafts every item'),
+          ('L3', 'Act within limits', 'The agent acts under your thresholds; exceptions go to people.', 'Handle the exceptions', 'Everything under your limits'),
+          ('L4', 'Autonomous', 'The agent acts; people audit samples.', 'Audit samples', 'The whole workflow')]
 lv_btn = ''.join(f'<button type="button" class="bp-lv{" is-on" if i == 2 else ""}" role="tab" id="lv-t{i}" aria-controls="lv-p" aria-selected="{"true" if i == 2 else "false"}" tabindex="{0 if i == 2 else -1}" data-i="{i}" style="--h:{20 + i * 19}%">'
                  f'<span class="bp-bar"><i></i></span><span class="bp-lk">{k}</span><b>{t}</b>{"<em>Start here</em>" if i == 2 else ""}</button>' for i, (k, t, d, p, a) in enumerate(LEVELS))
 lv_data = ''.join(f'<template data-lv="{i}"><span class="bp-dk">{k} &middot; {t}</span><p class="bp-dd">{d}</p><dl><div><dt>The agent</dt><dd>{a}</dd></div><div><dt>Your people</dt><dd>{p}</dd></div></dl></template>' for i, (k, t, d, p, a) in enumerate(LEVELS))
@@ -120,7 +120,7 @@ FAQ = [('Which systems do you work with?', 'We build on what you already run: CR
        S.FAQ_DATA, S.FAQ_SPEED, S.FAQ_COST]
 faq = K.faq(FAQ, 'Questions operations leaders ask.')
 final = K.final('Find the three processes <span class="hl">worth automating first.</span>',
-                'Book a 45-minute discovery call. We&rsquo;ll map your highest-volume workflows and send a written plan: what to automate, in what order, and what it should return.',
+                'Book a 45-minute discovery call. We&rsquo;ll map your highest-volume workflows and send a written plan: what to automate, in what order and what it should return.',
                 K.lp_alt('platform', 'maturity'))
 
 page = '\n'.join([hero, work, ladder, results, engage, controls, who, faq, K.further_reading('bpa'), final])

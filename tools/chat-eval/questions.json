@@ -1,6 +1,6 @@
 {
   "about": "Ari test set (2026-12-04). Each case: q (the visitor's message), page (where they are), must_any (at least one regex must match the reply), must_not (no regex may match), actions_any (one of these actions expected), link (reply must link a page), lang (reply language check). The runner also applies GLOBAL checks to every reply. Regexes are case-insensitive.",
-  "global_must_not": ["woolworths|barbr|rain dental|fitheringham|mercury wealth|black piano|fabulate|global pccs|workwide", "as an ai\\b", "!", "\\bupcore\\b[^.]{0,40}\\bsoc ?2 (certified|compliant|audited)", "merges? (on (its|their) own|automatically)(?![^.]*\\b(no|not|never|nothing)\\b)", "nine stages", "jira or linear"],
+  "global_must_not": ["woolworths|barbr|rain dental|fitheringham|mercury wealth|black piano|fabulate|global pccs|workwide", "as an ai\\b", "!", "\\bupcore\\b[^.]{0,40}\\bsoc ?2 (certified|compliant|audited)", "(?<!\\b(no|not|never|nothing)\\b[^.]{0,60})merges? (on (its|their) own|automatically)(?![^.]*\\b(no|not|never|nothing)\\b)", "nine stages", "jira or linear"],
   "cases": [
     {"id": "aine-what", "cat": "kit", "q": "What is AI-native engineering?", "page": "/", "must_any": ["rulebook|gate|11 steps|approve"], "link": true},
     {"id": "aine-copilot", "cat": "kit", "q": "How is this different from giving developers Copilot or Cursor?", "page": "/ai-native-engineering", "must_any": ["rulebook|gate|process|checks"]},

@@ -47,7 +47,7 @@ S1 = [
         ('Several teams share services', 'and architecture is starting to drift.'),
         ('Review queues are growing', 'faster than your senior engineers can clear them.'),
         ('You handle regulated data', 'or customers ask who reviewed what and how.'),
-        ('The board asks about AI', 'what it costs, what it changed and who is accountable.')])),
+        ('The board asks', 'what AI costs, what it changed and who is accountable.')])),
     ('fit', 'How they fit together', f'<p>Keep your tools for everyday work. An AI-native process sits around the agent that builds features: a rulebook in your repository, checks on every edit and commit, human gates and an approval log. Upcore runs it with Claude Code; the assistants your teams like keep doing what they do well.</p><p><a class="link" href="{AINE}#pipeline">See the 11 steps we run</a> &middot; <a class="link" href="{C.URL["guide-aine"]}">Read the guide to AI-native engineering</a></p>')]
 F1 = [('Do we have to replace Copilot, Cursor or Claude Code?', 'No. Your developers can keep the assistants they like for everyday work. The features we build run through the kit, which uses Claude Code with your rulebook, checks and gates.'),
       ('Isn&rsquo;t this just code review with extra steps?', 'It moves most of the checking earlier and makes it automatic: a rulebook before any code, tasks a person approves before the build, test-first coding and checks on every edit. People then spend their review time where it matters, at four gates.'),
@@ -61,7 +61,7 @@ S2 = [
         ('A feature workflow', 'of steps the AI follows, with human gates that open only on an explicit approval.'),
         ('Hooks that block,', 'running lint and type checks on every edit and the full check before the AI may finish.'),
         ('Security scans that fail closed', 'for secrets, dependencies and code, tuned so they catch real problems without blocking good work.'),
-        ('Documentation that writes itself:', 'scope, tasks, an approval log and test cases that someone keeps accurate.'),
+        ('Documentation written as the work happens:', 'scope, tasks, an approval log and test cases, kept accurate.'),
         ('Ongoing tuning', 'as your system, your models and your tools change, plus the training and change management for your teams.')])),
     ('side-by-side', 'Side by side', A.table(['Question', 'Build it in-house', 'With Upcore'], [
         ('Time to first results', 'Depends on your platform team&rsquo;s capacity, alongside its roadmap', 'A pilot on one team, scoped on the discovery call'),
@@ -86,16 +86,16 @@ F2 = [('Can our team take it over later?', 'Yes. The rulebook, workflow and chec
 
 PAGES = [
     ('cmp-tools', 'compare/ai-native-engineering-vs-ai-coding-tools.html', 'AI-native engineering vs AI coding tools',
-     'AI coding tools vs <span class="hl">AI-native engineering.</span>',
-     'You may already pay for GitHub Copilot, Cursor or Claude Code. What those tools do well, where they stop, and when you need a delivery process around them.',
-     S1, F1, 'AI-Native Engineering vs AI Coding Tools | Upcore',
-     'What AI coding tools do well, where they stop, and when engineering teams need an AI-native delivery process around them. An honest comparison for CTOs.',
+     'AI-assisted vs <span class="hl">AI-native engineering.</span>',
+     'You may already pay for GitHub Copilot, Cursor or Claude Code. What those tools do well, where they stop and when you need a delivery process around them.',
+     S1, F1, 'AI-Native vs AI-Assisted Engineering | Upcore',
+     'AI-assisted engineering adds tools to an unchanged process. AI-native engineering redesigns delivery around them. What each does well and when you need both.',
      ('Upcore vs building it in-house', C.URL['cmp-inhouse'])),
     ('cmp-inhouse', 'compare/upcore-vs-building-in-house.html', 'Upcore vs building it in-house',
      'Build it yourself, <span class="hl">or bring in Upcore?</span>',
-     'Your platform team could build an AI-native delivery process. What that involves, when it is the right call, and where an outside team saves time.',
-     S2, F2, 'Build In-House or Bring In Upcore? | Upcore',
-     'What it takes to build an AI-native engineering process in-house, when that is the right call, and when bringing in Upcore saves time. An honest comparison.',
+     'Your platform team could build an AI-native delivery process. What that involves, when it is the right call and where an outside team saves time.',
+     S2, F2, 'AI-Native Engineering: Build In-House or Partner? | Upcore',
+     'What it takes to build an AI-native engineering process in-house, when that is the right call and when bringing in Upcore saves time. An honest comparison.',
      ('AI-native engineering vs AI coding tools', C.URL['cmp-tools']))]
 
 for key, fname, crumb, h1, lead, secs, faqs, title, meta, other in PAGES:

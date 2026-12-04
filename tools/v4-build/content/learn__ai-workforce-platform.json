@@ -65,20 +65,7 @@
    "AI agents that chase documents and payments, answer status questions and update your systems, with people approving what matters."
   ]
  ],
- "stats": [
-  [
-   "6–8",
-   "Average AI tools an enterprise pays for before consolidating"
-  ],
-  [
-   "40%",
-   "Average utilisation rate of enterprise AI SaaS tools"
-  ],
-  [
-   "1",
-   "Unified platform needed to replace all of them"
-  ]
- ],
+ "stats": [],
  "sections": [
   [
    "why-platform-and-not-just-ai-tools",
@@ -115,5 +102,5 @@
   "Business Process Automation",
   "/platform"
  ],
- "updated": "2026-10-07"
+ "updated": ""
 }

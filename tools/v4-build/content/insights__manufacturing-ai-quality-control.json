@@ -1,7 +1,7 @@
 {
  "file": "insights/manufacturing-ai-quality-control.html",
  "path": "/insights/manufacturing-ai-quality-control",
- "title": "Why Manufacturing Teams Catch Defects Too Late | Upcore",
+ "title": "AI Quality Control Agents for Manufacturing | Upcore",
  "meta": "Manufacturing defects surface in the field months after shipment. See how an AI quality control agent spots patterns across shifts and lines in hours.",
  "robots": "",
  "published": "2026-03-06",
@@ -74,5 +74,5 @@
   "Business Process Automation",
   "/platform"
  ],
- "updated": "2026-10-07"
+ "updated": ""
 }

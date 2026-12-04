@@ -65,20 +65,7 @@
    "AI agents that chase documents and payments, answer status questions and update your systems, with people approving what matters."
   ]
  ],
- "stats": [
-  [
-   "4",
-   "Major enterprise AI agent frameworks worth evaluating"
-  ],
-  [
-   "0",
-   "Of them offer out-of-the-box enterprise compliance"
-  ],
-  [
-   "30 days",
-   "Upcore deployment regardless of underlying framework"
-  ]
- ],
+ "stats": [],
  "sections": [
   [
    "autogen-langchain-vertex-ai-copilot-studio-what-",
@@ -110,5 +97,5 @@
   "Fractional FDE",
   "/forward-deployed-engineer"
  ],
- "updated": "2026-10-07"
+ "updated": ""
 }

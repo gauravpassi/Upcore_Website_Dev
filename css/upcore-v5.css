@@ -2382,5 +2382,6 @@ body{font-size:var(--fs-md);line-height:1.6;}
 /* About statement: words not yet lit stay readable (3.8:1, large text) instead of 1.4:1 */
 .ab-lit.is-live .lw{color:#7A858B;}
 .ab-lit.is-live .lw.on{color:var(--ink);}
-/* Stage 5 speed: the footer is laid out only when it nears the screen (nothing scroll-driven comes after it) */
-.foot{content-visibility:auto;contain-intrinsic-size:auto 640px;}
+/* hero log: older rows are dimmed by colour, not 45% opacity, so they keep 5:1 contrast */
+.fl-log li.is-old{opacity:1;}
+.fl-log li.is-old,.fl-log li.is-old code,.fl-log li.is-old em,.fl-log .r-hi.is-old em{color:#5D6B73;}

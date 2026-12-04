@@ -68,7 +68,7 @@ def page(slug, name, d):
     wf_inner = d['wf_custom'] if d.get('wf_custom') else FL.outcome_rows(d['workflows'])
     blocks.append(f'''<section class="h-sec{" h-sec--alt" if d.get("stats") else ""}" id="workflows" aria-labelledby="wf-h"><div class="wrap">
 {K.head(d.get("wf_eyebrow", "What we automate"), plain(d["wf_h2"]), "wf-h", d["wf_lead"])}
-{wf_inner}{TL.strip(d["tools"], "Connects to") if d.get("tools") else ""}</div></section>''')
+{wf_inner}{TL.strip(d["tools"], "Connects to") if d.get("tools") else (f'<div class="h-works"><span>{d["works"]}</span></div>' if d.get("works") else "")}</div></section>''')
 
     c1, c2 = d.get('ba_cols', ('Today', 'With agents'))
     blocks.append(f'''<section class="h-sec{"" if d.get("stats") else " h-sec--alt"}" aria-labelledby="ba-h"><div class="wrap gap-grid">

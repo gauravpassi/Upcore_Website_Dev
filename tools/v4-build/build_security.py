@@ -78,7 +78,7 @@ answers = f'''<section class="h-sec" id="answers" aria-labelledby="qa-h"><div cl
 </div></section>'''
 
 # ------------------------------------------------------------------ 3. how code and data are handled
-HANDLE = [('<path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="m9 13 2 2 4-4"/>', 'Repository access', 'OAuth with the minimum permissions: read access to the branches in your SOW. Write access only if you opt in to automated pull-request comments. Revoked at the end of the engagement or whenever you ask.'),
+HANDLE = [('<path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="m9 13 2 2 4-4"/>', 'Repository access', 'OAuth with the minimum permissions, scoped to the branches in your SOW: read access for AI Governance and review work, and for AI-Native Engineering builds the access the SOW sets out. Revoked at the end of the engagement or whenever you ask.'),
           ('<path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/>', 'Code retention', 'No code is copied to Upcore systems. Snippets shared for AI-assisted review are processed in context and not stored after the session. Audit-log entries are kept for the engagement and handed to you when it ends.'),
           ('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>', 'Data residency', 'Analysis uses the model provider&rsquo;s regional endpoint nearest your data. EU clients get EU-region endpoints by default; US-only residency is configured at onboarding. The specifics are written into your DPA.'),
           ('<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>', 'Access controls', 'Only the named people on your engagement can reach your environment, unless you approve someone else. Credentials are held in an ISO 27001-compliant credential management system.'),
@@ -96,7 +96,7 @@ CTL = [('Model providers train on your data', 'No'), ('Data processing agreement
 ctl = ''.join(f'<div class="sc-row" data-reveal style="--d:{i % 3}"><dt>{k}</dt><dd class="{"is-no" if v == "No" else ""}">{v}</dd></div>' for i, (k, v) in enumerate(CTL))
 ai = f'''<section class="h-sec" id="ai" aria-labelledby="ai-h"><div class="wrap ab-split">
 <div>{K.eyebrow("AI in our delivery")}<h2 id="ai-h" class="h-h2 h-h2--sm" data-reveal>Which AI sees your code, and on what terms.</h2>
-<p class="sc-side" data-reveal style="--d:1">We use enterprise-tier model APIs for assisted work, the same way your engineers use Copilot or Cursor, but under documented access controls and data processing agreements. Clients who cannot send code to any external API can run open-weight models on their own infrastructure.</p></div>
+<p class="sc-side" data-reveal style="--d:1">We use enterprise-tier model APIs to build and review your code, under documented access controls and data processing agreements. When we build features, the AI Engineering Kit adds five protections that fail closed: a secret scan on every commit (Gitleaks), a package scan at step 7 (pnpm audit), a code scan at step 10 (Semgrep), no AI access to .env files, and outside text treated as information, never instructions. If a scanner can&rsquo;t run, the commit is blocked. Clients who cannot send code to any external API can run open-weight models on their own infrastructure.</p></div>
 <dl class="sc-ctl">{ctl}</dl></div></section>'''
 
 # ------------------------------------------------------------------ 5. frameworks (reuses the stage explorer)

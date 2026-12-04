@@ -29,7 +29,7 @@ DELIVERY = f'''<figure class="fo-port" data-portfolio>
 <figcaption><span>Example with illustrative data</span><button class="gate-toggle fo-toggle" type="button" aria-label="Replay animation">Replay</button></figcaption>
 </figure>'''
 hero = K.hero_split([(C.URL['home'], 'Home'), (None, 'Fractional FDE')], 'Fractional FDE &middot; part of every week',
-                    'Forward Deployed Engineer: your AI pilot, <span class="hl">live.</span>',
+                    'Fractional Forward Deployed Engineer: your AI pilot, <span class="hl">live.</span>',
                     'A senior engineer joins your team part of every week, builds on your real systems and data, ships the agent and stays to keep it working. No full-time hire needed.',
                     C.btn('hero', pulse=True) + '<a class="link" href="#stages">See how it works</a>', DELIVERY)
 
@@ -66,7 +66,7 @@ STAGES = [('01', 'Discover', ['Maps how the work is really done, step by step', 
           ('05', 'Iterate', ['The engineer who built it maintains it', 'Tracks accuracy, edge cases and drift, and fixes them early', 'Adds the next workflow on the same retainer'])]
 st = ''.join(f'<li class="fo-ph" data-reveal style="--d:{i}"><span class="fo-node" aria-hidden="true"></span><span class="fo-days">Stage {n}</span><h3>{t}</h3><ul>{"".join(f"<li>{x}</li>" for x in items)}</ul></li>' for i, (n, t, items) in enumerate(STAGES))
 stages = f'''<section class="h-sec" id="stages" aria-labelledby="st-h"><div class="wrap">
-{K.head("How it works", "Five stages. One owner.", "st-h", "Most AI projects skip the last stage. Yours doesn&rsquo;t: the engineer who ships it stays to keep it working.")}
+{K.head("How it works", "How a fractional FDE works: five stages, one owner.", "st-h", "Most AI projects skip the last stage. Yours doesn&rsquo;t: the engineer who ships it stays to keep it working.")}
 <ol class="fo-phases fd-phases" data-reveal><span class="fo-rail" aria-hidden="true"><i></i></span>{st}</ol>
 </div></section>'''
 

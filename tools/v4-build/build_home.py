@@ -57,7 +57,7 @@ hero = f'''<section class="h-hero" aria-labelledby="hero-h"><div class="hero-glo
 <div class="h-hero-copy">
 <p class="h-eyebrow" data-reveal>AI-Native Engineering &middot; for CTOs and CIOs</p>
 <h1 id="hero-h" class="t-hero" data-split>Ship AI-written code <span class="hl">you can trust.</span></h1>
-<p class="t-lead" data-reveal style="--d:3">We build your features with the Upcore AI Engineering Kit: your rulebook loads before any code, a person approves at four gates, and every step is logged.</p>
+<p class="t-lead" data-reveal style="--d:3">We build your features with the Upcore AI Engineering Kit: your rulebook loads before any code, a person approves at four gates and every step is logged.</p>
 <div class="hero-ctas" data-reveal style="--d:4">{C.btn("hero", pulse=True)}<a class="link" href="#pilot">See how a pilot works</a></div>
 <p class="hero-micro" data-reveal style="--d:4">45 minutes &middot; a written plan, whether or not we work together</p>
 </div>
@@ -98,7 +98,7 @@ estimate = f'''<section class="h-sec h-sec--tight h-calc-sec" id="estimate" aria
 <div class="hot"><b data-o="fte">1.7</b><span>full-time senior engineers reading AI-written code</span></div>
 <div><b data-o="year">3,467</b><span>hours a year</span></div></div>
 <p class="calc-note">An estimate from your own inputs, not a promise. The pilot measures the real figures on your team.</p>
-<div class="hero-ctas">{C.btn("estimator", cls="btn btn--sm", label="Check these numbers with us")}</div></div>
+<div class="hero-ctas">{C.btn("estimator", cls="btn btn--sm", label="Book a call to check these numbers")}</div></div>
 </div></section>'''
 
 # ------------------------------------------------------------------ 3. how it works: the kit's four layers, each with a small artifact
@@ -114,7 +114,7 @@ MINI = {
 }
 STEPS = [('rules', 'Rules', 'Your stack, structure, naming, quality gates and hard bans load before any code, with frontend and backend rules only where they apply.'),
          ('workflow', 'Workflow', 'Every feature runs 11 steps. The AI checks what exists, scopes, plans and writes tests first; four human gates open only with the word &ldquo;approved&rdquo;.'),
-         ('enforce', 'Enforcement', 'Checks run as code and block, not suggest: on every edit, before the AI may finish, and at every commit and gate. If a scanner can&rsquo;t run, the commit is blocked.'),
+         ('enforce', 'Enforcement', 'Checks run as code and block, not suggest: on every edit, before the AI may finish and at every commit and gate. If a scanner can&rsquo;t run, the commit is blocked.'),
          ('docs', 'Documentation', 'Scope, tasks, the approval log and test cases are written after every gate and mirrored to Google Drive. Your developer decides the release.')]
 
 ROW = lambda c, k, v: f'<div class="sv-row {c}"><i class="st"></i><span class="k">{k}</span><span class="v">{v}</span></div>'
@@ -138,7 +138,7 @@ STORY = f'''<div class="story" data-story><ol class="story-steps">{story_steps}<
 how = f'''<section class="h-sec h-sec--alt" id="how" aria-labelledby="how-h"><div class="wrap">
 {eyebrow("How it works")}
 <div class="h-head"><h2 id="how-h" class="h-h2" data-reveal>Four layers keep the AI on your standards.</h2>
-<p class="h-lead" data-reveal style="--d:1">The Upcore AI Engineering Kit. Your standards travel with the project, the AI follows them in every session, and a person approves every risky step.</p></div>
+<p class="h-lead" data-reveal style="--d:1">The Upcore AI Engineering Kit. Your standards travel with the project, the AI follows them in every session and a person approves every risky step.</p></div>
 {STORY}
 <div class="h-works"><span>Runs with Claude Code in your repository &middot; checks by Gitleaks, pnpm audit and Semgrep</span><a class="link" href="{C.URL["aine"]}#pipeline">See the 11 steps</a></div>
 </div></section>'''
@@ -152,7 +152,7 @@ q = TESTIMONIALS['eng'][0]
 quote_txt = 'I have worked with Upcore many times on projects big and small. Their expertise, network, and professionalism is second to none.'
 proof = f'''<section class="band h-sec h-proof-band" aria-labelledby="res-h"><div class="spot" aria-hidden="true"></div><div class="wrap">
 {eyebrow("Results")}
-<h2 id="res-h" class="h-h2" data-reveal>Already running in production.</h2>
+<h2 id="res-h" class="h-h2" data-reveal>Upcore work in production.</h2>
 <ul class="h-results">{res}</ul>
 <figure class="h-quote" data-reveal><span class="h-qmark" aria-hidden="true">&ldquo;</span><blockquote><p>{quote_txt}</p></blockquote><figcaption>{q[1]}</figcaption></figure>
 <div class="h-proof-foot"><a class="link" href="/results">See all results</a><span>Results as reported from our engagements. Ask us for a reference call.</span></div>
@@ -160,7 +160,7 @@ proof = f'''<section class="band h-sec h-proof-band" aria-labelledby="res-h"><di
 
 # ------------------------------------------------------------------ 5. pilot
 PATH_STEPS = [('Discovery call', '45 minutes on your codebase, your conventions and where AI is already writing code.'),
-              ('Written plan', 'Scope, success measures and commercials for a pilot, in writing, whether or not we work together.'),
+              ('Written plan', 'Scope, success measures and pricing for a pilot, in writing, whether or not we work together.'),
               ('Pilot on one team', 'Real features from your backlog, built through all 11 steps with the kit tuned to your codebase.'),
               ('Results review', 'The numbers against your baseline, before you decide anything wider.')]
 MEASURES = ['Time per feature', 'Human minutes at gates', 'Issues caught before merge']
@@ -171,7 +171,7 @@ pil = ''.join(f'<div data-reveal style="--d:{i}"><dt>{k}</dt><dd>{v}</dd></div>'
 pilot = f'''<section class="h-sec" id="pilot" aria-labelledby="pilot-h"><div class="wrap h-pilot">
 <div class="h-pilot-k">{eyebrow("Start small")}
 <h2 id="pilot-h" class="h-h2" data-reveal>Prove it on one team first.</h2>
-<p class="h-lead" data-reveal style="--d:1">No price list and no long contract up front. Commercials are agreed on the discovery call, and you get a written proposal with a fixed scope and price before any build starts.</p>
+<p class="h-lead" data-reveal style="--d:1">No price list and no long contract up front. We agree pricing and terms on the discovery call, then send a written proposal with a fixed scope and price before any build starts.</p>
 <div class="hero-ctas" data-reveal style="--d:2">{C.btn("pilot")}<a class="link" href="{C.URL["aine"]}#engagement">How the pilot works</a></div></div>
 <dl class="h-pilot-spec">{pil}</dl></div>
 <div class="wrap h-path"><p class="h-col">From first call to results</p>{FL.timeline(PATH_STEPS)}
@@ -206,8 +206,8 @@ router = f'''<section class="h-sec h-sec--tight" id="who-we-help" aria-labelledb
 
 # ------------------------------------------------------------------ 7. objections
 FAQ = [('How is this different from giving developers Copilot or Cursor?', 'Those tools generate code. The kit is the governed process around the AI: your rulebook loaded before any code, an 11-step workflow with four human gates, checks that block on every edit, scans that fail closed and a written trail for every feature. Without that process, AI-written code still depends on someone catching its guesses in review.'),
-       ('Do we have to change our stack?', 'The kit runs with Claude Code inside your repository. The first rule sets cover Vite + React and Node + Express; Next.js, Django and mobile follow as new rule sets. Documentation can mirror to a Google Drive folder your managers already use.'),
-       ('Where is your team, and how do you handle time zones?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia and Mauritius. Working hours and your point of contact are agreed in the pilot plan.'),
+       ('Do we have to change our stack?', 'The kit runs with Claude Code inside your repository. The first rule sets cover Vite + React and Node + Express; Next.js, Django and mobile rule sets are coming next. Documentation can mirror to a Google Drive folder your managers already use.'),
+       ('Where is your team, and how do you handle time zones?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia, Mauritius and India. Working hours and your point of contact are agreed in the pilot plan.'),
        ('What does it cost?', 'We don&rsquo;t publish a price list. You start with a one-team pilot measured on time per feature, human minutes at gates and issues caught before merge. After the discovery call you get a written proposal with a fixed scope and price before any build starts.')]
 fq = ''.join(f'<details><summary>{a}<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>{b}</p></div></details>' for a, b in FAQ)
 faq = f'''<section class="h-sec" aria-labelledby="faq-h"><div class="wrap h-faq">
@@ -219,7 +219,7 @@ final = f'''<section class="band band--flow cta-band h-cta" aria-labelledby="cta
 <h2 id="cta-h" class="t-display" data-reveal>The AI executes. <span class="hl">People decide.</span></h2>
 <p class="t-lead" data-reveal style="--d:1">Book a 45-minute discovery call. We&rsquo;ll look at your codebase and conventions and send a written plan for a one-team pilot, whether or not we work together.</p>
 <div class="hero-ctas" data-reveal style="--d:2">{C.btn("cta_final", cls="btn btn--cyan")}</div>
-<p class="cta-alt" data-reveal style="--d:3">Not ready for a call? <a href="/lp/governance-index?utm_source=website&amp;utm_medium=home&amp;utm_campaign=cta_secondary">Get your AI Governance Score in 2 minutes <span aria-hidden="true">&rarr;</span></a></p>
+<p class="cta-alt" data-reveal style="--d:3">Not ready for a call? <a href="/lp/governance-index?utm_source=website&amp;utm_medium=home&amp;utm_campaign=cta_secondary">Score your AI code governance in 2 minutes <span aria-hidden="true">&rarr;</span></a></p>
 </div></section>'''
 
 home = '\n'.join([hero, problem, estimate, how, proof, pilot, security, router, faq, K.further_reading('home'), final])

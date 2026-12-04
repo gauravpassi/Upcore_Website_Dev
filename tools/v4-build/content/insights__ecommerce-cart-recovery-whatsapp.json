@@ -1,7 +1,7 @@
 {
  "file": "insights/ecommerce-cart-recovery-whatsapp.html",
  "path": "/insights/ecommerce-cart-recovery-whatsapp",
- "title": "The 78-Minute Window: WhatsApp Cart Recovery | Upcore",
+ "title": "WhatsApp Cart Recovery for Ecommerce in India | Upcore",
  "meta": "Cart abandonment is a timing and channel problem. See how a WhatsApp cart recovery agent reaches shoppers inside the 78-minute window, before intent fades.",
  "robots": "",
  "published": "2026-03-06",
@@ -56,8 +56,8 @@
   ],
   [
    "what-upcore-s-clients-see",
-   "What Upcore's Clients See",
-   "<p>Platforms deploying WhatsApp cart recovery agents see measurable and sustained outcome uplifts. Cart recovery rates typically increase by 25% to 40%, depending on the platform's baseline email recovery rate and the size of their WhatsApp subscriber base. A platform recovering 12% of abandoned carts with email might see that increase to 17% to 19% with WhatsApp agents deployed. The recovered orders tend to have slightly higher average order values than baseline because the agent is targeting higher-value carts for faster messaging.</p>\n            \n            <p>It is important to understand what this does and does not do. A WhatsApp recovery agent does not fix pricing that is uncompetitive. It does not make up for poor product descriptions or bad reviews. It does not solve discovery problems. What it does is recover revenue from customers who were already convinced enough to add items to their cart but were not convinced enough by the first time to check out. It operates within the domain of conversion optimisation, not demand generation. The agent is working with customers who have already demonstrated intent.</p>\n            \n            <p>Repeat customers see the highest value because the agent has established trust with them. First-time customers show lower recovery rates because a WhatsApp message from an unknown platform carries some friction. But even for first-time customers, WhatsApp recovery typically outperforms email because of the channel's higher open rate and the speed of the message delivery. Over time, repeat recoveries build customer familiarity with the recovery process and improve outcomes.</p>"
+   "What to expect from a WhatsApp recovery agent",
+   "<p>Platforms deploying WhatsApp cart recovery agents see measurable and sustained outcome uplifts. Cart recovery rates can rise meaningfully (illustrative; your baseline decides), depending on the platform's baseline email recovery rate and the size of their WhatsApp subscriber base. A platform recovering 12% of abandoned carts with email might see that increase to 17% to 19% with WhatsApp agents deployed. The recovered orders tend to have slightly higher average order values than baseline because the agent is targeting higher-value carts for faster messaging.</p>\n            \n            <p>It is important to understand what this does and does not do. A WhatsApp recovery agent does not fix pricing that is uncompetitive. It does not make up for poor product descriptions or bad reviews. It does not solve discovery problems. What it does is recover revenue from customers who were already convinced enough to add items to their cart but were not convinced enough by the first time to check out. It operates within the domain of conversion optimisation, not demand generation. The agent is working with customers who have already demonstrated intent.</p>\n            \n            <p>Repeat customers see the highest value because the agent has established trust with them. First-time customers show lower recovery rates because a WhatsApp message from an unknown platform carries some friction. But even for first-time customers, WhatsApp recovery typically outperforms email because of the channel's higher open rate and the speed of the message delivery. Over time, repeat recoveries build customer familiarity with the recovery process and improve outcomes.</p>"
   ],
   [
    "closing-the-channel-shift-in-indian-ecommerce",
@@ -74,5 +74,5 @@
   "Business Process Automation",
   "/platform"
  ],
- "updated": "2026-10-07"
+ "updated": ""
 }

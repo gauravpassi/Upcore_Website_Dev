@@ -615,3 +615,13 @@ html.kit-off .kit-bead{display:none;}
 .kit-run-steps li[data-kind=gate].is-done .s::before{display:none;}
 .kit-log li[data-kind=gate] span:last-child,.kit-log li[data-kind=you] span:last-child{color:var(--cyan-2);}
 .kit-try-out .stamp{margin-right:8px;}
+
+/* Stage 5 accessibility: the branch that is not loaded is shown on a grey card with muted text instead of 42% opacity,
+   so its text keeps 5:1 contrast while still reading as "not loaded" next to the cyan, active branch. */
+.kit-rbranch .kit-rnode.is-off{opacity:1;background:#F6F8F9;}
+.kit-rnode.is-off .k,.kit-rnode.is-off b,.kit-rnode.is-off>p:last-child{color:#5D6B73;}
+/* Stage 6: the hero kicker sits above the h1 (the h1 reads "AI-Native Engineering: The AI executes. People decide."
+   for search and screen readers), and the hero carries the 45-minute meeting line like every other hero. */
+p.kit-h1-k{margin:24px 0 0;}
+p.kit-h1-k + .kit-h1{margin-top:16px;}
+.kit-micro{margin:16px 0 0;font:400 var(--fs-xs)/1.5 var(--f-mono);letter-spacing:.01em;color:#B8C8D0;}

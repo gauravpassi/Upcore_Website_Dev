@@ -82,7 +82,7 @@ def faq_ld(items):
     return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': clean(a), 'acceptedAnswer': {'@type': 'Answer', 'text': clean(b)}} for a, b in items]}
 
 
-def final(h2, p, alt='', btn_label='Book a Discovery Call', lines=True):
+def final(h2, p, alt='', btn_label='Book a discovery call', lines=True):
     import flow as FL
     a = f'<p class="cta-alt" data-reveal style="--d:3">{alt}</p>' if alt else ''
     return f'''<section class="band band--flow cta-band h-cta" aria-labelledby="cta-h">{FL.cta_lines() if lines else ''}<div class="spot" aria-hidden="true"></div><div class="wrap">
@@ -121,7 +121,7 @@ def further_reading(key, h2='Further reading', track=True):
 
 def lp_alt(page, kind='gov'):
     if kind == 'gov':
-        return f'Not ready for a call? <a href="/lp/governance-index?utm_source=website&amp;utm_medium={page}&amp;utm_campaign=cta_secondary">Get your AI Governance Score in 2 minutes <span aria-hidden="true">&rarr;</span></a>'
+        return f'Not ready for a call? <a href="/lp/governance-index?utm_source=website&amp;utm_medium={page}&amp;utm_campaign=cta_secondary">Score your AI code governance in 2 minutes <span aria-hidden="true">&rarr;</span></a>'
     return f'Not ready for a call? <a href="/lp/ai-maturity-index?utm_source=website&amp;utm_medium={page}&amp;utm_campaign=cta_secondary">Get your AI Maturity Score in 2 minutes <span aria-hidden="true">&rarr;</span></a>'
 
 

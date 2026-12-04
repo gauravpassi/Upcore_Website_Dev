@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <!-- @chrome consent -->
 <script>window.dataLayer=window.dataLayer||[];window.upcConsentBanner=true;(function(){function g(){dataLayer.push(arguments)}g('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],wait_for_update:500});g('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});g('set','ads_data_redaction',true);try{var c=localStorage.getItem('upc_consent');if(c==='granted'||c==='denied')g('consent','update',{ad_storage:c,ad_user_data:c,ad_personalization:c,analytics_storage:c})}catch(e){}})();</script>
+<script>window.upcLater=(function(){var q=[],on=0,ev=['pointerdown','pointermove','keydown','touchstart','scroll','wheel'];function go(){if(on)return;on=1;ev.forEach(function(e){removeEventListener(e,go,{passive:true})});q.forEach(function(f){f()});q=null}ev.forEach(function(e){addEventListener(e,go,{passive:true})});return function(f){if(on)f();else q.push(f)}})();</script>
 <script>(function(){var done=0;function load(){if(done)return;done=1;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","xtvhi9nvqa");}
 var s=null,tz='';try{s=localStorage.getItem('upc_consent')}catch(e){}try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
 var eu=/^Europe\//.test(tz)||/^Atlantic\/(Reykjavik|Canary|Madeira|Faroe|Azores)$/.test(tz);
-if(s==='granted'||(!eu&&s!=='denied'))load();
+if(s==='granted'||(!eu&&s!=='denied'))upcLater(load);
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-consent="granted"]'))load()});})();</script>
 <!-- @end consent -->
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>upcLater(function(){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-MH5PB32L');</script>
+})(window,document,'script','dataLayer','GTM-MH5PB32L');});</script>
 <!-- End Google Tag Manager -->
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TVRF5M70ES"></script>
+<script>upcLater(function(){var j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtag/js?id=G-TVRF5M70ES';document.head.appendChild(j)});</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -46,7 +47,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- @chrome head -->
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
 <style>@font-face{font-family:'Geist';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/geist-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Geist';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/geist-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
-<link rel="stylesheet" href="/css/upcore-chrome.css?v=28" />
+<link rel="stylesheet" href="/css/upcore-chrome.css?v=29" />
 <!-- @end head -->
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -300,10 +301,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><a href="/results">Results</a></li>
       <li><a href="/insights">Insights</a></li>
       <li><a href="/about">About</a></li>
-    </ul><div class="nav-sheet-foot"><a class="btn btn--cyan" href="#book-governance" data-gtm-cta="book-a-discovery-call" data-gtm-cta-type="primary" data-gtm-cta-section="nav_menu">Book a Discovery Call <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><p class="nav-sheet-meta"><a href="/contact">Contact</a><a href="/security">Security &amp; trust</a><a href="mailto:gaurav@upcoretechnologies.com">Email us</a></p></div></nav>
+    </ul><div class="nav-sheet-foot"><a class="btn btn--cyan" href="#book-governance" data-gtm-cta="book-a-discovery-call" data-gtm-cta-type="primary" data-gtm-cta-section="nav_menu">Book a discovery call <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><p class="nav-sheet-meta"><a href="/contact">Contact</a><a href="/security">Security &amp; trust</a><a href="mailto:gaurav@upcoretechnologies.com">Email us</a></p></div></nav>
     <button class="nav-ctx" type="button" tabindex="-1" aria-hidden="true"><svg class="nav-ring" viewBox="0 0 20 20" focusable="false"><circle cx="10" cy="10" r="8" /><circle class="nav-ring-fill" cx="10" cy="10" r="8" pathLength="1" /></svg><span class="nav-ctx-more">Menu</span></button>
     <div class="nav-cta">
-      <a class="btn btn--sm" href="#book-governance" data-magnetic data-gtm-cta="book-a-discovery-call" data-gtm-cta-type="primary" data-gtm-cta-section="nav">Book a Discovery Call <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="btn btn--sm" href="#book-governance" data-magnetic data-gtm-cta="book-a-discovery-call" data-gtm-cta-type="primary" data-gtm-cta-section="nav">Book a discovery call <span class="btn-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-primary"><span></span></button>
     </div>
   </div>
@@ -337,7 +338,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- STATE 1: WORKFLOW CONTEXT          -->
     <!-- ═══════════════════════════════════ -->
     <div class="state active" id="state-1">
-      <div class="eyebrow">Step 1 of 2 - Your Workflow</div>
+      <div class="eyebrow">Step 1 of 2: your workflow</div>
       <h1 class="state-title">What does your<br/><strong>team do every day?</strong></h1>
       <p class="state-sub">Describe the repetitive work you want to automate. We'll build a live agent demo around it in under 60 seconds.</p>
 
@@ -357,7 +358,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <input type="radio" name="industry" value="ecommerce"/>
             <div class="ind-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
             <div>
-              <div class="ind-label">eCommerce</div>
+              <div class="ind-label">Ecommerce</div>
               <div class="ind-desc">Orders, returns &amp; customer support</div>
             </div>
           </label>
@@ -383,7 +384,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <div class="chip" data-val="classify">Classify</div>
           <div class="chip" data-val="escalate">Escalate</div>
           <div class="chip" data-val="notify">Notify</div>
-          <div class="chip" data-val="summarise">Summarise</div>
+          <div class="chip" data-val="summarise">Summarize</div>
           <div class="chip" data-val="approve">Approve / Reject</div>
           <div class="chip" data-val="route">Route</div>
           <div class="chip" data-val="draft-reply">Draft Reply</div>
@@ -405,14 +406,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <button class="btn-primary" onclick="goToStep2()">Continue - Add Contact Details →</button>
+      <button class="btn-primary" onclick="goToStep2()">Continue: add contact details →</button>
     </div>
 
     <!-- ═══════════════════════════════════ -->
     <!-- STATE 2: CONTACT INFO              -->
     <!-- ═══════════════════════════════════ -->
     <div class="state" id="state-2">
-      <div class="eyebrow">Step 2 of 2 - Your Details</div>
+      <div class="eyebrow">Step 2 of 2: your details</div>
       <h2 class="state-title">Almost there.<br/><strong>Where should we send the link?</strong></h2>
       <p class="state-sub">We'll email your demo link so you can share it with your team. Takes 5 seconds.</p>
 
@@ -455,7 +456,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <strong style="color:var(--bd-txt2);">Demo data only.</strong> Your agent demo uses 20 realistic but entirely fictional records. No real company or customer data is ever used or required.
       </div>
 
-      <button class="btn-primary" onclick="startBuild()">Build My Agent Demo →</button>
+      <button class="btn-primary" onclick="startBuild()">Build my agent demo →</button>
       <button class="btn-ghost" onclick="goToStep1()">← Back</button>
     </div>
 
@@ -465,7 +466,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="state" id="state-building">
       <div class="progress-header">
         <div class="progress-agent-name" id="prog-agent-name">Building your agent…</div>
-        <div class="progress-sub">Your personalised demo is being assembled</div>
+        <div class="progress-sub">Your personalized demo is being assembled</div>
       </div>
 
       <div class="build-steps" id="build-steps-list">
@@ -485,8 +486,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="state" id="state-done">
       <div class="done-hero">
         <div class="done-pulse"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#0ABFCC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg></div>
-        <div class="done-title">Your Agent Is <strong>Live!</strong></div>
-        <div class="done-sub">Your personalised demo is ready. Share it with your team or book a call to see the real version built for your systems.</div>
+        <div class="done-title">Your agent demo is <strong>ready</strong></div>
+        <div class="done-sub">Your personalized demo is ready. Share it with your team or book a call to see the real version built for your systems.</div>
       </div>
 
       <div class="url-box">
@@ -495,8 +496,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="done-actions">
-        <a data-gtm-cta="open-your-demo" data-gtm-cta-type="primary" data-gtm-cta-section="state-done" class="btn-open" id="open-demo-btn" href="#" target="_blank">Open Your Demo →</a>
-        <a class="btn-ghost" href="#book-governance" data-gtm-cta="book-a-discovery-call" data-gtm-cta-type="secondary" data-gtm-cta-section="state-done">Book a Discovery Call - Build the Real Version →</a>
+        <a data-gtm-cta="open-your-demo" data-gtm-cta-type="primary" data-gtm-cta-section="state-done" class="btn-open" id="open-demo-btn" href="#" target="_blank">Open your demo →</a>
+        <a class="btn-ghost" href="#book-governance" data-gtm-cta="book-a-discovery-call" data-gtm-cta-type="secondary" data-gtm-cta-section="state-done">Book a discovery call to build the real version →</a>
       </div>
       <div class="done-note" id="done-note">Demo available for 14 days. No account needed.</div>
     </div>
@@ -593,7 +594,7 @@ function getBuildSteps() {
     { icon: '', text: 'Identifying capabilities: ' + (actionStr || 'Triage · Classify · Escalate'), msg: 'Matching agent actions to your use case…' },
     { icon: '', text: 'Generating 20 realistic ' + entityLabel, msg: 'Creating authentic-looking demo data for ' + ind + '…' },
     { icon: '', text: 'Configuring ' + agentLabel + ' decision logic', msg: 'Building agent rules and decision trees…' },
-    { icon: '', text: 'Assembling your personalised demo page', msg: 'Putting together your live demo interface…' },
+    { icon: '', text: 'Assembling your personalized demo page', msg: 'Putting together your live demo interface…' },
     { icon: '', text: 'Deploying to Upcore Demo Hub', msg: 'Publishing your unique demo URL…' }
   ];
 }
@@ -647,7 +648,7 @@ function finishBuild() {
   renderBuildSteps();
   document.getElementById('progress-bar').style.width = '100%';
   document.getElementById('progress-pct').textContent = '100%';
-  document.getElementById('progress-msg').textContent = '✓ Your agent is live!';
+  document.getElementById('progress-msg').textContent = '✓ Your agent demo is ready';
   setTimeout(function() {
     showDoneState(apiResult);
   }, 800);
@@ -672,7 +673,7 @@ function showDoneState(result) {
 // lp/lead-magnet-engine.js's _sendTeamNotification — the browser has a real
 // Referer/Origin and isn't behind that block.
 function sendDemoLeadEmails(demoUrl, slug) {
-  var INDUSTRY_LABELS = { manufacturing: 'Manufacturing', ecommerce: 'eCommerce' };
+  var INDUSTRY_LABELS = { manufacturing: 'Manufacturing', ecommerce: 'Ecommerce' };
   var industryLabel = INDUSTRY_LABELS[formData.industry] || formData.industry;
   var formSubmitHeaders = { 'Content-Type': 'application/json', Accept: 'application/json' };
 
@@ -867,11 +868,11 @@ function callBuildAPI() {
   </div>
 </footer>
 <!-- @end foot -->
-<script src="/chat-widget.js?v=23" defer></script>
+<script src="/chat-widget.js?v=24" defer></script>
 <script src="/cta-tracking.js?v=3" defer></script>
 <!-- @chrome js -->
-<script src="/js/upcore-v4.js?v=28" defer></script>
-<script src="/js/upcore-v5.js?v=28" defer></script>
+<script src="/js/upcore-v4.js?v=29" defer></script>
+<script src="/js/upcore-v5.js?v=29" defer></script>
 <!-- @end js -->
 </body>
 </html>

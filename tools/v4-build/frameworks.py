@@ -111,7 +111,7 @@ def compress():
 <div class="cap"><span>Lead-Time Compression</span><span>Residential developer &middot; reported result</span></div>
 <div class="cp">
 <div class="cp-row"><div class="lbl"><span>Before: booking to first installment</span><b>6&ndash;10 wks</b></div><div class="cp-track">{seg(before, False)}</div></div>
-<div class="cp-row after"><div class="lbl"><span>With agents chasing documents and replies</span><b>~3 wks</b></div><div class="cp-track">{seg(before, True)}</div></div>
+<div class="cp-row after"><div class="lbl"><span>With agents chasing documents and replies</span><b>~3 weeks</b></div><div class="cp-track">{seg(before, True)}</div></div>
 <div class="cp-legend"><span><i></i>Work: checking, deciding</span><span><i class="w"></i>Waiting: on buyers, banks, documents</span></div>
 <div><span class="cp-formula">Lead time <em>W</em> = work in progress <em>L</em> &divide; throughput <em>&lambda;</em></span></div>
 <p class="fine" style="margin-top:0">Segment lengths are illustrative; the totals are the client&rsquo;s reported result.</p>

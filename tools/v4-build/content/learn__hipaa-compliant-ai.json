@@ -24,7 +24,7 @@
   ],
   [
    "What is the difference between HIPAA and HITRUST for AI?",
-   "<p>HIPAA is the law - it sets the minimum legal requirements for protecting PHI. HITRUST CSF (Common Security Framework) is a certification framework - it provides a structured, independently audited approach to demonstrating HIPAA compliance and broader information security controls against over 150 control categories.</p>\n          <p>For AI vendors in healthcare, HITRUST CSF certification is a significantly stronger signal than self-certified HIPAA compliance, because it requires third-party validation. HITRUST Type I is based on a self-assessment against the framework; HITRUST Type II requires an independent assessor to validate the controls are in place and operating effectively. When evaluating AI vendors, ask for their HITRUST CSF status and their SOC 2 Type II report - both provide independently verified evidence of security controls.</p>"
+   "<p>HIPAA is the law - it sets the minimum legal requirements for protecting PHI. HITRUST CSF (Common Security Framework) is a certification framework - it provides a structured, independently audited approach to demonstrating HIPAA compliance and broader information security controls against over 150 control categories.</p>\n          <p>For AI vendors in healthcare, HITRUST CSF certification is a significantly stronger signal than self-certified HIPAA compliance, because it requires third-party validation. HITRUST Type I is based on a self-assessment against the framework; HITRUST Type II requires an independent assessor to validate the controls are in place and operating effectively. When evaluating AI vendors, ask for independently verified evidence of security controls, such as an ISO 27001 certificate or HITRUST CSF status, and check what each one covers.</p>"
   ],
   [
    "Can AI process clinical notes under HIPAA?",
@@ -65,20 +65,7 @@
    "An inventory of every AI tool, AI spend by team, data controls and an audit trail, installed in 90 days."
   ]
  ],
- "stats": [
-  [
-   "$1.9M",
-   "Average cost of a healthcare data breach (IBM, 2024)"
-  ],
-  [
-   "83%",
-   "Of AI tools used in healthcare fail to meet HIPAA minimum standards"
-  ],
-  [
-   "100%",
-   "PHI stays within your perimeter with Upcore's on-premise deployment"
-  ]
- ],
+ "stats": [],
  "sections": [
   [
    "what-hipaa-actually-requires-for-ai",
@@ -103,7 +90,7 @@
   [
    "questions-to-ask-any-ai-vendor-before-signing",
    "Questions to Ask Any AI Vendor Before Signing",
-   "<p>Healthcare technology leaders have a fiduciary obligation to <a href=\"/ai-engineering-governance\">evaluate AI vendors against HIPAA requirements</a>, not just marketing claims. The following eight questions are the minimum due diligence for any AI vendor that will process PHI. A vendor that cannot answer these questions clearly and in writing should not be given access to patient data.</p>\n    <ol class=\"lx-checks\">\n      <li>Does your platform support on-premise deployment or dedicated VPC deployment where our data never leaves our perimeter? (Ask for a reference customer in healthcare who runs your platform on-premise.)</li>\n      <li>Is your BAA comprehensive, or does it exclude AI model training? (Request the specific contractual language that governs training on customer data. \"We offer a BAA\" is not sufficient - you need to know what the BAA covers.)</li>\n      <li>Can you provide audit logs of every PHI access event, at the patient level, with user identity and timestamp? (Ask for a sample log format, not a general description of your logging capability.)</li>\n      <li>Does your model training use customer data by default? What is the opt-out mechanism, and is it available on our tier? (Get this in writing in the contract, not just in a privacy policy that can be changed.)</li>\n      <li>What are your breach notification timelines and processes? (HIPAA requires notification within 60 days of discovery - confirm your vendor's discovery-to-notification timeline aligns with your obligations.)</li>\n      <li>Do you support role-based access controls at the agent level - not just at the application level? (HIPAA's minimum necessary standard requires that access to PHI be limited to what is needed for the specific task. Ask how this is implemented for AI agents specifically.)</li>\n      <li>What is your SOC 2 Type II and HITRUST status? (Self-certification is not sufficient for enterprise healthcare deployments. Require independently assessed certifications.)</li>\n      <li>How is data encrypted at rest and in transit? What encryption standards are used, and are you willing to provide technical documentation? (AES-256 at rest and TLS 1.2+ in transit are baseline requirements; ask whether these apply to your specific deployment configuration.)</li>\n    </ol>"
+   "<p>Healthcare technology leaders have a fiduciary obligation to <a href=\"/ai-engineering-governance\">evaluate AI vendors against HIPAA requirements</a>, not just marketing claims. The following eight questions are the minimum due diligence for any AI vendor that will process PHI. A vendor that cannot answer these questions clearly and in writing should not be given access to patient data.</p>\n    <ol class=\"lx-checks\">\n      <li>Does your platform support on-premise deployment or dedicated VPC deployment where our data never leaves our perimeter? (Ask for a reference customer in healthcare who runs your platform on-premise.)</li>\n      <li>Is your BAA comprehensive, or does it exclude AI model training? (Request the specific contractual language that governs training on customer data. \"We offer a BAA\" is not sufficient - you need to know what the BAA covers.)</li>\n      <li>Can you provide audit logs of every PHI access event, at the patient level, with user identity and timestamp? (Ask for a sample log format, not a general description of your logging capability.)</li>\n      <li>Does your model training use customer data by default? What is the opt-out mechanism, and is it available on our tier? (Get this in writing in the contract, not just in a privacy policy that can be changed.)</li>\n      <li>What are your breach notification timelines and processes? (HIPAA requires notification within 60 days of discovery - confirm your vendor's discovery-to-notification timeline aligns with your obligations.)</li>\n      <li>Do you support role-based access controls at the agent level - not just at the application level? (HIPAA's minimum necessary standard requires that access to PHI be limited to what is needed for the specific task. Ask how this is implemented for AI agents specifically.)</li>\n      <li>Which independently assessed certifications do you hold, and what is in scope? (Self-certification is not sufficient for enterprise healthcare deployments. Require independently assessed certifications.)</li>\n      <li>How is data encrypted at rest and in transit? What encryption standards are used, and are you willing to provide technical documentation? (AES-256 at rest and TLS 1.2+ in transit are baseline requirements; ask whether these apply to your specific deployment configuration.)</li>\n    </ol>"
   ]
  ],
  "lead": "Using AI with protected health information is not simply a matter of getting a Business Associate Agreement signed. HIPAA compliance for AI requires architectural decisions: where data is processed, whether the model trains on PHI, how audit logs are maintained, and how breach notifications would work if something goes wrong. This guide gives healthcare technology leaders the framework to evaluate any AI vendor - and the questions they must ask before signing.",
@@ -115,5 +102,5 @@
   "AI Governance",
   "/ai-engineering-governance"
  ],
- "updated": "2026-10-07"
+ "updated": ""
 }

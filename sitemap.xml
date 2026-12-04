@@ -92,18 +92,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.upcoretech.com/assessment</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.upcoretech.com/ai-operations</loc>
-    <lastmod>2026-12-04</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.upcoretech.com/learn/what-is-ai-native-engineering</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -122,152 +110,146 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.upcoretech.com/compare/ai-agents-vs-copilot-financial-services</loc>
-    <lastmod>2026-10-07</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://www.upcoretech.com/insights/banking-ai-customer-service</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/choosing-first-ai-agent</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/ecommerce-cart-recovery-whatsapp</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/edtech-enrollment-ai</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/government-ai-citizen-services</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/healthcare-patient-no-show-ai</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/human-in-the-loop</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/legal-ai-contract-review</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/logistics-wismo-ai-agents</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/manufacturing-ai-quality-control</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/marketing-ai-execution-vs-strategy</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/nbfc-kyc-automation</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/real-estate-lead-conversion</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/roi-business-case-ai-agents</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/insights/saas-churn-ai-early-warning</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-03-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/learn/ai-agent-memory</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/learn/ai-agent-skills</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/learn/ai-agent-vs-llm</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/learn/ai-data-governance</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/learn/ai-in-banking</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/learn/ai-workforce-platform</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/learn/enterprise-ai-strategy</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/learn/hipaa-compliant-ai</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.upcoretech.com/learn/how-ai-agents-work</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -279,7 +261,7 @@
   </url>
   <url>
     <loc>https://www.upcoretech.com/learn/top-ai-agent-platforms</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-05-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

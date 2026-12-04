@@ -3,7 +3,7 @@
  "path": "/compare/ai-agents-vs-copilot-financial-services",
  "title": "AI Agents vs. Copilot for Financial Services | Upcore",
  "meta": "Why Microsoft Copilot pilots stall in financial services, and where custom AI agents win on data sovereignty, domain knowledge and auditability.",
- "robots": "",
+ "robots": "noindex, follow",
  "published": "2026-05-12",
  "faq": [
   [
@@ -97,5 +97,5 @@
   "Business Process Automation",
   "/platform"
  ],
- "updated": "2026-10-07"
+ "updated": ""
 }

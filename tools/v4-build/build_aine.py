@@ -80,9 +80,11 @@ hero = f'''<section class="kit-hero" aria-labelledby="hero-h">
 <div class="wrap kit-hero-in">
 <div class="kit-hero-copy">
 <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">AI-Native Engineering</li></ol></nav>
-<h1 id="hero-h" class="kit-h1"><span class="kit-h1-k"><span class="kit-dot"></span><b>AI-Native Engineering</b>&middot; run on the Upcore AI Engineering Kit</span><span class="kit-line"><span>The AI executes.</span></span> <span class="kit-line kit-accent"><span>People decide.</span></span></h1>
-<p class="kit-lead">We build your features with the Upcore AI Engineering Kit. <b>The AI writes the code, your standards shape every line, and your people hold every checkpoint.</b></p>
+<p class="kit-h1-k"><span class="kit-dot"></span><b>AI-Native Engineering</b>&middot; for CTOs and CIOs</p>
+<h1 id="hero-h" class="kit-h1"><span class="sr">AI-Native Engineering: </span><span class="kit-line"><span>The AI executes.</span></span> <span class="kit-line kit-accent"><span>People decide.</span></span></h1>
+<p class="kit-lead">We build your features with the Upcore AI Engineering Kit: <b>your rulebook loads before any code, a person approves at four gates and every step is logged.</b></p>
 <div class="kit-ctas">{C.btn('hero', cls='btn btn--signal')}<a class="kit-ghost" href="#pipeline"><i>{ic('play', True)}</i>Watch a feature go through</a></div>
+<p class="kit-micro">45 minutes &middot; a written plan, whether or not we work together</p>
 <ul class="kit-trust"><li>ISO 27001</li><li>ISO 9001</li><li>CMMI Level 3</li><li>Claude Certified Architects</li></ul>
 </div>
 </div>
@@ -129,7 +131,7 @@ for n, dec, bars, what, src in STATS:
     st_html += (f'<li data-kit-rv><b class="kit-stat-n"><span data-kit-to="{n}" data-kit-dec="{dec or 0}">{n}</span>%</b>'
                 f'<span class="kit-bars" aria-hidden="true">{b}</span><p>{what}</p><cite>{src}</cite></li>')
 research = f'''<section class="kit-sec kit-cyan kit-research" aria-labelledby="rs-h"><div class="wrap">
-<div data-kit-rv>{eb('Independent research')}<h2 id="rs-h" class="kit-h2">Outside studies point the same way.</h2></div>
+<div data-kit-rv>{eb('Independent research')}<h2 id="rs-h" class="kit-h2">Research on AI-written code quality.</h2></div>
 <ol class="kit-stats">{st_html}</ol>
 </div></section>'''
 
@@ -142,7 +144,7 @@ CMP = [('Speed', 'Weeks per feature', 'Minutes to days', 'Days, with people at t
        ('Team size', 'Built for large teams', 'Breaks down solo and in teams', 'Same rules for a team of 1 or 10')]
 trs = ''.join(f'<tr><th scope="row">{r}</th><td class="c-trad">{a}</td><td class="c-ai">{b}</td><td class="c-kit">{c}</td></tr>' for r, a, b, c in CMP)
 three = f'''<section class="kit-sec kit-paper kit-three" id="compare" aria-labelledby="three-h"><div class="wrap">
-{head('Before AI &middot; AI alone &middot; AI with the kit', 'Three ways to build software.', 'three-h')}
+{head('Before AI &middot; AI alone &middot; AI with the kit', 'Traditional, AI-assisted and AI-native delivery compared.', 'three-h')}
 <div class="kit-cmp-scroll" data-kit-rv><div class="kit-cmp-inner"><span class="kit-cmp-frame" aria-hidden="true"></span>
 <table class="kit-cmp"><thead><tr><td></td><th scope="col" class="c-trad">Traditional SDLC</th><th scope="col" class="c-ai">AI without a process</th><th scope="col" class="c-kit">AI with the kit</th></tr></thead>
 <tbody>{trs}</tbody></table></div></div>
@@ -260,7 +262,7 @@ fl = ''.join(f'''<li data-kit-rv><div class="kit-when"><small>When</small><b>{w}
 <div class="kit-check"><p class="kit-check-h"><code>{c}</code><span class="kit-blocks">{ic('lock')}Blocks</span></p><p>{cd}</p></div></li>''' for w, wd, c, cd in HOOKS)
 NOTES = [('Why it matters', 'Nobody has to remember to run the checks. Quality does not depend on discipline under deadline pressure.'),
          ('Hooks vs gates', 'Hooks run as code. Rules and gates are followed by the AI, and every gate decision is logged.'),
-         ('Human gates', 'Never blocked: after one failed attempt the AI can still stop to ask.')]
+         ('Human gates', 'A failing check never blocks a human gate: after one failed attempt, the AI can still stop and ask a person.')]
 notes = ''.join(f'<li data-kit-rv><small>{a}</small><p>{b}</p></li>' for a, b in NOTES)
 hooks = f'''<section class="kit-sec kit-light kit-hooks-sec" aria-labelledby="hooks-h"><div class="wrap">
 {head('Hooks &middot; build and test', 'Checks that block, not suggest.', 'hooks-h', 'Checks when remembered', 'Run on every edit')}
@@ -281,7 +283,7 @@ SEC = [('Secret scan', 'Blocks keys and passwords before they enter Git', 'Gitle
 sl = ''.join(f'''<li data-kit-rv><span class="num">{i}</span><b>{n}</b><p>{d}</p><code>{t}</code><span class="when">{w}</span>
 <span class="kit-proven{' is-plant' if pv else ''}">{(ic('check') + pv) if pv else 'Active'}</span></li>''' for i, (n, d, t, w, pv) in enumerate(SEC, 1))
 security = f'''<section class="kit-sec kit-dark kit-security" aria-labelledby="sec-h"><div class="wrap">
-{head('Security layer', 'Five protections. Built in, not bolted on.', 'sec-h', 'Security scan at the end', 'At every commit and gate')}
+{head('Security layer', 'Five protections that fail closed.', 'sec-h', 'Security scan at the end', 'At every commit and gate')}
 <ol class="kit-sec-list">{sl}</ol>
 <div class="kit-fail" data-kit-rv><span class="ic">{ic('lock')}</span><div><b>Fails closed: if a scanner cannot run, the commit is blocked.</b><p>Three protections were proven with a planted problem: a fake key, a vulnerable lodash version and an .env read attempt.</p></div></div>
 </div></section>'''
@@ -314,7 +316,7 @@ CAUGHT = [('gate', 'Flagged for approval', 'Two middlewares the plan had not nam
           ('note', 'Listed as later work', 'Missing rate limiting, logout and session cleanup'),
           ('ok', 'Confirmed', 'A session cookie that is httpOnly, secure and sameSite')]
 cg = ''.join(f'<li data-kit-rv data-tone="{k}"><small>{t}</small><p>{d}</p></li>' for k, t, d in CAUGHT)
-RES = [('In production', 'delivery agents inside a product team', 'A field-service SaaS company from a ServiceNow Elite partner group', 'South Africa'),
+RES = [('In production', 'delivery agents inside a product team', 'A field-service SaaS company', 'South Africa'),
        ('4.9&#9733;', 'App Store rating, 89 ratings', 'A booking and payments app for barbers, built with AI-first engineering', 'United Kingdom'),
        ('Rehired', 'to add test and DevOps agents to their release pipeline', 'A dental implant network across nine states', 'United States')]
 rs = ''.join(f'<li data-kit-rv><b>{n}</b><span class="what">{w}</span><span class="who">{who} &middot; {geo}</span></li>' for n, w, who, geo in RES)
@@ -322,7 +324,7 @@ proof = f'''<section class="kit-sec kit-dark kit-proof" aria-labelledby="proof-h
 {head('Proof', 'A real login feature, built through all 11 steps.', 'proof-h', 'Found in production', 'Caught before sign-off')}
 <ol class="kit-proof-line"><span class="kit-proof-fill" aria-hidden="true"></span>{ms}</ol>
 <div class="kit-caught"><p class="kit-mini-k">What the review caught</p><ul>{cg}</ul></div>
-<div class="kit-clients"><div data-kit-rv><p class="kit-mini-k">Already live in production</p><p class="kit-clients-l">Upcore engineering work running for clients today.</p></div>
+<div class="kit-clients"><div data-kit-rv><p class="kit-mini-k">Engineering work we have shipped</p><p class="kit-clients-l">Upcore engineering work running for clients today. The pilot measures the kit itself on your team.</p></div>
 <ul>{rs}</ul>
 <p class="kit-clients-foot" data-kit-rv><a class="kit-link" href="{C.URL['results']}">See all results <span aria-hidden="true">&rarr;</span></a><span>Results as reported from our engagements. Ask us for a reference call.</span></p></div>
 </div></section>'''
@@ -364,24 +366,28 @@ pilot = f'''<section class="kit-sec kit-dark kit-pilot-sec" id="engagement" aria
 <div class="kit-pilot">
 <div id="team" data-kit-rv><h3>How we work with you</h3><p>Upcore builds with the kit, tuned to your codebase and conventions, so every feature arrives with its scope, tasks, approval log and test cases. For joint teams, your developers and ours work under one rulebook.</p>
 <p class="kit-mini-k">First stack</p><ul class="kit-stackchips"><li>Vite + React</li><li>Node + Express</li></ul>
-<p class="kit-mini-k">Follow as new rule sets</p><ul class="kit-stackchips is-next"><li>Next.js</li><li>Django</li><li>Mobile</li></ul></div>
+<p class="kit-mini-k">Coming next</p><ul class="kit-stackchips is-next"><li>Next.js</li><li>Django</li><li>Mobile</li></ul></div>
 <div class="kit-pilot-card" data-kit-rv><p class="kit-mini-k">The pilot</p><ul>{pl}</ul>
 <div class="kit-pilot-cta">{C.btn('engagement', cls='btn btn--signal')}</div>
-<p class="kit-pilot-note">No price list: commercials are agreed on the discovery call, and you get a written proposal with a fixed scope and price before any build starts.</p></div>
+<p class="kit-pilot-note">No price list: we agree pricing and terms on the discovery call, then send a written proposal with a fixed scope and price before any build starts.</p></div>
 </div>
 </div></section>'''
 
 # ------------------------------------------------------------------ 14. FAQ
 FAQ = [
     ('How is this different from giving developers Copilot or Cursor?', 'Those tools generate code. AI-native engineering is the governed process around the AI: your rulebook loaded before any code, an 11-step workflow with four human gates, checks that block on every edit, security scans that fail closed and a written trail for every feature. Without that process, AI-written code still depends on someone catching its guesses in review.'),
-    ('What is the Upcore AI Engineering Kit?', 'The rules, workflow, enforced checks and optional documentation we build with: a CLAUDE.md rulebook for your project, a feature workflow of 11 steps, hooks that lint and type-check on every edit and run the full check before the AI may finish, and a documentation skill that writes scope, tasks, the approval log and test cases after every gate.'),
+    ('What is the Upcore AI Engineering Kit?', 'The rules, workflow, enforced checks and optional documentation we build with. It has a CLAUDE.md rulebook for your project and a feature workflow of 11 steps. Hooks lint and type-check on every edit and run the full check before the AI may finish. An optional documentation skill writes scope, tasks, the approval log and test cases after every gate.'),
     ('Who decides what ships?', 'People do. Four human gates open only with the exact word &ldquo;approved&rdquo;, and every decision is logged with who and when. Nothing is released until your developer decides at step 11.'),
-    ('Which stacks does it support?', 'The first rule sets cover Vite + React and Node + Express. Next.js, Django and mobile follow as new rule sets. Your standards travel with the project, so the same rules apply in every session.'),
+    ('Which stacks does it support?', 'The first rule sets cover Vite + React and Node + Express. Next.js, Django and mobile rule sets are coming next. Your standards travel with the project, so the same rules apply in every session.'),
     ('Can our developers work alongside yours?', 'Yes. Upcore builds with the kit, tuned to your codebase and conventions. For joint teams, your developers and ours work under one rulebook, so the same rules and gates apply to everyone, whether the team is 1 person or 10.'),
     ('How much faster is it?', 'The kit maps each SDLC phase to new estimates, for example implementation in 1 to 3 days instead of 2 to 4 weeks per feature. These are illustrative estimates, and the pilot measures them on your team before you commit.'),
-    ('How do you handle security and intellectual property?', 'Five protections run in every lane: a secret scan on every commit, a package scan at step 7, a code scan at step 10, the AI denied access to .env files, and a rule that outside text is information, never instructions. If a scanner cannot run, the commit is blocked. Code stays in your repositories, and our security and quality management are certified to ISO 27001 and ISO 9001. <a class="link" href="/security">Security details</a>'),
-    ('Where is your team, and how do you work across time zones?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia and Mauritius. Working hours and your point of contact are agreed in the pilot plan.'),
-    ('What does it cost?', 'We don&rsquo;t publish a price list. You start with a one-team pilot on real features from your backlog, measured on time per feature, human minutes at gates and issues caught before merge. Commercials are agreed on the discovery call, and you get a written proposal with a fixed scope and price before any build starts.'),
+    ('How do you handle security and intellectual property?', 'Five protections run in every lane: a secret scan on every commit, a package scan at step 7, a code scan at step 10, no AI access to .env files and a rule that outside text is information, never instructions. If a scanner cannot run, the commit is blocked. Code stays in your repositories, and our security and quality management are certified to ISO 27001 and ISO 9001. <a class="link" href="/security">Security details</a>'),
+    ('Can our team take it over later?', 'Yes. The rulebook, the workflow and the checks live in your repository, and in a joint team your developers already work under the same rulebook as ours.'),
+    ('How soon can a pilot start?', 'A first team can usually run a pilot within weeks. We agree length and pricing on the discovery call.'),
+    ('How does this relate to AI Governance?', 'AI Governance controls the AI your teams already use, across engineering and beyond: tools, spend, data and an audit trail. AI-Native Engineering is how we build your features. You can start with either. <a class="link" href="/ai-engineering-governance">AI Governance</a>'),
+    ('Is this the right service for us?', 'Choose AI Governance if you want AI use across the company inventoried and controlled, a Fractional FDE if you have one AI pilot to take to production, and a Fractional AI Officer if you haven&rsquo;t decided where AI should go yet.'),
+    ('Where is your team, and how do you work across time zones?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia, Mauritius and India. Working hours and your point of contact are agreed in the pilot plan.'),
+    ('What does it cost?', 'We don&rsquo;t publish a price list. You start with a one-team pilot on real features from your backlog, measured on time per feature, human minutes at gates and issues caught before merge. We agree pricing and terms on the discovery call, then send a written proposal with a fixed scope and price before any build starts.'),
 ]
 fq = ''.join(f'<details><summary>{a}<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>{b}</p></div></details>' for a, b in FAQ)
 faq = f'''<section class="h-sec" aria-labelledby="faq-h"><div class="wrap h-faq">
@@ -393,7 +399,7 @@ final = f'''<section class="band band--flow cta-band h-cta kit-final" aria-label
 <h2 id="cta-h" class="t-display" data-reveal>The AI executes. <span class="hl">People decide.</span></h2>
 <p class="t-lead" data-reveal style="--d:1">Book a 45-minute discovery call. We&rsquo;ll look at your codebase and conventions and send a written plan for a one-team pilot, whether or not we work together.</p>
 <div class="hero-ctas" data-reveal style="--d:2">{C.btn("cta_final", cls="btn btn--cyan")}</div>
-<p class="cta-alt" data-reveal style="--d:3">Not ready for a call? <a href="/lp/governance-index?utm_source=website&amp;utm_medium=ai-native-engineering&amp;utm_campaign=cta_secondary">Get your AI Governance Score in 2 minutes <span aria-hidden="true">&rarr;</span></a></p>
+<p class="cta-alt" data-reveal style="--d:3">Not ready for a call? <a href="/lp/governance-index?utm_source=website&amp;utm_medium=ai-native-engineering&amp;utm_campaign=cta_secondary">Score your AI code governance in 2 minutes <span aria-hidden="true">&rarr;</span></a></p>
 </div></section>'''
 
 page = '\n'.join([hero, problem, research, three, layers, rules, steps, hooks, security, docs, proof, lanes, pilot, faq, K.further_reading('aine'), final])

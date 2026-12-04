@@ -820,13 +820,13 @@
     overlay.id = '_gov_cal_overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Book a Discovery Call');
+    overlay.setAttribute('aria-label', 'Book a discovery call');
     overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(7,26,38,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;';
     var box = el('div', 'background:#fff;border-radius:16px;overflow:hidden;width:min(820px,100%);height:min(720px,92vh);display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.45);');
     var hdr = el('div', 'background:#071A26;padding:12px 16px 12px 18px;flex-shrink:0;display:flex;align-items:center;gap:12px;');
     var dot = el('span', 'width:7px;height:7px;border-radius:50%;background:#21D2ED;flex-shrink:0;');
     var txt = el('div', 'flex:1;min-width:0;');
-    var lbl = el('div', 'color:#fff;font:600 14px/1.3 ' + FONT + ';', 'Book a Discovery Call');
+    var lbl = el('div', 'color:#fff;font:600 14px/1.3 ' + FONT + ';', 'Book a discovery call');
     var sub = el('div', 'color:#9AAEB8;font:400 12px/1.4 ' + FONT + ';margin-top:2px;', '45 minutes · a written plan, whether or not we work together');
     txt.appendChild(lbl); txt.appendChild(sub);
     closeBtn = el('button', 'background:none;border:1px solid rgba(255,255,255,.18);border-radius:999px;cursor:pointer;width:32px;height:32px;color:#E6EEF1;font-size:15px;line-height:1;flex-shrink:0;');
@@ -836,7 +836,7 @@
     closeBtn.onclick = closeModal;
     hdr.appendChild(dot); hdr.appendChild(txt); hdr.appendChild(closeBtn);
     calIframe = document.createElement('iframe');
-    calIframe.setAttribute('title', 'Book a Discovery Call: Google Calendar scheduling');
+    calIframe.setAttribute('title', 'Book a discovery call: Google Calendar scheduling');
     calIframe.setAttribute('frameborder', '0');
     calIframe.style.cssText = 'flex:1;width:100%;border:none;display:none;';
     // Google's scheduler reloads itself while it first loads; only later loads are real navigation.

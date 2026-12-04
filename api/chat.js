@@ -9,8 +9,9 @@
 //
 // Configuration (Vercel env vars; set one key, nothing else is required):
 //   GROQ_API_KEY   - default provider: Groq free tier, no credit card. Without CHAT_MODEL the function asks
-//                    Groq which models the key can use (GET /models, cached per instance) and tries up to three
-//                    from GROQ_PREFERRED in order, so a retired model can't break the assistant again.
+//                    Groq which models the key can use (GET /models, cached per instance) and tries up to five
+//                    from GROQ_PREFERRED in order, so a retired model can't break the assistant again, and a model
+//                    whose per-minute budget is used up (429) hands over to the next.
 //   CHAT_API_KEY + CHAT_API_BASE + CHAT_MODEL - any other OpenAI-compatible provider, e.g. Gemini
 //                    (CHAT_API_BASE=https://generativelanguage.googleapis.com/v1beta/openai, CHAT_MODEL=gemini-2.5-flash)
 //                    or OpenRouter (CHAT_API_BASE=https://openrouter.ai/api/v1, CHAT_MODEL=<a ":free" model>).
@@ -124,7 +125,8 @@ async function groqModels(p) {
     }
   } catch (e) { /* fall through to the static list */ }
   const ranked = GROQ_PREFERRED.filter((id) => ids.includes(id));
-  const models = (ranked.length ? ranked : ids.length ? ids : GROQ_PREFERRED).slice(0, 3);
+  // up to five: each free-tier model has its own per-minute token budget, so a busy minute moves to the next one
+  const models = (ranked.length ? ranked : ids.length ? ids : GROQ_PREFERRED).slice(0, 5);
   if (ids.length) discovered = { at: Date.now(), models };
   return models;
 }
@@ -155,7 +157,7 @@ function clean(messages) {
   return out;
 }
 
-const { search, PATHS } = require('./_lib/retrieve');
+const { search, PATHS, TITLES } = require('./_lib/retrieve');
 const { checkInput, checkOutput, SAFE } = require('./_lib/guard');
 
 function sourcesBlock(hits) {
@@ -225,11 +227,15 @@ module.exports = async (req, res) => {
   const extra = sourcesBlock(hits);
 
   const models = p.models || await groqModels(p);
+  const codes = [];
   const ask = async (note) => {
     let result = null, used = '';
+    const started = Date.now();
     for (const model of models) {
+      if (Date.now() - started > 20000) break; // stay inside the function's 30-second limit
       result = await complete(p, model, messages, page, extra + (note || ''));
       used = model;
+      codes.push(result.status || 200);
       if (result.text || result.status === 401 || result.status === 403) break;
       if (result.status === 404 || result.status === 400) discovered = null; // model gone or refused: re-list next time
     }
@@ -237,8 +243,8 @@ module.exports = async (req, res) => {
   };
   let { result, used } = await ask();
   if (!result || !result.text) {
-    console.error('chat: provider error', result && result.status, used);
-    return res.status(502).json({ fallback: true, reason: 'provider_error' });
+    console.error('chat: provider error', codes.join(','), used);
+    return res.status(502).json({ fallback: true, reason: 'provider_error', codes });
   }
 
   // guardrails on the way out: one rewrite for a broken rule, then a safe answer
@@ -260,7 +266,7 @@ module.exports = async (req, res) => {
   }
   const seen = new Set();
   const sources = hits.filter((h) => { const base = h.u.split('#')[0]; if (seen.has(base)) return false; seen.add(base); return true; })
-    .slice(0, 3).map((h) => ({ t: h.t, u: h.u }));
+    .slice(0, 3).map((h) => ({ t: TITLES[h.u.split('#')[0]] || h.t, u: h.u }));
   return res.status(200).json({ reply: reply.slice(0, 2000), actions, next: out.next || [], sources, flags: checked.flags, model: used });
 };
 

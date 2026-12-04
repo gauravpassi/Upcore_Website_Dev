@@ -89,7 +89,7 @@ function search(question, opts = {}) {
 
 // Every internal path Ari may link to: the indexed pages plus the entry points that are not indexed.
 const PATHS = new Set(INDEX.chunks.map((c) => c.u.split('#')[0]).concat(['/lp/governance-index', '/lp/ai-maturity-index', '/assessment', '/privacy', '/terms', '/contact']));
-const TITLES = {};
+const TITLES = Object.assign({}, INDEX.names || {});
 INDEX.chunks.forEach((c) => { const base = c.u.split('#')[0]; if (!TITLES[base]) TITLES[base] = c.t; });
 
 module.exports = { search, tokens, PATHS, TITLES };

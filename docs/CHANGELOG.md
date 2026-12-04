@@ -12,6 +12,11 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-04 — Ari: short source names, busy-model handover, paced test runs
+**Type:** fix
+**Files:** `tools/v4-build/build_rag.py`, `api/_lib/rag-index.json` (generated), `api/_lib/retrieve.js`, `api/chat.js`, `tools/chat-eval/run.mjs`
+The "From" line under answers uses short page names (`names` in the index, e.g. "AI-Native Engineering") instead of the run-together page heading, and the index no longer splits figures like "45%". When a free-tier Groq model's per-minute budget is used up (429) the function hands over to the next of up to five models, stops trying after 20 seconds, and reports the status codes in a `provider_error` reply. The test runner spaces requests 31 seconds apart (`--gap`) and retries provider errors, because the per-IP limit is 20 per 10 minutes and the Groq budget is shared with production.
+
 ## 2026-12-04 — Ari: the website assistant with site retrieval and guardrails
 **Type:** feature
 **Files:** `api/chat.js`, `api/_lib/retrieve.js`, `api/_lib/guard.js`, `api/_lib/rag-index.json` (generated), `tools/v4-build/build_rag.py`, `build_all.py`, `chat-widget.js` (v22), `tools/chat-eval/*`

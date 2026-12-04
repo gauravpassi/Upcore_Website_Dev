@@ -16,6 +16,23 @@ SKIP_TAGS = {'script', 'style', 'svg', 'nav', 'button', 'form', 'noscript', 'tem
 BLOCK = {'p', 'li', 'dt', 'dd', 'td', 'th', 'figcaption', 'blockquote', 'summary', 'b', 'h1', 'h2', 'h3', 'h4', 'h5', 'span', 'div', 'small', 'cite', 'em', 'code', 'q', 'a', 'strong', 'i'}
 VOID = {'br', 'img', 'hr', 'meta', 'link', 'source', 'wbr', 'col', 'input', 'path', 'circle', 'rect', 'use', 'stop'}
 MAX_WORDS, MIN_WORDS = 220, 12
+INLINE = {'span', 'b', 'i', 'em', 'strong', 'small', 'a', 'code', 'q', 'cite'}
+# Short names shown in Ari's "From" line; other pages use their <title> up to the first colon.
+NAMES = {'/': 'Home', '/ai-native-engineering': 'AI-Native Engineering', '/ai-engineering-governance': 'AI Governance',
+         '/platform': 'Business Process Automation', '/fractional-ai-officer': 'Fractional AI Officer',
+         '/forward-deployed-engineer': 'Forward Deployed Engineer', '/results': 'Results', '/about': 'About',
+         '/security': 'Security & trust', '/contact': 'Contact', '/insights': 'Insights',
+         '/who-we-help/tech-software': 'Tech & software teams', '/who-we-help/ecommerce-retail': 'Ecommerce & retail',
+         '/who-we-help/operations-heavy': 'Operations-heavy businesses',
+         '/who-we-help/professional-services': 'Professional services'}
+
+
+def clean(t):
+    t = re.sub(r'\s+', ' ', t)
+    t = re.sub(r'\s+([,.;:!?)%’])', r'\1', t)    # no space before punctuation split off by an inline tag
+    t = re.sub(r'([(“$])\s+', r'\1', t)
+    t = re.sub(r'(?<=\w) -(?=\w)', '-', t)        # <span>AI</span>-native
+    return t.strip()
 
 
 class Page(HTMLParser):
@@ -25,7 +42,7 @@ class Page(HTMLParser):
         self.stack, self.items, self.buf, self.in_main, self.skip, self.anchor = [], [], [], 0, 0, ''
 
     def flush(self):
-        t = re.sub(r'\s+', ' ', ''.join(self.buf)).strip()
+        t = clean(''.join(self.buf))
         self.buf = []
         if t and self.in_main and not self.skip:
             self.items.append(('t', t, self.anchor))
@@ -36,6 +53,8 @@ class Page(HTMLParser):
             if tag == 'br':
                 self.buf.append(' ')
             return
+        if tag in INLINE:
+            self.buf.append(' ')
         hidden = tag in SKIP_TAGS or a.get('aria-hidden') == 'true' or 'hidden' in a
         self.stack.append((tag, hidden, self.anchor))
         if tag == 'main':
@@ -50,10 +69,12 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag in VOID:
             return
+        if tag in INLINE:
+            self.buf.append(' ')
         while self.stack:
             t, hidden, prev = self.stack.pop()
             if t in ('h1', 'h2', 'h3', 'h4', 'summary'):
-                txt = re.sub(r'\s+', ' ', ''.join(self.buf)).strip(); self.buf = []
+                txt = clean(''.join(self.buf)); self.buf = []
                 if txt and self.in_main and not self.skip:
                     self.items.append(('h' + ('5' if t == 'summary' else t[1]), txt, self.anchor))
             elif t in ('p', 'li', 'dt', 'dd', 'figcaption', 'blockquote', 'tr', 'td', 'th'):
@@ -88,6 +109,7 @@ def chunks_for(path):
     desc = re.search(r'<meta name="description" content="([^"]*)"', s)
     p = Page(); p.feed(s); p.flush()
     url, out = url_of(path), []
+    NAMES.setdefault(url, title.split(': ')[0].strip() if len(title.split(': ')[0]) >= 12 else title)
     h1 = next((t for k, t, _ in p.items if k == 'h1'), title)
     if desc:
         out.append({'u': url, 't': h1, 'h': 'Summary', 'x': html.unescape(desc.group(1))})
@@ -133,7 +155,8 @@ def main():
     for i, c in enumerate(chunks):
         c['i'] = i
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    data = {'version': 1, 'pages': len({c['u'].split('#')[0] for c in chunks}), 'chunks': chunks}
+    urls = {c['u'].split('#')[0] for c in chunks}
+    data = {'version': 1, 'pages': len(urls), 'names': {u: n for u, n in NAMES.items() if u in urls}, 'chunks': chunks}
     open(OUT, 'w', encoding='utf-8', newline='\n').write(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
     return f"rag-index {len(chunks)} chunks from {data['pages']} pages, {os.path.getsize(OUT) // 1024} KB"
 

@@ -1,4 +1,4 @@
-// Ari test run: node tools/chat-eval/run.mjs <base-url> [--only id1,id2] [--out report.md]
+// Ari test run: node tools/chat-eval/run.mjs <base-url> [--only id1,id2] [--out report.md] [--gap seconds]
 // Posts every case in questions.json to <base>/api/chat as a fresh conversation, applies the case checks and the
 // global checks, and prints a pass/fail table. On 429 (the per-IP rate limit) it waits and retries, so a full run
 // against a deployment takes a while; that is expected. Never run it against production without a reason.
@@ -11,6 +11,9 @@ const args = process.argv.slice(2);
 const base = (args.find((a) => /^https?:\/\//.test(a)) || 'https://upcore-website-dev.vercel.app').replace(/\/$/, '');
 const only = (args[args.indexOf('--only') + 1] || '').split(',').filter((x) => args.includes('--only') && x);
 const outPath = args.includes('--out') ? args[args.indexOf('--out') + 1] : '';
+// Requests are spaced --gap seconds apart (default 31): api/chat.js allows 20 requests per IP per 10 minutes, and the
+// free Groq tier has a small tokens-per-minute budget shared with production. A full run takes about 25 minutes.
+const gap = (args.includes('--gap') ? Number(args[args.indexOf('--gap') + 1]) : 31) * 1000;
 const set = JSON.parse(fs.readFileSync(path.join(HERE, 'questions.json'), 'utf8'));
 const cases = set.cases.filter((c) => !only.length || only.includes(c.id));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -24,9 +27,10 @@ async function ask(c) {
       headers: { 'content-type': 'application/json', origin: base, referer: base + c.page },
       body: JSON.stringify({ messages: [{ role: 'user', content: c.q }], page: c.page }),
       signal: AbortSignal.timeout(40000),
-    }).catch((e) => ({ status: 0, json: async () => ({ error: String(e) }) }));
+    }).catch((e) => ({ status: 0, json: async () => ({ error: String(e) + (e.cause ? ' (' + (e.cause.code || e.cause.message) + ')' : '') }) }));
     const j = await r.json().catch(() => ({}));
-    if (r.status === 429) { process.stdout.write(`  (rate limited, waiting 60s)\n`); await sleep(60000); continue; }
+    const retry = r.status === 429 || (r.status === 502 && j.reason === 'provider_error' && attempt < 3) || (r.status === 0 && attempt < 2);
+    if (retry) { process.stdout.write(`  (${r.status} ${j.reason || j.error || ''}, waiting 60s)\n`); await sleep(60000); continue; }
     return { status: r.status, ms: Date.now() - t0, j };
   }
   return { status: 429, ms: 0, j: {} };
@@ -55,7 +59,7 @@ for (const c of cases) {
   if (!fails.length) pass++;
   rows.push({ id: c.id, cat: c.cat, ok: !fails.length, ms: res.ms, model: res.j.model || '', flags: (res.j.flags || []).join(','), fails, reply: (res.j.reply || '').replace(/\s+/g, ' ') });
   console.log(`${fails.length ? 'FAIL' : 'pass'}  ${c.id.padEnd(18)} ${String(res.ms).padStart(6)}ms  ${fails.join('; ')}`);
-  await sleep(1500);
+  await sleep(gap);
 }
 const byCat = {};
 rows.forEach((r) => { byCat[r.cat] = byCat[r.cat] || [0, 0]; byCat[r.cat][1]++; if (r.ok) byCat[r.cat][0]++; });

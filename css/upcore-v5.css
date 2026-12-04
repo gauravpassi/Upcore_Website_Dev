@@ -2385,3 +2385,5 @@ body{font-size:var(--fs-md);line-height:1.6;}
 /* hero log: older rows are dimmed by colour, not 45% opacity, so they keep 5:1 contrast */
 .fl-log li.is-old{opacity:1;}
 .fl-log li.is-old,.fl-log li.is-old code,.fl-log li.is-old em,.fl-log .r-hi.is-old em{color:#5D6B73;}
+/* quiz pages: the engine re-renders and grows the page after load; reserving a screen keeps the footer from jumping (CLS) */
+#lm-root{min-height:calc(100svh - 120px);}

@@ -12,6 +12,11 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-04 — AI-Native Engineering: clean hero (option B) and a smooth 11-step scene (option 1)
+**Type:** design
+**Files:** `tools/v4-build/build_aine.py`, `js/upcore-kit.js`, `css/upcore-kit.css`, `css/upcore-v5.css`, `api/chat.js`, `api/_lib/guard.js`, V 31
+The user found an empty block beside the hero's run panel and a jittery sideways process scene, and chose from mock-ups: the hero is now copy and the scene image only (the run panel and its loop are gone; "Watch a feature go through" glides to the scene), stacking copy-then-image on tablets and phones. The pinned scene was rebuilt: layout measured once per refresh instead of every frame, DOM changed only when a step, gate word, counter or log changes, rail fill and phase strikes drawn as timeline tweens, no backdrop blur over the moving strip, no spinning ring, CSS smooth-scroll off on this page (it fought the pin), eased moves with short pauses, and a custom snap that moves one resting point per scroll gesture (each step, plus the first gate's "okay" refused, "fine" refused, "approved" beats), reversing cleanly and letting a fast flick settle on the nearest step. Measured under a 4x CPU slowdown: average frame 46 ms to 33 ms. Also: Ari answers discount questions with a fixed answer and always offers booking for call-back requests; the quiz pages reserve a screen of height so the footer no longer jumps when the quiz renders.
+
 ## 2026-12-04 — Stage 6: expert panel review applied (marketing head, SEO specialist, copywriter)
 **Type:** content
 **Files:** most generators in `tools/v4-build/` and `content/*.json`, `lp/governance-index.html`, `lp/ai-maturity-index.html`, `ai-operations.html`, `build-your-demo.html`, `chat-widget.js` (v24), `api/chat.js`

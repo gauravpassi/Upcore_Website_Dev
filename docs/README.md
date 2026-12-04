@@ -31,3 +31,4 @@ This folder is the **single source of truth** for how this website is built, sty
 - **`insights/ARTICLES-REFERENCE.md` and `insights/BATCH-*.txt`** — editorial/content metadata only. Not part of this source-of-truth set; do not move them here.
 
 - **[BRAND-VOICE.md](BRAND-VOICE.md)**: the approved direction, voice, copy mechanics, claims rules and visual language (2026-12-04). Read before writing any copy.
+- **[REVIEW-2026-12.md](REVIEW-2026-12.md)**: the December 2026 speed and expert-panel review: how reviewer conflicts were settled, indexing decisions, the facts still needed from Upcore and the recommended next fixes.

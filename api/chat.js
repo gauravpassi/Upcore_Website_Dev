@@ -222,6 +222,9 @@ module.exports = async (req, res) => {
     // the one approved answer (docs/BRAND-VOICE.md claims): no statement about Upcore and SOC 2 either way
     return res.status(200).json(Object.assign({ sources: [{ t: 'Security & trust', u: '/security' }], flags: ['soc2-question'], model: 'none' }, SAFE.security));
   }
+  if (/\b(discount|coupon|promo|promotion|voucher)s?\b/i.test(last)) {
+    return res.status(200).json(Object.assign({ sources: [], flags: ['discount-question'], model: 'none' }, SAFE.discount));
+  }
   if (inCheck.offtopic) {
     return res.status(200).json(Object.assign({ sources: [], flags: ['offtopic'], model: 'none' }, SAFE.offtopic));
   }
@@ -278,7 +281,8 @@ module.exports = async (req, res) => {
     }
   }
   let reply = checked.reply, actions = out.actions || [];
-  if (/\b(cost|costs|price|prices|pricing|how much|budget|quote|rate|rates|fee|fees)\b/i.test(last) && !actions.length) actions = ['book', 'person'];
+  if (/\b(cost|costs|price|prices|pricing|how much|budget|quote|rate|rates|fee|fees|call me|call back|callback|speak to|talk to|get in touch|contact)\b/i.test(last) && !actions.length) actions = ['book', 'person'];
+  if (!actions.length && /\]\(\/contact\)|discovery call/i.test(checked.reply)) actions = ['book'];
   if (pii) {
     reply += '\n\nI left out the personal details you shared, so they weren\u2019t passed to the AI. For anything specific to you, use Talk to a person.';
     if (!actions.includes('person')) actions = actions.concat('person');

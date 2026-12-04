@@ -1,6 +1,6 @@
 """AI-Native Engineering page (2026-12 rebuild around the Upcore AI Engineering Kit deck).
 Cinematic scroll scenes in the deck's language, alternating dark and light:
-hero (live feature run) -> the problem -> research -> three ways to build -> four layers -> rules ->
+hero (copy and the scene image) -> the problem -> research -> three ways to build -> four layers -> rules ->
 the 11 steps (pinned) + try a gate -> hooks -> security -> documentation -> proof + client results ->
 lanes (planned) -> the pilot -> FAQ -> further reading -> CTA.
 Styles: css/upcore-kit.css. Motion: js/upcore-kit.js (GSAP + ScrollTrigger, self-hosted in js/vendor/, loaded only here).
@@ -62,19 +62,13 @@ def head(eyebrow, h2, hid, was=None, now=None, label='Now', lede=''):
     return f'<div class="kit-head"><div data-kit-rv>{eyebrow and eb(eyebrow)}<h2 id="{hid}" class="kit-h2">{h2}</h2></div><div data-kit-rv>{chip}</div></div>{l}'
 
 
-# ------------------------------------------------------------------ 1. hero: a scene (four glass panes straighten the light) + the live feature run rising from its floor
-RUN = [('01', 'Feature check', 'ai', 'AI'), ('02', 'Scope', 'ai', 'AI'), ('03', 'Task breakdown', 'ai', 'AI'),
-       ('04', 'Task review', 'gate', 'approved'), ('05', 'Plan', 'ai', 'AI'), ('06', 'Coding, test-first', 'ai', 'AI'),
-       ('07', 'Automated tests', 'auto', '70 pass'), ('08', 'Human testing', 'gate', 'approved'),
-       ('09', 'Review &amp; break', 'gate', 'approved'), ('10', 'Completion check', 'gate', 'approved'),
-       ('11', 'Developer decides', 'you', 'released')]
+# ------------------------------------------------------------------ 1. hero: a scene (four glass panes straighten the light) and the copy; the run is in the 11-step scene its floor
 SCENE = '''<picture class="kit-scene">
 <source media="(max-width: 760px)" type="image/avif" srcset="/images/hero/aine-beam-mobile-768.avif 768w, /images/hero/aine-beam-mobile.avif 1024w" sizes="100vw" />
 <source media="(max-width: 760px)" type="image/webp" srcset="/images/hero/aine-beam-mobile-768.webp 768w, /images/hero/aine-beam-mobile.webp 1024w" sizes="100vw" />
 <source type="image/avif" srcset="/images/hero/aine-beam-desktop-1280.avif 1280w, /images/hero/aine-beam-desktop.avif 1672w" sizes="100vw" />
 <img src="/images/hero/aine-beam-desktop.webp" srcset="/images/hero/aine-beam-desktop-1280.webp 1280w, /images/hero/aine-beam-desktop.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="high" decoding="async" alt="Scattered cyan light passing through four glass panes and leaving as one straight line" />
 </picture><div class="kit-scene-fade" aria-hidden="true"></div>'''
-rows = ''.join(f'<li data-kind="{k}" data-done="{d}"><span class="n">{n}</span><span class="t">{t}</span><span class="s"></span></li>' for n, t, k, d in RUN)
 hero = f'''<section class="kit-hero" aria-labelledby="hero-h">
 <div class="kit-scene-wrap">{SCENE}</div>
 <div class="wrap kit-hero-in">
@@ -88,15 +82,6 @@ hero = f'''<section class="kit-hero" aria-labelledby="hero-h">
 <ul class="kit-trust"><li>ISO 27001</li><li>ISO 9001</li><li>CMMI Level 3</li><li>Claude Certified Architects</li></ul>
 </div>
 </div>
-<div class="wrap kit-run-row">
-<div class="kit-run-wrap" data-kit-in>
-<div class="kit-run" role="img" aria-label="A login feature running through the kit's 11 steps: five AI steps, four human approvals, automated tests with 70 passing, and the developer's release decision.">
-<div class="kit-run-head" aria-hidden="true"><span class="kit-dots"><i></i><i></i><i></i></span><span>feature-workflow</span><span class="kit-run-state">ready</span></div>
-<div class="kit-run-cmd" aria-hidden="true"><span class="kit-prompt">&rsaquo;</span><span class="kit-typed" data-text="Build login"></span><span class="kit-caret"></span></div>
-<div class="kit-run-meta" aria-hidden="true"><span>Feature &middot; login</span><span><b class="kit-run-count">0</b>/11 steps</span></div>
-<ol class="kit-run-steps" aria-hidden="true">{rows}</ol>
-<div class="kit-run-foot" aria-hidden="true"><span class="kit-run-bar"><i></i></span><span class="kit-run-log">0 approvals logged</span><button type="button" class="kit-run-again" tabindex="-1">&#8635; Run again</button></div>
-</div></div>
 </div></section>'''
 
 # ------------------------------------------------------------------ 2. the problem

@@ -1,199 +1,406 @@
-"""AI-Native Engineering page (2026-10-07, calm rebuild). The deep page a CTO reads after the homepage:
-leadership-view hero -> nine-stage explorer -> options compared -> the pod -> how we engage ->
-engineering results -> FAQ -> further reading (reading.py) -> CTA. Replaces the old build_v41.py.
+"""AI-Native Engineering page (2026-12 rebuild around the Upcore AI Engineering Kit deck).
+Cinematic scroll scenes in the deck's language, alternating dark and light:
+hero (live feature run) -> the problem -> research -> three ways to build -> four layers -> rules ->
+the 11 steps (pinned) + try a gate -> hooks -> security -> documentation -> proof + client results ->
+lanes (planned) -> the pilot -> FAQ -> further reading -> CTA.
+Styles: css/upcore-kit.css. Motion: js/upcore-kit.js (GSAP + ScrollTrigger from cdnjs, loaded only here).
+Facts come from the kit deck only; time savings stay labelled illustrative. See docs/FEATURES.md A1.
 Run from the repo root: python tools/v4-build/build_aine.py"""
-import os, sys, re, html as H
+import os, sys, re, json, html as H
 sys.path.insert(0, os.path.dirname(__file__))
 import chrome as C
-import tools as TL
 import flow as FL
 import calm as K
-from v4parts import TESTIMONIALS
 
-ARROW = C.ARROW
+GSAP = '3.13.0'
+HEAD_EXTRA = (f'<link rel="stylesheet" href="/css/upcore-kit.css?v={C.V}" />\n'
+              '<link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="/images/hero/aine-beam-desktop-1280.avif 1280w, /images/hero/aine-beam-desktop.avif 1672w" imagesizes="100vw" fetchpriority="high" />\n'
+              '<link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="/images/hero/aine-beam-mobile-768.avif 768w, /images/hero/aine-beam-mobile.avif 1024w" imagesizes="100vw" fetchpriority="high" />\n')
+JS_EXTRA = (f'<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/{GSAP}/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous" defer></script>\n'
+            f'<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/{GSAP}/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous" defer></script>\n'
+            f'<script src="/js/upcore-kit.js?v={C.V}" defer></script>\n')
+
+P = {
+    'chat': '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+    'code': '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+    'search': '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    'alert': '<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>',
+    'book': '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M8 7h7M8 11h5"/>',
+    'team': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/>',
+    'lock': '<rect x="5" y="11" width="14" height="10" rx="2.5"/><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    'cloud': '<path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8H7z"/>',
+    'globe': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    'db': '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    'check': '<path d="m5 12 5 5 9-10"/>',
+    'checkc': '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    'list': '<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/>',
+    'chart': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    'file': '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+    'play': '<path d="M8 5.5v13l10.5-6.5z"/>',
+}
 
 
-def eyebrow(t):
-    return f'<p class="h-eyebrow" data-reveal>{t}</p>'
+def ic(k, fill=False):
+    a = 'fill="currentColor"' if fill else 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
+    return f'<svg viewBox="0 0 24 24" {a} aria-hidden="true" focusable="false">{P[k]}</svg>'
 
 
-# ------------------------------------------------------------------ 1. hero + leadership view
-DEV = [('#412', 'New endpoint skips your API versioning rule', 'hi', 'High', 'Stopped at the pull request, rebuilt under v2'),
-       ('#188', 'Migration adds an optional column the schema marks required', 'md', 'Medium', 'Spec amended, decision recorded'),
-       ('#77', 'Button style outside your design system', 'lo', 'Low', 'Fixed automatically, then merged'),
-       ('#903', 'Fix touches a shared sign-in module outside the spec', 'hi', 'High', 'Held for approval, split into two changes')]
-KPI = [('142', 'changes shipped'), ('61%', 'merged automatically'), ('9', 'held for a person'), ('4', 'rule deviations logged')]
-kpis = ''.join(f'<div><b data-count>{v}</b><span>{l}</span></div>' for v, l in KPI)
-rows = ''.join(f'<li class="dv-row" style="--i:{i}"><code>{a}</code><span class="dv-t">{b}</span><span class="dv-risk r-{c}">{d}</span><span class="dv-dec">{e}</span></li>' for i, (a, b, c, d, e) in enumerate(DEV))
-DASH = f'''<figure class="dash" data-dash>
-<p class="sr">Example leadership view with illustrative data: this week 142 changes shipped, 61% merged automatically, 9 held for a person and 4 deviations from your architecture rules logged, each with its risk and the decision taken.</p>
-<div class="dash-win" aria-hidden="true">
-<div class="gate-top"><span class="gate-dots"><i></i><i></i><i></i></span><span>Engineering delivery &middot; this week</span><span class="gate-pr">Leadership view</span></div>
-<div class="dash-kpis">{kpis}</div>
-<div class="dash-log"><div class="dash-log-h"><b>Deviation log</b><span>Every change that broke one of your rules, and what was decided</span></div><ol class="dv">{rows}</ol></div>
+def eb(t):
+    return f'<p class="kit-eyebrow"><span class="kit-dot"></span>{t}</p>'
+
+
+def wn(was, now, label='Now'):
+    return (f'<p class="kit-wn"><span class="w">Was</span><span class="was-t">{was}</span><span class="arr" aria-hidden="true"></span>'
+            f'<span class="n">{label}</span><span>{now}</span></p>')
+
+
+def head(eyebrow, h2, hid, was=None, now=None, label='Now', lede=''):
+    chip = wn(was, now, label) if was else ''
+    l = f'<p class="kit-lede" data-kit-rv>{lede}</p>' if lede else ''
+    return f'<div class="kit-head"><div data-kit-rv>{eyebrow and eb(eyebrow)}<h2 id="{hid}" class="kit-h2">{h2}</h2></div><div data-kit-rv>{chip}</div></div>{l}'
+
+
+# ------------------------------------------------------------------ 1. hero: a scene (four glass panes straighten the light) + the live feature run rising from its floor
+RUN = [('01', 'Feature check', 'ai', 'AI'), ('02', 'Scope', 'ai', 'AI'), ('03', 'Task breakdown', 'ai', 'AI'),
+       ('04', 'Task review', 'gate', 'approved'), ('05', 'Plan', 'ai', 'AI'), ('06', 'Coding, test-first', 'ai', 'AI'),
+       ('07', 'Automated tests', 'auto', '70 pass'), ('08', 'Human testing', 'gate', 'approved'),
+       ('09', 'Review &amp; break', 'gate', 'approved'), ('10', 'Completion check', 'gate', 'approved'),
+       ('11', 'Developer decides', 'you', 'released')]
+SCENE = '''<picture class="kit-scene">
+<source media="(max-width: 760px)" type="image/avif" srcset="/images/hero/aine-beam-mobile-768.avif 768w, /images/hero/aine-beam-mobile.avif 1024w" sizes="100vw" />
+<source media="(max-width: 760px)" type="image/webp" srcset="/images/hero/aine-beam-mobile-768.webp 768w, /images/hero/aine-beam-mobile.webp 1024w" sizes="100vw" />
+<source type="image/avif" srcset="/images/hero/aine-beam-desktop-1280.avif 1280w, /images/hero/aine-beam-desktop.avif 1672w" sizes="100vw" />
+<img src="/images/hero/aine-beam-desktop.webp" srcset="/images/hero/aine-beam-desktop-1280.webp 1280w, /images/hero/aine-beam-desktop.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="high" decoding="async" alt="Scattered cyan light passing through four glass panes and leaving as one straight line" />
+</picture><div class="kit-scene-fade" aria-hidden="true"></div>'''
+rows = ''.join(f'<li data-kind="{k}" data-done="{d}"><span class="n">{n}</span><span class="t">{t}</span><span class="s"></span></li>' for n, t, k, d in RUN)
+hero = f'''<section class="kit-hero" aria-labelledby="hero-h">
+<div class="kit-scene-wrap">{SCENE}</div>
+<div class="wrap kit-hero-in">
+<div class="kit-hero-copy">
+<nav class="crumb" aria-label="Breadcrumb" data-kit-in><ol><li><a href="/">Home</a></li><li aria-current="page">AI-Native Engineering</li></ol></nav>
+<h1 id="hero-h" class="kit-h1" data-kit-in><span class="kit-h1-k"><span class="kit-dot"></span><b>AI-Native Engineering</b>&middot; run on the Upcore AI Engineering Kit</span><span class="kit-line"><span>The AI executes.</span></span> <span class="kit-line kit-accent"><span>People decide.</span></span></h1>
+<p class="kit-lead" data-kit-in>We build your features with the Upcore AI Engineering Kit. <b>The AI writes the code, your standards shape every line, and your people hold every checkpoint.</b></p>
+<div class="kit-ctas" data-kit-in>{C.btn('hero', cls='btn btn--signal')}<a class="kit-ghost" href="#pipeline"><i>{ic('play', True)}</i>Watch a feature go through</a></div>
+<ul class="kit-trust" data-kit-in><li>ISO 27001</li><li>ISO 9001</li><li>CMMI Level 3</li><li>Claude Certified Architects</li></ul>
 </div>
-<figcaption><span>Example with illustrative data</span><button class="gate-toggle dash-toggle" type="button" aria-label="Pause animation">Pause</button></figcaption>
-</figure>'''
-
-PROOF_STRIP = '''<ul class="h-proof" aria-label="Certifications and ratings">
-<li><img src="/images/accolades/light/iso27001.svg" alt="" width="26" height="26" /><span>ISO 27001</span></li>
-<li><img src="/images/accolades/light/iso9001.svg" alt="" width="26" height="26" /><span>ISO 9001</span></li>
-<li><img src="/images/accolades/light/cmmi.svg" alt="CMMI Level 3" width="46" height="26" /></li>
-<li><a href="https://clutch.co/profile/upcore-technologies" target="_blank" rel="noopener"><span>Clutch 5.0&#9733;</span><span class="sr"> (opens in a new tab)</span></a></li>
-<li><span>Claude Certified Architects</span></li>
-</ul>'''
-
-hero = f'''<section class="h-hero h-hero--long" aria-labelledby="hero-h"><div class="hero-glow" aria-hidden="true"></div><div class="wrap h-hero-in">
-<div class="h-hero-copy">
-<nav class="crumb" aria-label="Breadcrumb" data-reveal><ol><li><a href="{C.URL["home"]}">Home</a></li><li aria-current="page">AI-Native Engineering</li></ol></nav>
-<p class="h-eyebrow" data-reveal>For CTOs and CIOs</p>
-<h1 id="hero-h" class="t-hero" data-split>AI-Native Engineering: AI speed, <span class="hl">your standards.</span></h1>
-<p class="t-lead" data-reveal style="--d:3">We install a governed delivery pipeline in your Jira or Linear, GitHub and CI/CD, run by a Claude Certified Architect. You see every change that breaks your rules, and who decided.</p>
-<div class="hero-ctas" data-reveal style="--d:4">{C.btn("hero", pulse=True)}<a class="link" href="#pipeline">See the nine stages</a></div>
-<p class="hero-micro" data-reveal style="--d:4">45 minutes &middot; a written plan, whether or not we work together</p>
 </div>
-<div class="h-hero-vis" data-reveal="scale" style="--d:2"><div class="gate-stage" data-tilt>{DASH}</div></div>
-</div>
-<div class="wrap">{PROOF_STRIP}</div></section>'''
+<div class="wrap kit-run-row">
+<div class="kit-run-wrap" data-kit-in>
+<div class="kit-run" role="img" aria-label="A login feature running through the kit's 11 steps: five AI steps, four human approvals, automated tests with 70 passing, and the developer's release decision.">
+<div class="kit-run-head" aria-hidden="true"><span class="kit-dots"><i></i><i></i><i></i></span><span>feature-workflow</span><span class="kit-run-state">ready</span></div>
+<div class="kit-run-cmd" aria-hidden="true"><span class="kit-prompt">&rsaquo;</span><span class="kit-typed" data-text="Build login"></span><span class="kit-caret"></span></div>
+<div class="kit-run-meta" aria-hidden="true"><span>Feature &middot; login</span><span><b class="kit-run-count">0</b>/11 steps</span></div>
+<ol class="kit-run-steps" aria-hidden="true">{rows}</ol>
+<div class="kit-run-foot" aria-hidden="true"><span class="kit-run-bar"><i></i></span><span class="kit-run-log">0 approvals logged</span><button type="button" class="kit-run-again" tabindex="-1">&#8635; Run again</button></div>
+</div></div>
+</div></section>'''
 
-# ------------------------------------------------------------------ 2. nine-stage explorer
-WHO = {'auto': ('Automated check', 'auto'), 'ai': ('AI step', 'ai'), 'person': ('A person decides', 'person')}
-STAGES = [
-    ('Spec from a template', 'Every change, including bug fixes, starts as a written spec in Jira or Linear: scope, acceptance criteria, the services it touches and any data changes.',
-     ['auto'], ['Scope written', 'Acceptance criteria you can test', 'Services and data changes listed'], ['jira', 'linear']),
-    ('Architecture check', 'The spec is checked against the architecture rules you have agreed: your decision records, database schema, API conventions and design system. Conflicts show up before any code exists.',
-     ['auto'], ['Your decision records', 'Database schema', 'API conventions and design system'], ['github', 'confluence']),
-    ('Plan and architect sign-off', 'AI drafts an implementation plan covering files, interfaces, data migrations and tests. An architect approves the plan before any build starts.',
-     ['ai', 'person'], ['Files and interfaces', 'Data migrations', 'Test plan'], ['claude', 'githubcopilot', 'cursor']),
-    ('Build and test in a sandbox', 'Code is written and run in an isolated sandbox. AI writes tests from the acceptance criteria, and they must pass before a pull request is opened.',
-     ['ai'], ['Isolated environment', 'Tests written from the spec', 'Tests pass first'], ['githubactions', 'gitlab', 'jenkins']),
-    ('Pull-request checks', 'Each pull request is checked automatically: a clear description and linked ticket, your architecture rules, security scanning and minimum test coverage.',
-     ['auto'], ['Your architecture rules', 'Security scanning', 'Minimum test coverage'], ['github', 'sonarqube', 'snyk']),
-    ('Risk-scored merge', 'Every change gets a risk score based on how far it departs from your rules. Low-risk changes merge on their own; anything over your limit goes to a named approver.',
-     ['auto', 'person'], ['A risk score for every change', 'The limit you set', 'A named approver above it'], ['github', 'gitlab']),
-    ('Staging and scenario tests', 'The change runs in staging against a fixed set of known-good tasks and edge cases, not just unit tests.',
-     ['auto'], ['Known-good tasks replayed', 'Edge cases', 'Results recorded'], ['githubactions', 'jenkins']),
-    ('Feature-flagged release', 'The change goes to a small share of users behind a feature flag and is watched against your normal error rates, speed and cost before it is rolled out further or rolled back.',
-     ['auto', 'person'], ['A small first rollout', 'Errors, speed and cost watched', 'Rolled out further or rolled back'], ['datadog', 'sentry']),
-    ('Feedback loop', 'Tickets, decisions and incidents are linked automatically, so the next spec starts with the full history of what came before.',
-     ['ai'], ['Decisions linked', 'Incidents linked', 'Context for the next spec'], ['jira', 'linear', 'confluence']),
+# ------------------------------------------------------------------ 2. the problem
+SYMPTOMS = [('chat', 'Silent choices', 'It picks a session strategy, a library or a pattern without asking.'),
+            ('code', 'Inconsistent code', 'Different people get different structures for the same feature.'),
+            ('search', 'Hard to review', 'Thousands of lines arrive with no record of why.'),
+            ('alert', 'Risky to ship', 'Problems surface only when something breaks in production.')]
+sym = ''.join(f'<li data-kit-rv><span class="ic">{ic(k)}</span><b>{t}</b><p>{d}</p></li>' for k, t, d in SYMPTOMS)
+problem = f'''<section class="kit-sec kit-light kit-problem" aria-labelledby="prob-h"><div class="wrap kit-split">
+<div>
+<div data-kit-rv>{eb('The problem')}{wn('Sign-off at every SDLC phase', 'Nobody signs off', 'AI alone')}</div>
+<h2 id="prob-h" class="kit-h2" data-kit-rv>AI coding is fast, but it guesses.</h2>
+<p class="kit-lede" data-kit-rv>Every session starts blank. The AI does not know your architecture, naming or testing habits, so it fills the gaps with guesses.</p>
+<ul class="kit-symptoms">{sym}</ul>
+</div>
+<figure class="kit-flood" data-kit-rv aria-label="With no governance, twenty minutes after the prompt Build login: about 2,000 lines of decisions nobody approved.">
+<div class="kit-flood-head" aria-hidden="true"><span class="kit-dots"><i></i><i></i><i></i></span><span>No governance</span></div>
+<div class="kit-flood-cmd" aria-hidden="true"><span>&rsaquo;</span> &ldquo;Build login&rdquo;</div>
+<div class="kit-flood-code" aria-hidden="true"><div class="kit-flood-col"></div></div>
+<figcaption class="kit-flood-foot"><small>20 minutes later</small><b data-kit-to="2000" data-kit-dur="2.6">2,000</b><span>lines of decisions nobody approved.</span></figcaption>
+</figure>
+</div></section>'''
+
+# ------------------------------------------------------------------ 3. research
+STATS = [('45', '', [('Insecure', 45)], 'of test cases where AI-written code introduced a top-10 security flaw', 'Veracode, GenAI Code Security Report, 2025 &middot; 80 tasks, 100+ models'),
+         ('66', '', [('Almost right', 66), ('Slower to debug', 45)], 'of developers say their top frustration is AI answers that are almost right, but not quite', 'Stack Overflow Developer Survey, 2025 &middot; 49,009 responses'),
+         ('46', '', [('Distrust', 46), ('Trust', 33)], 'of developers distrust the accuracy of AI output; 33% trust it', 'Stack Overflow Developer Survey, 2025 &middot; 49,009 responses'),
+         ('7.2', '1', [('Stability &minus;7.2%', 7.2)], 'estimated drop in delivery stability for every 25% rise in AI adoption', 'Google DORA, State of DevOps, 2024 &middot; a correlation, not proof of cause')]
+st_html = ''
+for n, dec, bars, what, src in STATS:
+    b = ''.join(f'<span class="kit-bar" style="--v:{v / 100:.3f}"><em>{lab}{"" if "%" in lab else f" {v:g}%"}</em><i></i></span>' for lab, v in bars)
+    st_html += (f'<li data-kit-rv><b class="kit-stat-n"><span data-kit-to="{n}" data-kit-dec="{dec or 0}">{n}</span>%</b>'
+                f'<span class="kit-bars" aria-hidden="true">{b}</span><p>{what}</p><cite>{src}</cite></li>')
+research = f'''<section class="kit-sec kit-cyan kit-research" aria-labelledby="rs-h"><div class="wrap">
+<div data-kit-rv>{eb('Independent research')}<h2 id="rs-h" class="kit-h2">Outside studies point the same way.</h2></div>
+<ol class="kit-stats">{st_html}</ol>
+</div></section>'''
+
+# ------------------------------------------------------------------ 4. three ways to build software
+CMP = [('Speed', 'Weeks per feature', 'Minutes to days', 'Days, with people at the risky steps'),
+       ('Who decides', 'Named owners sign off', 'The AI, silently', 'The AI proposes; a person approves'),
+       ('Standards', 'Checked late, in review', 'Unknown to the AI', 'Loaded before any code'),
+       ('Test record', 'A test-case repository', 'Small tests live only in the chat', 'One test-case register, every feature'),
+       ('Audit trail', 'Jira shows who did what', 'No record of who instructed the AI', 'Log of every step: who, what, when'),
+       ('Team size', 'Built for large teams', 'Breaks down solo and in teams', 'Same rules for a team of 1 or 10')]
+trs = ''.join(f'<tr><th scope="row">{r}</th><td class="c-trad">{a}</td><td class="c-ai">{b}</td><td class="c-kit">{c}</td></tr>' for r, a, b, c in CMP)
+three = f'''<section class="kit-sec kit-paper kit-three" id="compare" aria-labelledby="three-h"><div class="wrap">
+{head('Before AI &middot; AI alone &middot; AI with the kit', 'Three ways to build software.', 'three-h')}
+<div class="kit-cmp-scroll" data-kit-rv><div class="kit-cmp-inner"><span class="kit-cmp-frame" aria-hidden="true"></span>
+<table class="kit-cmp"><thead><tr><td></td><th scope="col" class="c-trad">Traditional SDLC</th><th scope="col" class="c-ai">AI without a process</th><th scope="col" class="c-kit">AI with the kit</th></tr></thead>
+<tbody>{trs}</tbody></table></div></div>
+<p class="kit-verdict" data-kit-rv><b>Speed is now a commodity. <span>Reliability is what clients pay for.</span></b><a class="kit-link" href="#pipeline">See the 11 steps <span aria-hidden="true">&rarr;</span></a></p>
+</div></section>'''
+
+# ------------------------------------------------------------------ 5. four layers
+LAYERS = [('rules', 3, 'book', 'Rules', 'CLAUDE.md &middot; rulebook', 'Root rulebook for the whole project, plus frontend and backend rules loaded only where needed.', 'before any code'),
+          ('workflow', 2, 'team', 'Workflow', 'skill &middot; feature-workflow', 'feature-workflow runs 11 steps; four human gates open only with the word &ldquo;approved&rdquo;.', 'every feature'),
+          ('enforce', 1, 'lock', 'Enforcement', 'hooks', 'check-package after every edit; check-all before the AI may finish.', 'every edit &middot; finish'),
+          ('docs', 0, 'cloud', 'Documentation', 'optional skill', 'Scope, tasks, approval log and master sheet for every feature, mirrored to Drive.', 'after every gate')]
+ll = ''.join(f'<li data-layer="{k}"><span class="ic">{ic(i)}</span><div><b>{t}</b><code>{c}</code></div><span class="when">{w}</span><p>{d}</p></li>' for k, z, i, t, c, d, w in LAYERS)
+planes = ''.join(f'<div class="kit-plane" data-layer="{k}" data-z="{z}" style="--z:{z}"><span>{t}</span></div>' for k, z, i, t, c, d, w in LAYERS)
+layers = f'''<section class="kit-sec kit-dark kit-layers-sec" aria-labelledby="lay-h"><div class="wrap">
+{head('The solution', 'Four layers keep the AI on your standards.', 'lay-h', 'Standards checked at review', 'Loaded before any code',
+      lede='The kit turns vibe coding into governed engineering. Your standards travel with the project; the AI follows them in every session. <b>Result: consistent, reviewable, maintainable code, whoever or whatever writes it.</b>')}
+<div class="kit-layers">
+<ol class="kit-llist">{ll}</ol>
+<div class="kit-stack-stage" aria-hidden="true"><div class="kit-stack">{planes}<span class="kit-bead"></span></div>
+<p class="kit-stack-in">AI session</p><p class="kit-stack-out">{ic('check')}Consistent &middot; reviewable &middot; maintainable</p></div>
+</div>
+</div></section>'''
+
+# ------------------------------------------------------------------ 6. rules
+PRINCIPLES = ['State assumptions first', 'Minimum code only', 'Touch only files in scope', 'Conventional, simpler option', 'Checks pass before stopping', 'Flag doubt, never guess']
+pr = ''.join(f'<li data-kit-rv>{p}</li>' for p in PRINCIPLES)
+rules = f'''<section class="kit-sec kit-light kit-rules-sec" aria-labelledby="rules-h"><div class="wrap">
+{head('Rules &middot; planning', 'Rules load only where they apply.', 'rules-h', 'Planning in weeks', 'Rulebook in days')}
+<div class="kit-rules-scene" data-kit-rv>
+<div class="kit-editing"><span class="kit-editing-k">The AI is editing</span><span class="kit-file" aria-live="polite"><span class="kit-file-path">apps/web/src/pages/Login.tsx</span><span class="kit-caret"></span></span>
+<span class="kit-edit-btns" role="group" aria-label="Show which rules load"><button type="button" class="kit-edit-btn" data-k="fe" aria-pressed="true">A web app file</button><button type="button" class="kit-edit-btn" data-k="be" aria-pressed="false">An API file</button></span></div>
+<div class="kit-rules">
+<div class="kit-rnode kit-rnode--root"><p class="k">{ic('book')}<span>Always loaded</span></p><b>Root rulebook</b><p>Stack, folder structure, layered architecture, data flow, naming, quality gates and hard bans, for the whole project.</p></div>
+<svg class="kit-conn" viewBox="0 0 120 300" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="kit-conn-fe on" d="M0 150 C 60 150, 60 70, 120 70"/><path class="kit-conn-be" d="M0 150 C 60 150, 60 230, 120 230"/></svg>
+<div class="kit-rbranch">
+<div class="kit-rnode" data-rule="fe"><p class="k">{ic('globe')}<span>Web app only</span></p><b>Frontend rules</b><p>Pages, features, UI building blocks, data fetching, protected routes, accessibility.</p></div>
+<div class="kit-rnode is-off" data-rule="be"><p class="k">{ic('db')}<span>API only</span></p><b>Backend rules</b><p>Routes, controllers, services, repositories, domain; security private by default; errors; resilience.</p></div>
+</div></div></div>
+<div class="kit-principles-wrap"><p class="kit-mini-k" data-kit-rv>Six working principles</p><ol class="kit-principles">{pr}</ol></div>
+</div></section>'''
+
+# ------------------------------------------------------------------ 7. the 11 steps (pinned) + try a gate
+PHASES = [('Planning', '1&ndash;2 weeks', '1&ndash;2 days*'), ('Requirements', '3&ndash;5 days', 'Hours*'),
+          ('Design', '3&ndash;5 days', 'Hours*'), ('Implementation', '2&ndash;4 weeks', '1&ndash;3 days*'),
+          ('Testing', '1&ndash;2 weeks', '1&ndash;2 days*'), ('UAT', '3&ndash;5 days', '1 day*'),
+          ('Production', '1&ndash;2 days', 'Same day*'), ('Maintenance', 'Days per bug', 'Hours per bug*')]
+# (phase, kind, num, key label, title, description, live text, step label)
+NODES = [
+    (0, 'setup', 'Setup', 'Setup', 'CLAUDE.md rulebook', 'Stack, structure, naming, quality gates and hard bans. Written once per project.', '', 'Setup'),
+    (1, 'ai', '01', '01 &middot; AI', 'Feature check', 'Looks for what already exists before anything is built.', '', 'Step 01 / 11'),
+    (1, 'ai', '02', '02 &middot; AI', 'Scope', 'Assumptions, what is in and out, security notes.', '', 'Step 02 / 11'),
+    (2, 'ai', '03', '03 &middot; AI', 'Task breakdown', 'An ordered checklist of the work.', '', 'Step 03 / 11'),
+    (2, 'gate', '04', '04 &middot; Gate', 'Task review', 'A person approves the scope and the tasks.', 'approved', 'Step 04 / 11'),
+    (2, 'ai', '05', '05 &middot; AI', 'Plan', 'How each task will be built.', '', 'Step 05 / 11'),
+    (3, 'ai', '06', '06 &middot; AI', 'Coding, test-first', 'Tests first, then the minimum code that passes them.', '', 'Step 06 / 11'),
+    (3, 'hooks', 'Hooks', 'Hooks', 'Enforced checks', 'Lint and type checks run on every edit and block on errors.', 'check-package &#10003;', 'Hooks'),
+    (4, 'auto', '07', '07 &middot; Auto', 'Automated tests + SCA', 'The full test suite and a dependency scan.', '70 tests pass', 'Step 07 / 11'),
+    (4, 'gate', '08', '08 &middot; Gate', 'Human testing', 'A person tests the feature in the browser.', 'approved', 'Step 08 / 11'),
+    (4, 'gate', '09', '09 &middot; Gate', 'Review &amp; break', 'A reviewer tries to break it before sign-off.', 'approved', 'Step 09 / 11'),
+    (5, 'stage', 'Staging', 'Staging', 'Client tests', 'Your team tests it on staging.', '', 'Staging'),
+    (5, 'gate', '10', '10 &middot; Gate', 'Completion check + SAST', 'A code scan, then the final sign-off.', 'approved', 'Step 10 / 11'),
+    (6, 'you', '11', '11 &middot; You', 'Developer decides, then releases', 'Nothing ships until your developer says so.', 'released', 'Step 11 / 11'),
+    (7, 'loop', 'Bug loop', 'Bug loop', 'Reproduce, test, fix', 'Reproduce, write a failing test, fix, retest, log.', '', 'Bug loop'),
 ]
-tabs = ''.join(
-    f'<button type="button" class="stx-tab{" is-on" if i == 0 else ""}" role="tab" id="stx-t{i}" aria-controls="stx-p{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}">'
-    f'<span class="stx-n">{i + 1:02d}</span><span class="stx-name">{t}</span><span class="stx-who">{"".join(f"<i class={chr(34)}w-{w}{chr(34)}></i>" for w in who)}</span></button>'
-    for i, (t, d, who, chk, tl) in enumerate(STAGES))
-panels = ''.join(
-    f'<div class="stx-panel{" is-on" if i == 0 else ""}" role="tabpanel" id="stx-p{i}" aria-labelledby="stx-t{i}"{"" if i == 0 else " hidden"}>'
-    f'<span class="stx-k">Stage {i + 1} of {len(STAGES)}</span><h3 class="stx-h">{t}</h3><p class="stx-d">{d}</p>'
-    f'<div class="stx-meta"><div><span class="h-col">Who decides</span><ul class="stx-who-l">{"".join(f"<li class={chr(34)}w-{w}{chr(34)}><i></i>{WHO[w][0]}</li>" for w in who)}</ul></div>'
-    f'<div><span class="h-col">What is checked</span><ul class="stx-chk">{"".join(f"<li>{c}</li>" for c in chk)}</ul></div>'
-    f'<div><span class="h-col">Runs in</span><div class="logos">{"".join(TL.logo(x, small=True) for x in tl)}</div></div></div></div>'
-    for i, (t, d, who, chk, tl) in enumerate(STAGES))
-pipeline = f'''<section class="h-sec h-sec--alt" id="pipeline" aria-labelledby="pipe-h"><div class="wrap">
-{eyebrow("What gets installed")}
-<div class="h-head"><h2 id="pipe-h" class="h-h2" data-reveal>Nine stages, spec to production. All in your tools.</h2>
-<p class="h-lead" data-reveal style="--d:1">Checks are automated where your rules are clear and handed to a person where judgment matters. <span class="stx-hint">Choose a stage to see what happens in it.</span></p></div>
-<div class="stx" data-stages data-reveal><div class="stx-tabs" role="tablist" aria-label="Pipeline stages">{tabs}<span class="stx-rail" aria-hidden="true"><i></i></span></div>
-<div class="stx-stage">{panels}</div></div>
-<div class="stx-legend" aria-hidden="true"><span><i class="w-auto"></i>Automated check</span><span><i class="w-ai"></i>AI step</span><span><i class="w-person"></i>A person decides</span></div>
-<p class="stx-note">Autonomy is earned, not assumed: merge limits start strict and loosen only as the pipeline proves itself on your own work.</p>
+LOCK = ic('lock')
+track = ['<div class="kit-rail" aria-hidden="true"><span class="kit-rail-fill"></span></div>']
+for pi, (name, was, now) in enumerate(PHASES):
+    members = [i for i, n in enumerate(NODES) if n[0] == pi]
+    track.append(f'<div class="kit-phase" style="grid-column:{members[0] + 1}/span {len(members)}"><h3>{name}</h3><span class="was"><span class="kit-sr">Was </span>{was}</span><span class="now"><span class="kit-sr">, now </span>{now}</span></div>')
+    for i in members:
+        ph, kind, num, k, title, desc, live, step = NODES[i]
+        track.append(f'<div class="kit-node" data-kind="{kind}" data-phase="{ph}" data-num="{num}" data-label="{title}" data-step="{step}" data-live="{live}" style="grid-column:{i + 1}">'
+                     f'<span class="kit-node-dot">{LOCK if kind == "gate" else ""}</span><span class="kit-node-k">{k}</span><b>{title}</b><p class="kit-node-d">{desc}</p><span class="kit-node-live"></span></div>')
+steps = f'''<section class="kit-steps" id="pipeline" aria-labelledby="steps-h">
+<div class="kit-stage">
+<div class="wrap kit-steps-head">
+<div>{eb('11 steps &middot; mapped to the SDLC')}<h2 id="steps-h" class="kit-h2">A person at every risky step.</h2></div>
+<div><ul class="kit-legend"><li data-kind="ai">5 AI steps</li><li data-kind="gate">4 human gates</li><li data-kind="auto">1 automated</li><li data-kind="you">1 you decide</li></ul>
+<p class="kit-steps-note">*Illustrative estimates per feature, to be validated in your pilot.</p></div>
+</div>
+<div class="kit-vp">
+<div class="kit-track">{''.join(track)}</div>
+<div class="kit-token" aria-hidden="true"><span>Login</span></div>
+</div>
+<div class="kit-big" aria-hidden="true"></div>
+<div class="kit-log" aria-hidden="true"><p>Approval log</p><ol></ol></div>
+<div class="kit-gate" aria-hidden="true"><p class="kit-gate-k">{LOCK.replace('<svg ', '<svg width="14" height="14" ')}Gate <b class="kit-gate-n">04</b> &middot; <span class="kit-gate-t">Task review</span></p>
+<p class="kit-gate-q">The AI stops here and waits for a person.</p><div class="kit-gate-in"><span class="kit-gate-txt"></span><span class="kit-caret"></span></div><p class="kit-gate-v"></p></div>
+</div>
+<div class="wrap kit-try">
+<div class="kit-try-copy">{eb('Gates open only with the exact word')}<h3>Try to open a gate.</h3>
+<p><q>okay</q> and <q>fine</q> are not approval. The AI waits at every gate until a person types <q>approved</q>, and the decision goes in the log.</p></div>
+<form class="kit-try-box" novalidate><div class="kit-try-lock">{LOCK}</div>
+<div><p class="kit-try-k">Gate 04 &middot; Task review &middot; waiting</p><div class="kit-try-field"><label class="kit-sr" for="kit-try-in">Your decision</label><input id="kit-try-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="Type your decision&hellip;"><button type="submit">Submit</button></div></div>
+<p class="kit-try-out" role="status" aria-live="polite">The AI is waiting for a person.</p></form>
+</div>
+</section>'''
+
+# ------------------------------------------------------------------ 8. hooks
+TERM = [('ai', 'AI edited apps/api/src/services/auth.service.ts', 0, 500),
+        ('sys', '&#9656; check-package api', 0, 650),
+        ('bad', '&#10007; Type error in auth.service.ts, line 42', 0, 900),
+        ('mut', '&#8617; error sent straight back to the AI', 0, 700),
+        ('ai', 'AI fixed auth.service.ts', 0, 1100),
+        ('sys', '&#9656; check-package api', 0, 600),
+        ('ok', '&#10003; lint &nbsp;&#10003; types', 0, 800),
+        ('mut', '&hellip; AI tries to finish the task', 1, 1000),
+        ('sys', '&#9656; check-all', 1, 650),
+        ('ok', '&#10003; full project check passed', 1, 1100),
+        ('ok', '&#10003; the AI may stop', 1, 600)]
+term = ''.join(f'<p class="l {c}" data-hl="{hl}" data-d="{d}">{t}</p>' for c, t, hl, d in TERM)
+HOOKS = [('AI edits a file', 'Any change in an app or shared package.', 'check-package', 'Lints and type-checks only the package that changed. Errors go straight back to the AI.'),
+         ('AI tries to finish', 'The end of a task or turn.', 'check-all', 'Runs the full project check. If it fails, the AI must fix it before it can stop.')]
+fl = ''.join(f'''<li data-kit-rv><div class="kit-when"><small>When</small><b>{w}</b><p>{wd}</p></div><span class="kit-arrow" aria-hidden="true"></span>
+<div class="kit-check"><p class="kit-check-h"><code>{c}</code><span class="kit-blocks">{ic('lock')}Blocks</span></p><p>{cd}</p></div></li>''' for w, wd, c, cd in HOOKS)
+NOTES = [('Why it matters', 'Nobody has to remember to run the checks. Quality does not depend on discipline under deadline pressure.'),
+         ('Hooks vs gates', 'Hooks run as code. Rules and gates are followed by the AI, and every gate decision is logged.'),
+         ('Human gates', 'Never blocked: after one failed attempt the AI can still stop to ask.')]
+notes = ''.join(f'<li data-kit-rv><small>{a}</small><p>{b}</p></li>' for a, b in NOTES)
+hooks = f'''<section class="kit-sec kit-light kit-hooks-sec" aria-labelledby="hooks-h"><div class="wrap">
+{head('Hooks &middot; build and test', 'Checks that block, not suggest.', 'hooks-h', 'Checks when remembered', 'Run on every edit')}
+<div class="kit-hooks">
+<ol class="kit-flow">{fl}</ol>
+<figure class="kit-term" data-kit-rv aria-label="Example run: the AI edits a file, check-package finds a type error and sends it back, the AI fixes it, and check-all passes before the AI may stop.">
+<p class="kit-term-h" aria-hidden="true"><span class="kit-dots"><i></i><i></i><i></i></span><span>Example run</span></p><div aria-hidden="true">{term}</div></figure>
+</div>
+<ul class="kit-notes">{notes}</ul>
 </div></section>'''
 
-# ------------------------------------------------------------------ 3. options compared
-CMP = [('What you get', 'Code suggestions in each developer&rsquo;s editor', 'Whatever your platform team has time to build', 'The full pipeline: specs, rules, checks, merge limits, releases and a decision log'),
-       ('Who reviews AI-written code', 'Senior engineers, line by line', 'Depends on the checks you build', 'Automated checks first; people review what is risky'),
-       ('Your architecture rules', 'Not checked', 'Checked if you build and maintain the checks', 'Checked at the spec, the plan and every pull request'),
-       ('What leadership sees', 'Usage statistics, not what changed or why', 'Dashboards you build and maintain', 'A deviation log and dashboard from the first pilot'),
-       ('Who maintains the rules', 'Each team, informally', 'Your platform team, alongside its roadmap', 'An embedded Claude Certified Architect, with your team')]
-COLS = ['AI coding tools alone', 'Build it yourself', 'With Upcore']
-cmp_rows = ''.join(
-    f'<div class="cmp-row" role="row" data-reveal style="--d:{i % 3}"><div class="cmp-k" role="rowheader">{k}</div>'
-    + ''.join(f'<div class="cmp-c{" is-us" if j == 2 else ""}" role="cell"><span class="cmp-l">{COLS[j]}</span>{v}</div>' for j, v in enumerate((a, b, c)))
-    + '</div>' for i, (k, a, b, c) in enumerate(CMP))
-compare = f'''<section class="h-sec" id="compare" aria-labelledby="cmp-h"><div class="wrap">
-{eyebrow("Your options")}
-<h2 id="cmp-h" class="h-h2" data-reveal>AI tools write code. Nothing governs it.</h2>
-<div class="cmp" role="table" aria-label="AI coding tools alone, building it yourself, and Upcore compared">
-<div class="cmp-row cmp-head" role="row"><div role="columnheader"><span class="sr">Question</span></div>{"".join(f'<div class="cmp-c{" is-us" if j == 2 else ""}" role="columnheader">{c}</div>' for j, c in enumerate(COLS))}</div>
-{cmp_rows}</div>
-<p class="cmp-note">Many of the tools are ones you already run. What we add is the installed process from day one, and the people who keep it working. A pilot measures it against your current process before you commit.</p>
-<p class="cmp-more"><a class="link" href="{C.URL["cmp-tools"]}">AI-native engineering vs AI coding tools</a><a class="link" href="{C.URL["cmp-inhouse"]}">Build it in-house, or bring in Upcore?</a><a class="link" href="{C.URL["guide-aine"]}">What is AI-native engineering?</a></p>
+# ------------------------------------------------------------------ 9. security
+SEC = [('Secret scan', 'Blocks keys and passwords before they enter Git', 'Gitleaks', 'Every commit', 'Planted fake key: blocked'),
+       ('Package scan (SCA)', 'Fails on high or critical CVEs in dependencies', 'pnpm audit', 'Step 7', 'Planted vulnerable lodash: blocked'),
+       ('Code scan (SAST)', 'Blocks completion on unsafe code like injection', 'Semgrep', 'Step 10', ''),
+       ('Key protection', 'The AI is denied access to .env files', 'Claude settings', 'Always', 'Planted .env read: denied'),
+       ('Prompt-injection rule', 'Outside text is information, never instructions', 'CLAUDE.md', 'Always', '')]
+sl = ''.join(f'''<li data-kit-rv><span class="num">{i}</span><b>{n}</b><p>{d}</p><code>{t}</code><span class="when">{w}</span>
+<span class="kit-proven{' is-plant' if pv else ''}">{(ic('check') + pv) if pv else 'Active'}</span></li>''' for i, (n, d, t, w, pv) in enumerate(SEC, 1))
+security = f'''<section class="kit-sec kit-dark kit-security" aria-labelledby="sec-h"><div class="wrap">
+{head('Security layer', 'Five protections. Built in, not bolted on.', 'sec-h', 'Security scan at the end', 'At every commit and gate')}
+<ol class="kit-sec-list">{sl}</ol>
+<div class="kit-fail" data-kit-rv><span class="ic">{ic('lock')}</span><div><b>Fails closed: if a scanner cannot run, the commit is blocked.</b><p>Three protections were proven with a planted problem: a fake key, a vulnerable lodash version and an .env read attempt.</p></div></div>
 </div></section>'''
 
-# ------------------------------------------------------------------ 4. the pod
-POD_ICONS = {'dev': '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>', 'arch': '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>', 'ba': '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.8 3 2.6 3.5 5.2"/>'}
-POD = [('dev', 'Full-stack developer', 'Runs the pipeline day to day: drafts specs with your team, supervises what AI builds and keeps the checks green.'),
-       ('arch', 'Claude Certified Architect', 'Maintains your architecture rules with your team, signs off plans, tunes the merge limits you set and reviews every high-risk deviation.'),
-       ('ba', 'Analyst &amp; client lead', 'Turns business requests into specs, runs acceptance with your stakeholders and is your single point of contact.')]
-pod = ''.join(f'<li class="pod-p{" is-lead" if k == "arch" else ""}" data-reveal style="--d:{j}"><span class="pod-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{POD_ICONS[k]}</svg></span><h3 class="t-h3">{t}</h3><p>{p}</p></li>' for j, (k, t, p) in enumerate(POD))
-team = f'''<section class="h-sec h-sec--tight" id="team" aria-labelledby="pod-h"><div class="wrap">
-{eyebrow("Who does the work")}
-<div class="h-head"><h2 id="pod-h" class="h-h2" data-reveal>Three experts, inside your team.</h2>
-<p class="h-lead" data-reveal style="--d:1">Every Upcore architect is Claude certified. To scale, we add pods rather than enlarging one, so each team gets the pipeline, the rules and the judgment.</p></div>
-<div class="pod-line"><span class="pod-wire" aria-hidden="true"></span><ol>{pod}</ol></div></div></section>'''
-
-# ------------------------------------------------------------------ 5. how we engage
-STEPS = [('Pilot on one team', 'One team, one service, a real backlog. Prove it on real work before you commit further.'),
-         ('One-time implementation', 'A fixed fee scaled to the teams and repositories in scope: pipeline, checks, templates, dashboard and training.'),
-         ('Monthly retainer', 'An embedded Claude Certified Architect maintains your rules, tunes checks and limits, and reviews high-risk deviations as your system evolves.')]
-SPEC = [('Your pod', 'A full-stack developer, a Claude Certified Architect and an analyst who is your single point of contact.'),
-        ('Measured against', 'Success measures agreed up front against your current delivery process.'),
-        ('You get', 'The pipeline installed end to end, then a results review with you before any wider rollout.'),
-        ('Duration &amp; commercials', 'Agreed on the discovery call, based on your scope and requirements.')]
-spec = ''.join(f'<div data-reveal style="--d:{i}"><dt>{k}</dt><dd>{v}</dd></div>' for i, (k, v) in enumerate(SPEC))
-engage = f'''<section class="h-sec" id="engagement" aria-labelledby="eng-h"><div class="wrap">
-{eyebrow("How we engage")}
-<div class="h-head"><h2 id="eng-h" class="h-h2" data-reveal>Start with a pilot. Scale on evidence.</h2>
-<p class="h-lead" data-reveal style="--d:1">No price list. Every engagement is scoped after the discovery call, and you get a written proposal with a fixed scope and price before any build starts.</p></div>
-{FL.timeline(STEPS)}
-<div class="h-pilot h-pilot--eng"><div class="h-pilot-k"><p class="h-col">The pilot, specified</p><div class="hero-ctas" data-reveal>{C.btn("engagement")}</div></div><dl class="h-pilot-spec">{spec}</dl></div>
+# ------------------------------------------------------------------ 10. documentation
+DOCS = [('search', 'Scope', 'Assumptions, in and out of scope, security, diagram'),
+        ('checkc', 'Tasks', 'Ordered checklist, ticked as work completes'),
+        ('list', 'Approval log', 'Every step and gate: who, when, and deviations'),
+        ('check', 'Test cases', 'Written before testing, marked pass or fail, one register'),
+        ('chart', 'Master sheet', 'Every feature: status, owner, dates, links')]
+dc = ''.join(f'<li class="kit-doc" data-file="{t}"><span class="ic">{ic(k)}</span><b>{t}</b><p>{d}</p><span class="lines" aria-hidden="true"><i style="width:92%"></i><i style="width:74%"></i><i style="width:56%"></i></span></li>' for k, t, d in DOCS)
+CHIPS = ['Asked once per project', 'Never nags if off', 'Writes facts', 'Never invents an approval', 'Never touches code']
+docs = f'''<section class="kit-sec kit-light kit-docs-sec" aria-labelledby="docs-h"><div class="wrap">
+{head('Documentation', 'Documentation is optional, then automatic.', 'docs-h', 'Trail kept by hand', 'Written after every gate')}
+<div class="kit-docs">
+<ol class="kit-doclist">{dc}</ol>
+<span class="kit-docs-arrow" aria-hidden="true"></span>
+<div class="kit-drive"><span class="ic">{ic('cloud')}</span><b>Google Drive</b><p>Mirrored after every gate, in one project folder.</p>
+<ul class="kit-drive-files" aria-hidden="true"></ul><p class="kit-drive-c" aria-hidden="true"><span class="kit-drive-n">0</span> of 5 mirrored</p></div>
+</div>
+<div class="kit-docs-foot" data-kit-rv><p>Managers and clients follow progress without opening the code.</p><ul class="kit-chips">{''.join(f'<li>{c}</li>' for c in CHIPS)}</ul></div>
 </div></section>'''
 
-# ------------------------------------------------------------------ 6. results
-RES = [('Engineering', 'In production', 'delivery agents inside a product team', 'A field-service SaaS company from a ServiceNow Elite partner group', 'South Africa'),
-       ('Engineering', '4.9&#9733;', 'App Store rating, 89 ratings', 'A booking and payments app for barbers, built with AI-first engineering', 'United Kingdom'),
-       ('Engineering', 'Rehired', 'to add test and DevOps agents to their release pipeline', 'A dental implant network across nine states', 'United States')]
-res = ''.join(f'<li data-reveal style="--d:{i}"><span class="h-tag">{tg}</span><b data-count{" class=is-word" if not any(ch.isdigit() for ch in n) else ""}>{n}</b><span class="what">{w}</span><span class="who">{who} &middot; {geo}</span></li>' for i, (tg, n, w, who, geo) in enumerate(RES))
-q = TESTIMONIALS['eng'][0]
-proof = f'''<section class="band h-sec h-proof-band" aria-labelledby="res-h"><div class="spot" aria-hidden="true"></div><div class="wrap">
-{eyebrow("Results")}
-<h2 id="res-h" class="h-h2" data-reveal>Already live in production.</h2>
-<ul class="h-results">{res}</ul>
-<figure class="h-quote" data-reveal><span class="h-qmark" aria-hidden="true">&ldquo;</span><blockquote><p>I have worked with Upcore many times on projects big and small. Their expertise, network, and professionalism is second to none.</p></blockquote><figcaption>{q[1]}</figcaption></figure>
-<div class="h-proof-foot"><a class="link" href="{C.URL["results"]}">See all results</a><span>Results as reported from our engagements. Ask us for a reference call.</span></div>
+# ------------------------------------------------------------------ 11. proof + client results
+MILES = [('ai', 'Feature check: nothing existed'), ('ai', '4 decisions surfaced before any code'), ('gate', 'Scope and tasks approved'),
+         ('auto', 'Code written, 70 tests pass'), ('gate', 'Person tested it in the browser'), ('gate', 'Break review and approval')]
+ms = ''.join(f'<li class="kit-pm" data-kind="{k}"><i></i><p>{t}</p></li>' for k, t in MILES)
+CAUGHT = [('gate', 'Flagged for approval', 'Two middlewares the plan had not named'),
+          ('note', 'Logged', 'One task where tests came after the code'),
+          ('note', 'Listed as later work', 'Missing rate limiting, logout and session cleanup'),
+          ('ok', 'Confirmed', 'A session cookie that is httpOnly, secure and sameSite')]
+cg = ''.join(f'<li data-kit-rv data-tone="{k}"><small>{t}</small><p>{d}</p></li>' for k, t, d in CAUGHT)
+RES = [('In production', 'delivery agents inside a product team', 'A field-service SaaS company from a ServiceNow Elite partner group', 'South Africa'),
+       ('4.9&#9733;', 'App Store rating, 89 ratings', 'A booking and payments app for barbers, built with AI-first engineering', 'United Kingdom'),
+       ('Rehired', 'to add test and DevOps agents to their release pipeline', 'A dental implant network across nine states', 'United States')]
+rs = ''.join(f'<li data-kit-rv><b>{n}</b><span class="what">{w}</span><span class="who">{who} &middot; {geo}</span></li>' for n, w, who, geo in RES)
+proof = f'''<section class="kit-sec kit-dark kit-proof" aria-labelledby="proof-h"><div class="wrap">
+{head('Proof', 'A real login feature, built through all 11 steps.', 'proof-h', 'Found in production', 'Caught before sign-off')}
+<ol class="kit-proof-line"><span class="kit-proof-fill" aria-hidden="true"></span>{ms}</ol>
+<div class="kit-caught"><p class="kit-mini-k">What the review caught</p><ul>{cg}</ul></div>
+<div class="kit-clients"><div data-kit-rv><p class="kit-mini-k">Already live in production</p><p class="kit-clients-l">Upcore engineering work running for clients today.</p></div>
+<ul>{rs}</ul>
+<p class="kit-clients-foot" data-kit-rv><a class="kit-link" href="{C.URL['results']}">See all results <span aria-hidden="true">&rarr;</span></a><span>Results as reported from our engagements. Ask us for a reference call.</span></p></div>
 </div></section>'''
 
-# ------------------------------------------------------------------ 7. FAQ
+# ------------------------------------------------------------------ 12. lanes (planned)
+LANES = [{'k': 'full', 'name': 'Full SDLC', 'sub': 'New system', 'steps': 'All 11 steps; the plan adds design, security and scale review',
+          'gates': [4, 8, 9, 10], 'gl': '04 &middot; 08 &middot; 09 &middot; 10', 'scans': 'All 3', 'trail': 'Full trail, architecture update', 'mode': 'full'},
+         {'k': 'sprint', 'name': 'Standard Sprint', 'sub': 'Enhancement', 'steps': 'Same steps, lighter: short spec, quick plan, fewer gates',
+          'gates': [4, 9, 10], 'gl': '04 &middot; 09 &middot; 10', 'scans': 'All 3', 'trail': 'Changelog line', 'mode': 'light'},
+         {'k': 'bug', 'name': 'Bug-fix loop', 'sub': 'Routine', 'steps': 'Reproduce, failing test, fix, retest, log',
+          'gates': [9, 10], 'gl': '09 &middot; 10', 'scans': 'All 3', 'trail': 'Root cause on close', 'mode': 'loop'},
+         {'k': 'hot', 'name': 'Hotfix fast lane', 'sub': 'Outage or security', 'steps': 'Triage, minimal patch, smoke tests',
+          'gates': [], 'gl': 'Triage &middot; live review', 'scans': 'All 3, fail closed', 'trail': 'Post-mortem; skipped tests logged as debt', 'mode': 'hot'}]
+KINDS = {1: 'ai', 2: 'ai', 3: 'ai', 4: 'gate', 5: 'ai', 6: 'ai', 7: 'auto', 8: 'gate', 9: 'gate', 10: 'gate', 11: 'you'}
+tabs = ''.join(f'<button type="button" role="tab" id="lane-{l["k"]}" class="kit-lane" aria-controls="lane-panel" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" data-lane="{i}"><b>{l["name"]}</b><span>{l["sub"]}</span></button>' for i, l in enumerate(LANES))
+mini = ''.join(f'<span data-kind="{KINDS[n]}" data-n="{n}">{n:02d}</span>' for n in range(1, 12))
+f0 = LANES[0]
+lanes_json = json.dumps([{k: H.unescape(v) if isinstance(v, str) else v for k, v in l.items()} for l in LANES], ensure_ascii=False)
+LNOTES = [('Who picks the lane', 'The developer writes a spec from a template; the AI proposes the lane; the approver your process names confirms it.'),
+          ('Never skipped', 'Security scans run in every lane.'), ('No silent shortcuts', 'What a fast lane skips is logged as debt.')]
+lanes = f'''<section class="kit-sec kit-light kit-lanes-sec" aria-labelledby="lanes-h"><div class="wrap">
+<div class="kit-head"><div data-kit-rv>{eb('Next in scope')}<span class="kit-planned">Coming next</span><h2 id="lanes-h" class="kit-h2">One workflow, scaled to the change.</h2></div><div data-kit-rv>{wn('Rigor scaled by hand', 'Lane set at step 01')}</div></div>
+<div class="kit-lanes" data-kit-rv>
+<div class="kit-lane-tabs" role="tablist" aria-label="Lanes">{tabs}</div>
+<div class="kit-lane-panel" id="lane-panel" role="tabpanel" aria-labelledby="lane-full">
+<p class="kit-mini-k">Steps and gates that run</p><div class="kit-mini" aria-hidden="true">{mini}<em class="kit-mini-x">Triage</em><em class="kit-mini-x">Live review</em></div>
+<dl class="kit-lane-dl"><dt>Steps</dt><dd data-f="steps">{f0["steps"]}</dd><dt>Gates (proposed)</dt><dd data-f="gl">{f0["gl"]}</dd><dt>Security scans</dt><dd data-f="scans">{f0["scans"]}</dd><dt>Paper trail</dt><dd data-f="trail">{f0["trail"]}</dd></dl>
+</div></div>
+<script type="application/json" id="kit-lanes-data">{lanes_json}</script>
+<ul class="kit-notes">{''.join(f'<li data-kit-rv><small>{a}</small><p>{b}</p></li>' for a, b in LNOTES)}</ul>
+</div></section>'''
+
+# ------------------------------------------------------------------ 13. the pilot
+PILOT = [('team', 'Team', 'One client team'), ('code', 'Work', 'Real features from your backlog, through all 11 steps'),
+         ('chart', 'Measured', 'Time per feature, human minutes at gates, issues caught before merge')]
+pl = ''.join(f'<li><span class="ic">{ic(k)}</span><div><small>{a}</small><p>{b}</p></div></li>' for k, a, b in PILOT)
+pilot = f'''<section class="kit-sec kit-dark kit-pilot-sec" id="engagement" aria-labelledby="pilot-h"><div class="wrap">
+{head('The pilot', 'Start with a one-team pilot.', 'pilot-h', 'Judged on estimates', 'Measured on your team')}
+<div class="kit-pilot">
+<div id="team" data-kit-rv><h3>How we work with you</h3><p>Upcore builds with the kit, tuned to your codebase and conventions, so every feature arrives with its scope, tasks, approval log and test cases. For joint teams, your developers and ours work under one rulebook.</p>
+<p class="kit-mini-k">First stack</p><ul class="kit-stackchips"><li>Vite + React</li><li>Node + Express</li></ul>
+<p class="kit-mini-k">Follow as new rule sets</p><ul class="kit-stackchips is-next"><li>Next.js</li><li>Django</li><li>Mobile</li></ul></div>
+<div class="kit-pilot-card" data-kit-rv><p class="kit-mini-k">The pilot</p><ul>{pl}</ul>
+<div class="kit-pilot-cta">{C.btn('engagement', cls='btn btn--signal')}</div>
+<p class="kit-pilot-note">No price list: commercials are agreed on the discovery call, and you get a written proposal with a fixed scope and price before any build starts.</p></div>
+</div>
+</div></section>'''
+
+# ------------------------------------------------------------------ 14. FAQ
 FAQ = [
-    ('How is this different from giving developers Copilot or Cursor?', 'Those tools generate code. AI-native engineering is the delivery process around them: the spec template, the architecture checks, the plan sign-off, the automated pull-request checks, the merge rules, the scenario tests, the controlled release and the decision record. Without that process, AI-written code still depends on manual review to be trusted.'),
-    ('Couldn&rsquo;t our platform team build this ourselves?', 'You could, and many of the tools are ones you already run. What we add is the installed process from day one: spec templates, architecture checks, the plan sign-off, merge limits and the deviation log, plus an embedded Claude Certified Architect who maintains your architecture rules and tunes the checks as your system evolves. The pilot measures it against your current process before you commit.'),
-    ('Do we have to replace our tools?', 'No. We install the process inside what you already run: Jira or Linear, GitHub, your existing CI/CD and the AI assistants you have approved, such as Claude, GitHub Copilot or Cursor.'),
-    ('Who decides when AI-written code can merge?', 'You do. You set the merge limits. Only low-risk changes that follow your architecture rules merge on their own; everything above the limit goes to a named approver, and every decision is recorded on the dashboard.'),
-    ('What happens to our engineers&rsquo; roles?', 'They stop hand-writing routine code and prompts and move up a level: writing and reviewing specs, approving plans, owning architecture rules and handling the changes that genuinely need human judgment.'),
-    ('How do you handle security and intellectual property?', f'Code stays in your repositories and builds run in your environments. Security scanning is a mandatory check and builds run in sandboxes. Our security and quality management are certified to ISO 27001 and ISO 9001. <a class="link" href="/security">Security details</a>'),
-    ('Where is your team, and how do you work across time zones?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia and Mauritius. Your pod&rsquo;s analyst is your single point of contact, and working hours are agreed in the pilot plan.'),
-    ('What does it cost?', 'We don&rsquo;t publish a price list. You start with a pilot on one team, then a one-time implementation fee scaled to the teams and repositories in scope, then a monthly retainer for your embedded Claude Certified Architect. Duration and commercials are agreed on the discovery call, and you get a written proposal with a fixed scope and price before any build starts.'),
+    ('How is this different from giving developers Copilot or Cursor?', 'Those tools generate code. AI-native engineering is the governed process around the AI: your rulebook loaded before any code, an 11-step workflow with four human gates, checks that block on every edit, security scans that fail closed and a written trail for every feature. Without that process, AI-written code still depends on someone catching its guesses in review.'),
+    ('What is the Upcore AI Engineering Kit?', 'The rules, workflow, enforced checks and optional documentation we build with: a CLAUDE.md rulebook for your project, a feature workflow of 11 steps, hooks that lint and type-check on every edit and run the full check before the AI may finish, and a documentation skill that writes scope, tasks, the approval log and test cases after every gate.'),
+    ('Who decides what ships?', 'People do. Four human gates open only with the exact word &ldquo;approved&rdquo;, and every decision is logged with who and when. Nothing is released until your developer decides at step 11.'),
+    ('Which stacks does it support?', 'The first rule sets cover Vite + React and Node + Express. Next.js, Django and mobile follow as new rule sets. Your standards travel with the project, so the same rules apply in every session.'),
+    ('Can our developers work alongside yours?', 'Yes. Upcore builds with the kit, tuned to your codebase and conventions. For joint teams, your developers and ours work under one rulebook, so the same rules and gates apply to everyone, whether the team is 1 person or 10.'),
+    ('How much faster is it?', 'The kit maps each SDLC phase to new estimates, for example implementation in 1 to 3 days instead of 2 to 4 weeks per feature. These are illustrative estimates, and the pilot measures them on your team before you commit.'),
+    ('How do you handle security and intellectual property?', 'Five protections run in every lane: a secret scan on every commit, a package scan at step 7, a code scan at step 10, the AI denied access to .env files, and a rule that outside text is information, never instructions. If a scanner cannot run, the commit is blocked. Code stays in your repositories, and our security and quality management are certified to ISO 27001 and ISO 9001. <a class="link" href="/security">Security details</a>'),
+    ('Where is your team, and how do you work across time zones?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia and Mauritius. Working hours and your point of contact are agreed in the pilot plan.'),
+    ('What does it cost?', 'We don&rsquo;t publish a price list. You start with a one-team pilot on real features from your backlog, measured on time per feature, human minutes at gates and issues caught before merge. Commercials are agreed on the discovery call, and you get a written proposal with a fixed scope and price before any build starts.'),
 ]
 fq = ''.join(f'<details><summary>{a}<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>{b}</p></div></details>' for a, b in FAQ)
 faq = f'''<section class="h-sec" aria-labelledby="faq-h"><div class="wrap h-faq">
-<div>{eyebrow("Questions")}<h2 id="faq-h" class="h-h2 h-h2--sm" data-reveal>Before you book a call.</h2></div>
+<div><p class="h-eyebrow" data-reveal>Questions</p><h2 id="faq-h" class="h-h2 h-h2--sm" data-reveal>Before you book a call.</h2></div>
 <div class="faq">{fq}</div></div></section>'''
 
-# ------------------------------------------------------------------ 8. CTA
-final = f'''<section class="band band--flow cta-band h-cta" aria-labelledby="cta-h">{FL.cta_lines()}<div class="spot" aria-hidden="true"></div><div class="wrap">
-<h2 id="cta-h" class="t-display" data-reveal>Try it on one team. <span class="hl">Keep what works.</span></h2>
-<p class="t-lead" data-reveal style="--d:1">Book a 45-minute discovery call. We&rsquo;ll review your delivery process and send a written plan for a pilot on one team, whether or not we work together.</p>
+# ------------------------------------------------------------------ 16. CTA
+final = f'''<section class="band band--flow cta-band h-cta kit-final" aria-labelledby="cta-h">{FL.cta_lines()}<div class="spot" aria-hidden="true"></div><div class="wrap">
+<h2 id="cta-h" class="t-display" data-reveal>The AI executes. <span class="hl">People decide.</span></h2>
+<p class="t-lead" data-reveal style="--d:1">Book a 45-minute discovery call. We&rsquo;ll look at your codebase and conventions and send a written plan for a one-team pilot, whether or not we work together.</p>
 <div class="hero-ctas" data-reveal style="--d:2">{C.btn("cta_final", cls="btn btn--cyan")}</div>
 <p class="cta-alt" data-reveal style="--d:3">Not ready for a call? <a href="/lp/governance-index?utm_source=website&amp;utm_medium=ai-native-engineering&amp;utm_campaign=cta_secondary">Get your AI Governance Score in 2 minutes <span aria-hidden="true">&rarr;</span></a></p>
 </div></section>'''
 
-page = '\n'.join([hero, pipeline, compare, team, engage, proof, faq, K.further_reading('aine'), final])
+page = '\n'.join([hero, problem, research, three, layers, rules, steps, hooks, security, docs, proof, lanes, pilot, faq, K.further_reading('aine'), final])
 ld = C.graph('aine', [
     {'@type': 'Service', 'name': 'AI-Native Engineering', 'serviceType': 'Governed AI software delivery', 'url': C.SITE + C.FINAL_URL['aine'], 'provider': {'@id': C.ORG_ID},
-     'description': 'Installation of a governed, end-to-end AI-native software delivery pipeline inside existing engineering tools, with architecture checks, automated pull-request checks, risk-scored merges, controlled releases and a leadership dashboard.',
+     'description': 'Governed AI-native software delivery on the Upcore AI Engineering Kit: a project rulebook loaded before any code, an 11-step feature workflow with four human approval gates, enforced checks on every edit, fail-closed security scans and automatic documentation.',
      'audience': {'@type': 'Audience', 'audienceType': 'CTOs and CIOs'}, 'areaServed': C.AREA},
     {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': H.unescape(a), 'acceptedAnswer': {'@type': 'Answer', 'text': re.sub('<[^>]+>', '', H.unescape(b))}} for a, b in FAQ]}],
     crumb='AI-Native Engineering')
 print('aine', C.write('ai-native-engineering.html', 'aine', 'AI-Native Engineering Services: Governed Delivery | Upcore',
-      'A governed spec-to-production AI pipeline inside Jira or Linear, GitHub and CI/CD, with architecture checks, controlled releases and a leadership view.',
-      page, active='aine', ld=ld, group='solution', spine=False, main_cls='is-calm'))
+      'AI-native engineering on the Upcore AI Engineering Kit: your rulebook before any code, 11 steps with four human gates, blocking checks and fail-closed security.',
+      page, active='aine', ld=ld, group='solution', spine=False, main_cls='is-calm kit-page', head_extra=HEAD_EXTRA, js_extra=JS_EXTRA))

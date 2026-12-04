@@ -73,7 +73,7 @@
       "week": 1,
       "score": 25,
       "cluster": "A",
-      "working_title": "Risk-Scored Merging: When Can AI-Written Pull Requests Merge Without a Human?",
+      "working_title": "Risk-Based Code Review for AI-Written Code: Scale Rigor to the Change, Keep People at the Gates",
       "section": "learn",
       "slug": "risk-based-merge-ai-pull-requests",
       "path": "/learn/risk-based-merge-ai-pull-requests",
@@ -99,35 +99,37 @@
         "N02",
         "N09"
       ],
-      "angle": "Results are single-tool vendor docs (CodeRabbit merge risk, Unblocked risk policy, MergeShield, Cortex, Rewind); there is no neutral guide. Publish a tool-agnostic scoring rubric (rule deviations, services touched, auth or payments paths, data migrations, dependency changes, coverage change, diff size), explain how to start strict and loosen with evidence, show how to build it with GitHub branch protection, CODEOWNERS, required checks and a merge queue, and cover who owns the limit, why approval is not the same as merge, and the decision log.",
+      "angle": "Results are single-tool vendor docs (CodeRabbit merge risk, Unblocked risk policy, MergeShield, Cortex, Rewind); there is no neutral guide. Publish a tool-agnostic rubric for scaling review rigor to the change (rule deviations, services touched, auth or payments paths, data migrations, dependency changes, coverage change, diff size), map it to lanes (new system, enhancement, bug fix, hotfix) where security scans never skip, and explain why approval is not the same as merge. Cover where auto-merge exists in the industry and why Upcore does not auto-merge AI-written code: people approve at four gates with an explicit decision, and the release is a developer's call. Show the GitHub building blocks (branch protection, CODEOWNERS, required checks) and the decision log.",
       "outline": [
         "Short answer",
         "Why \"a human reads everything\" stops scaling",
-        "What goes into a risk score",
-        "Setting and loosening merge limits",
+        "What makes a change risky",
+        "Scaling rigor with lanes, not auto-merge",
+        "Human gates that need an explicit approval",
         "Implementing it in GitHub and GitLab",
         "Logging decisions for leadership and audit",
         "Mistakes to avoid"
       ],
-      "original_asset": "Tool-agnostic PR risk-scoring rubric (factors, weights, example thresholds labeled illustrative), a sample GitHub branch protection, CODEOWNERS and merge queue setup, and a decision-log schema.",
+      "original_asset": "Tool-agnostic change-risk rubric (factors and example lane assignments, labeled illustrative), a sample GitHub branch protection, CODEOWNERS and required-checks setup, and a decision-log schema with who, what and when.",
       "sme_questions": [
-        "What starting merge thresholds did we use in pilots, and which factors carried the most weight?",
-        "How did the auto-merged share of PRs change over a pilot, and what evidence justified loosening the limit (anonymized)?",
-        "Which change types do we never auto-merge regardless of score (auth, payments, migrations)?",
-        "Who owns the merge limit in a client org, and how is a change to it approved and logged?",
-        "What mistake have we seen teams make when they first turned on auto-merge?"
+        "Which change types always get the full lane, whatever the size (auth, payments, migrations)?",
+        "Who confirms the lane the AI proposes in a client org, and how is that logged?",
+        "How do human minutes at gates change over a pilot as the rulebook matures (anonymized)?",
+        "What did a gate catch that automated checks missed?",
+        "What mistake have we seen teams make when they first let AI-written code through with light review?"
       ],
       "needs_human_data": false,
       "fact_check": [
         "GitHub branch protection, rulesets, required checks and merge queue: feature names and plan availability",
         "GitLab approval rules and merge trains: current names",
         "Any third-party product behavior cited (CodeRabbit, Unblocked, Cortex, MergeShield, Rewind)",
-        "Stage wording matches /ai-native-engineering (stage 6, risk-scored merge)"
+        "Step wording matches /ai-native-engineering (11 steps, four human gates; lanes are planned and labeled \"coming next\")",
+        "Upcore never described as auto-merging AI-written code"
       ],
       "review_every_days": 180,
       "cta": "booking",
       "refresh_actions": [],
-      "notes": "Strategy #1 (5x5). Pilot thresholds are optional SME input; without them every number is labeled illustrative. Merged from the competitor report: the \"risk-scoring rubric for AI-written PRs\" (Month 2 list), \"can AI approve pull requests\" and \"AI-generated code review pipeline\" (best gap #5) are secondary keywords here, not separate pages."
+      "notes": "Strategy #1 (5x5). Pilot thresholds are optional SME input; without them every number is labeled illustrative. Merged from the competitor report: the \"risk-scoring rubric for AI-written PRs\" (Month 2 list), \"can AI approve pull requests\" and \"AI-generated code review pipeline\" (best gap #5) are secondary keywords here, not separate pages. Retargeted 2026-12-04 to match the Upcore AI Engineering Kit (no auto-merge); keyword unchanged."
     },
     {
       "id": "R01",
@@ -291,7 +293,7 @@
         "N02",
         "N18"
       ],
-      "angle": "Results are forum threads (tianpan.co), a metaCTO blog, Codacy and DevOps.com: mostly anecdote. Put a number on the problem with the homepage calculator logic (engineers x PRs x review minutes x routine share = senior FTEs lost to review), cite DORA 2025 (AI adoption linked to higher throughput and lower stability), give five structural fixes in order of effort (small specs, plan sign-off, automated gates, risk-scored merge, CODEOWNERS rotation), and explain why adding an AI reviewer alone only moves the bottleneck.",
+      "angle": "Results are forum threads (tianpan.co), a metaCTO blog, Codacy and DevOps.com: mostly anecdote. Put a number on the problem with the homepage calculator logic (engineers x PRs x review minutes x routine share = senior FTEs lost to review), cite DORA 2025 (AI adoption linked to higher throughput and lower stability), give five structural fixes in order of effort (small specs, a rulebook loaded before any code, blocking checks, human approval gates, CODEOWNERS rotation), and explain why adding an AI reviewer alone only moves the bottleneck.",
       "outline": [
         "Short answer",
         "Why AI moved the bottleneck from writing to reviewing",
@@ -677,7 +679,7 @@
         "N01",
         "N12"
       ],
-      "angle": "Results are dev.to posts, small vendor blogs, MintMCP and a Qodo glossary entry; there is no AICPA guidance yet. Give a per-change evidence table (spec or ticket ID, tool and model version, who started the change, checks and results, risk score, approver, deploy record), map it to typical SOC 2 change-management controls and to ISO/IEC 42001 controls, and outline a reusable evidence pack for security questionnaires. Add a \"not audit advice\" note.",
+      "angle": "Results are dev.to posts, small vendor blogs, MintMCP and a Qodo glossary entry; there is no AICPA guidance yet. Give a per-change evidence table (spec or ticket ID, tool and model version, who started the change, checks and results, gate decisions and approver, deploy record), map it to typical SOC 2 change-management controls and to ISO/IEC 42001 controls, and outline a reusable evidence pack for security questionnaires. Add a \"not audit advice\" note.",
       "outline": [
         "Short answer",
         "What auditors ask about AI-written changes",
@@ -1536,7 +1538,7 @@
         "N16",
         "N32"
       ],
-      "angle": "Results come from analytics vendors (Jellyfish, Plandek, Typo, DX, Sourcegraph, Waydev, Larridin). Give a baseline-first measurement sheet (spec-to-production lead time, senior review hours, auto-merge share, change failure rate, rework, cost per change), explain why per-developer metrics mislead, and cite DORA 2025.",
+      "angle": "Results come from analytics vendors (Jellyfish, Plandek, Typo, DX, Sourcegraph, Waydev, Larridin). Give a baseline-first measurement sheet (spec-to-production lead time, senior review hours, human minutes at gates, change failure rate, rework, cost per change), explain why per-developer metrics mislead, and cite DORA 2025.",
       "outline": [
         "Short answer",
         "Why per-developer metrics mislead",
@@ -2125,7 +2127,7 @@
         "N18",
         "N03"
       ],
-      "angle": "Competitors do not publish pilot baselines. Publish anonymized before-and-after numbers from a real one-team pilot: lead time, senior review hours, share of PRs risk-flagged, auto-merge share, defects caught per checkpoint, change failure rate. This is also the seed of the competitor report's \"original data\" idea: an annual AI-written code review report that answer engines can cite.",
+      "angle": "Competitors do not publish pilot baselines. Publish anonymized before-and-after numbers from a real one-team pilot: lead time, senior review hours, human minutes at gates, issues caught before merge, defects caught per gate, change failure rate. This is also the seed of the competitor report's \"original data\" idea: an annual AI-written code review report that answer engines can cite.",
       "outline": [
         "Short answer",
         "The team and the baseline",
@@ -2138,7 +2140,7 @@
       "original_asset": "Anonymized pilot baseline-vs-result table with measurement definitions.",
       "sme_questions": [
         "Which pilot can be published anonymously, and has the client approved it in writing?",
-        "What were the baseline and end-of-pilot numbers for lead time, senior review hours, auto-merge share and change failure rate?",
+        "What were the baseline and end-of-pilot numbers for time per feature, human minutes at gates, issues caught before merge and change failure rate?",
         "What did not improve, and why?",
         "What would we change in the next pilot?"
       ],

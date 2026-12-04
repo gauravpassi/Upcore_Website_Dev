@@ -21,13 +21,13 @@ hero = f'''<section class="h-hero h-hero--page" aria-labelledby="hero-h"><div cl
 <nav class="crumb" aria-label="Breadcrumb" data-reveal><ol><li><a href="{C.URL["home"]}">Home</a></li><li aria-current="page">About</li></ol></nav>
 <p class="h-eyebrow" data-reveal>About Upcore</p>
 <h1 id="hero-h" class="t-display" data-split>AI that works <span class="hl">by your rules.</span></h1>
-<p class="t-lead" data-reveal style="--d:3">Upcore installs governed AI-native delivery for engineering teams, builds agents that run repetitive operations work, and embeds AI leadership where a company needs it.</p>
+<p class="t-lead" data-reveal style="--d:3">Upcore builds software for engineering teams with a governed AI process, builds agents that run repetitive operations work, and embeds AI leadership where a company needs it.</p>
 <dl class="ab-facts">{facts}</dl>
 </div></section>'''
 
 # ------------------------------------------------------------------ 2. why we exist
-LIT = ('So that is what we build: written specs, your architecture rules, checks on every change, '
-       'limits on what merges on its own and a record of every decision. Then we stay and run it with your team.')
+LIT = ('So that is how we build: a rulebook loaded before any code, checks on every change, '
+       'a person at every risky step and a record of every decision. Then we stay and build with your team.')
 why = f'''<section class="h-sec" aria-labelledby="why-h"><div class="wrap">
 <div class="ab-split"><div>{eyebrow("Why we exist")}<h2 id="why-h" class="h-h2 h-h2--sm" data-reveal>AI made software faster to write. Not easier to trust.</h2></div>
 <div class="ab-prose"><p data-reveal>Teams adopted AI coding tools faster than any review process could keep up. Code shipped that no one had properly reviewed, AI-suggested packages reached production without security checks, and when compliance asked for an audit trail there wasn&rsquo;t one. Nobody owned what the AI produced.</p>
@@ -77,7 +77,7 @@ team = f'''<section class="h-sec h-sec--alt" id="team" aria-labelledby="team-h">
 <div class="h-head"><div>{eyebrow("Leadership")}<h2 id="team-h" class="h-h2" data-reveal>The people who answer for your work.</h2></div>
 <p class="h-lead" data-reveal style="--d:1">Before you hand us part of your delivery, you should know who is responsible for it.</p></div>
 <ol class="ab-team">{team_li}</ol>
-<p class="ab-pods" data-reveal>Day to day, your work is run by a pod of three: a full-stack developer, a Claude Certified Architect and an analyst who is your single point of contact. Every Upcore architect is Claude certified. <a class="link" href="{C.URL["aine"]}#team">How a pod works</a></p>
+<p class="ab-pods" data-reveal>Day to day, Upcore engineers build with the Upcore AI Engineering Kit, led by Claude Certified Architects. Every Upcore architect is Claude certified. In a joint team, your developers and ours work under one rulebook. <a class="link" href="{C.URL["aine"]}#team">How we work with you</a></p>
 </div></section>'''
 
 # ------------------------------------------------------------------ 6. where we are: dot map with arcs from the delivery team
@@ -170,7 +170,7 @@ creds = ''.join(cred(*c) for c in CREDS)
 where = f'''<section class="h-sec" id="where" aria-labelledby="where-h"><div class="wrap">
 <div class="ab-where"><div>
 {eyebrow("Where we are")}<h2 id="where-h" class="h-h2 h-h2--sm" data-reveal>One delivery team in India. Clients in six countries.</h2>
-<p class="ab-side" data-reveal style="--d:1">Working hours are agreed in each pilot plan, and your pod&rsquo;s analyst is your single point of contact.</p>
+<p class="ab-side" data-reveal style="--d:1">Working hours and your point of contact are agreed in each pilot plan.</p>
 <ul class="ab-places" data-reveal style="--d:2">{places}</ul>
 <address class="ab-addr" data-reveal style="--d:3"><span class="h-col">Office</span>Upcore Technologies, Unit No. 625, 6th Floor, Tower-A, Bestech Business Tower, Sector 66, Mohali, Punjab 160062, India</address>
 </div>{MAP}</div>

@@ -1,13 +1,13 @@
 """Shared V4.1 chrome: head, announcement, nav, footer, sticky CTA, scripts, JSON-LD.
 LIVE=False builds noindex previews under /preview/; LIVE=True switches to final URLs, canonical,
 index/follow and the production analytics tags (rollout only)."""
-import json, os
+import json, os, re, html as _H
 import tools as TL
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))  # repo root
 SITE = 'https://www.upcoretech.com'
-V = 25          # cache-buster for css/js/upcore-v4 + v4-analytics
-CHAT_V = 21    # chat-widget.js (bump sitewide when it changes)
+V = 26          # cache-buster for css/js/upcore-v4 + v4-analytics
+CHAT_V = 22    # chat-widget.js (bump sitewide when it changes)
 CTA_V = 3      # cta-tracking.js (bump sitewide when it changes)
 LIVE = True
 OG_IMAGE = SITE + '/images/og/upcore-v4.png'
@@ -119,7 +119,7 @@ def footer():
 </footer>'''
 
 
-ANNC_ENG = ('Now booking AI-Native Engineering pilots: one team, one service, a real backlog.', 'Pilots now booking', 'How a pilot works', 'aine#engagement')
+ANNC_ENG = ('Now booking AI-Native Engineering pilots: one team, real features from your backlog.', 'Pilots now booking', 'How a pilot works', 'aine#engagement')
 ANNC_OPS = ('Now booking one-workflow pilots. Our standard: a first agent live within 30 days of design sign-off.', 'One-workflow pilots now booking', 'How it works', 'self#engagement')
 
 
@@ -162,8 +162,24 @@ def graph(key, nodes, crumb=None, parents=()):
     return {'@context': 'https://schema.org', '@graph': g}
 
 
-def write(fname, key, title, meta, body, active='', ld=None, og=None, group='page', annc_kind=ANNC_ENG, spine=True, main_cls='', noindex=False, article=None):
-    """article: {'published': ISO date, 'modified': ISO date, 'author': name or ''} switches og:type to article."""
+_HEAD_RE = re.compile(r'<(h[1-3])(\s[^>]*)?>([\s\S]*?)</\1>')
+
+
+def _headline_period(m):
+    """Brand voice (docs/BRAND-VOICE.md section 3): one-phrase headlines carry no trailing period;
+    headlines of two or more sentences keep theirs ("The AI executes. People decide.")."""
+    tag, attrs, inner = m.group(1), m.group(2) or '', m.group(3)
+    text = _H.unescape(re.sub(r'<[^>]+>', '', inner)).strip()
+    if not text.endswith('.') or text.endswith('..') or re.search(r'[.!?]\s', text[:-1]):
+        return m.group(0)
+    i = inner.rfind('.')
+    return f'<{tag}{attrs}>{inner[:i]}{inner[i + 1:]}</{tag}>'
+
+
+def write(fname, key, title, meta, body, active='', ld=None, og=None, group='page', annc_kind=ANNC_ENG, spine=True, main_cls='', noindex=False, article=None,
+          head_extra='', js_extra=''):
+    """article: {'published': ISO date, 'modified': ISO date, 'author': name or ''} switches og:type to article.
+    head_extra / js_extra: page-specific stylesheet and script tags (the AI-Native Engineering page's kit scenes)."""
     canon = SITE + FINAL_URL[key]
     og_type, og_article = 'website', ''
     if article:
@@ -177,7 +193,7 @@ def write(fname, key, title, meta, body, active='', ld=None, og=None, group='pag
         robots = '<meta name="robots" content="noindex, follow" />'
     track = TRACKING.replace('__GROUP__', group) if LIVE else ''
     noscript = '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MH5PB32L" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n' if LIVE else ''
-    body_html = body  # sprite must be generated after body is built
+    body_html = _HEAD_RE.sub(_headline_period, body)  # sprite must be generated after body is built
     html = f'''<!DOCTYPE html>
 <html lang="en" class="no-js v4">
 <head>
@@ -206,7 +222,7 @@ def write(fname, key, title, meta, body, active='', ld=None, og=None, group='pag
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/css/upcore-v4.css?v={V}" />
 <link rel="stylesheet" href="/css/upcore-v5.css?v={V}" />
-{ld_tag}</head>
+{head_extra}{ld_tag}</head>
 <body>
 {noscript}<div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -224,7 +240,7 @@ def write(fname, key, title, meta, body, active='', ld=None, og=None, group='pag
 <script src="/js/v4-analytics.js?v={V}" defer></script>
 <script src="/cta-tracking.js?v={CTA_V}" defer></script>
 <script src="/chat-widget.js?v={CHAT_V}" defer></script>
-</body>
+{js_extra}</body>
 </html>
 '''
     out = os.path.join(ROOT, fname) if LIVE else os.path.join(ROOT, 'preview', PREVIEW_URL[key].rsplit('/', 1)[1] + '.html')

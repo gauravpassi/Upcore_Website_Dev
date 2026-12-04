@@ -12,6 +12,26 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-04 — Ari: the website assistant with site retrieval and guardrails
+**Type:** feature
+**Files:** `api/chat.js`, `api/_lib/retrieve.js`, `api/_lib/guard.js`, `api/_lib/rag-index.json` (generated), `tools/v4-build/build_rag.py`, `build_all.py`, `chat-widget.js` (v22), `tools/chat-eval/*`
+Stage 4 of the December overhaul. The assistant is now Ari. Each answer draws on curated core facts plus the five best sections of the site for the question (BM25 over a build-time index of 785 sections from 44 pages; no new service or key), and shows the pages it came from. Guardrails: injection attempts get a fixed reply, personal data never reaches the model, and replies are checked for unpublished prices, client names, SOC 2 claims, the old pipeline wording and off-site links, with one rewrite and then a safe answer. Flat avatar, no idle loops. A 40-case test set runs against a deployment with `tools/chat-eval/run.mjs`.
+
+## 2026-12-04 — Unslop pass sitewide; scene hero on AI-Native Engineering
+**Type:** design
+**Files:** `css/upcore-v4.css`, `css/upcore-v5.css` (`@block unslop`), `css/upcore-kit.css`, `tools/v4-build/chrome.py` (`_headline_period`), `build_aine.py`, `js/upcore-kit.js`, `images/hero/*`, `build_booking.py`, `content/privacy.json`, `ai-operations.html`, `lp/*-index.html`
+Stage 3 of the December overhaul: 116 uppercase label rules to sentence case, 33 coloured glows removed, 803 spacing values snapped to the 4px grid, decorative washes, lines and loops off, marquees static, the "approved" stamp as the one signature, trailing periods off one-phrase headlines, visible em dashes removed (quiz pages: page text only, their scripts untouched so CRM labels don't change). The flagship hero is now a scene (four glass panes straighten a beam of light) with the live run rising from its floor; sparks, threads, dot grid and the shimmer text are gone. All 12 key pages fit a 390px phone without sideways scroll.
+
+## 2026-12-04 — Whole site aligned with the AI Engineering Kit; brand voice guide
+**Type:** content
+**Files:** `docs/BRAND-VOICE.md` (new), `tools/v4-build/build_home.py`, `build_guide.py`, `build_compare.py`, `build_about.py`, `segment_copy.py`, `segments.py`, `js/upcore-v5.js`, `css/upcore-v5.css`, `api/chat.js`, `chat-widget.js`, `tools/content/backlog.json`, one article JSON
+Stage 1 and 2 of the December overhaul. `docs/BRAND-VOICE.md` holds the approved direction (exact, accountable, calm; the "approved" stamp as signature), voice, mechanics, claims and visual rules; the assistant will be renamed Ari. Every page, the chat facts and the content backlog now describe the kit: rulebook before any code, 11 steps, four human gates, blocking checks, fail-closed scans, documentation, a one-team pilot. Removed everywhere: auto-merge and risk scores, "installed in Jira or Linear", feature-flag releases, pods of three, implementation fee and retainer, "nine stages". Backlog item N01 retargeted from auto-merge to risk-based review with human gates (keyword unchanged). Dead code to remove in the performance stage: the handoff ticket feed in `js/upcore-v4.js` and the nine-stage explorer in `js/upcore-v5.js`.
+
+## 2026-12-04 — AI-Native Engineering rebuilt around the Upcore AI Engineering Kit
+**Type:** feature
+**Files:** `tools/v4-build/build_aine.py`, `css/upcore-kit.css`, `js/upcore-kit.js`, `tools/v4-build/chrome.py` (`head_extra`/`js_extra`, V26), `tools/gtm-container-upcore-v4.json`
+The flagship page now tells the kit deck's story in cinematic scroll scenes (GSAP + ScrollTrigger, this page only): live feature run, problem, research, three ways, four layers, rules, the pinned 11 steps with gates that open only on "approved", hooks, security, documentation, login proof, lanes (coming next) and the one-team pilot. Removed claims the kit doesn't support (auto-merge, Jira/Linear install, feature-flag monitoring, pods of three, fee/retainer). Homepage, guide, compare article and chat facts still describe the old nine stages: next step.
+
 ## 2026-10-28 — Content pipeline: AI-drafted, human-approved articles
 **Type:** feature
 **Files:** `tools/content/` (README, backlog.json, WRITER.md, PUBLISH.md, validate.py, deploy.py), `tools/v4-build/authors.py`, `build_library.py`, `article.py`, `chrome.py`

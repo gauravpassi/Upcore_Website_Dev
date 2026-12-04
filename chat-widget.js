@@ -1,5 +1,6 @@
-// ── Upcore AI (chat) ────────────────────────────────────────────────────────
-// Rebuilt 2026-10-07; "Upcore AI" with a live avatar and follow-up suggestions since 2026-10-12.
+// ── Ari, the website assistant (chat) ────────────────────────────────────────────────────────
+// Rebuilt 2026-10-07; live avatar and follow-up suggestions 2026-10-12; renamed Ari, with answers sourced from the
+// site (sources shown under each answer), a flat avatar and no idle loops on 2026-12-04 (docs/BRAND-VOICE.md 5 and 6).
 // Answers come from /api/chat (a free-tier model behind an OpenAI-compatible API, grounded in the site's
 // facts; see api/chat.js). If the API is not configured, rate-limited or down, the widget answers from the
 // built-in FAQ below instead, so it always works. Every answer ends with up to three tappable follow-up
@@ -26,7 +27,7 @@
   // ── Starter questions (page-aware) ──────────────────────────────────────
   var STARTERS = {
     '/': ['What is AI-native engineering?', 'How does a pilot work?', 'What does it cost?', 'Is our code and data secure?'],
-    '/ai-native-engineering': ['How is this different from Copilot or Cursor?', 'What happens in a pilot?', 'Who decides what merges?', 'What does it cost?'],
+    '/ai-native-engineering': ['How is this different from Copilot or Cursor?', 'What happens in a pilot?', 'Who decides what ships?', 'What does it cost?'],
     '/ai-engineering-governance': ['What does AI Governance include?', 'What happens in the first 30 days?', 'Can we see our AI spend by team?', 'What does it cost?'],
     '/platform': ['Which workflows can you automate?', 'How fast can a first agent go live?', 'Do agents act on their own?', 'Which systems do you connect to?'],
     '/forward-deployed-engineer': ['What does a Forward Deployed Engineer do?', 'How is this different from an agency?', 'What would our FDE build first?', 'How do we start?'],
@@ -41,7 +42,7 @@
     if (path.indexOf('/who-we-help/') === 0) return ['What would you automate for a business like ours?', 'Do you have results in our industry?', 'How does a pilot work?', 'What does it cost?'];
     return STARTERS['/'];
   }
-  // Page-aware welcome line under "Hi, I'm Upcore AI."
+  // Page-aware welcome line under "Ari, Upcore's assistant"
   var GREET = {
     '/ai-native-engineering': 'Curious how AI-written code gets to production safely? Ask me about the pipeline, pilots or pricing.',
     '/ai-engineering-governance': 'Want to know which AI tools your teams use, and what they cost? Ask me about AI Governance or the 90-day plan.',
@@ -61,9 +62,9 @@
 
   // ── Built-in FAQ (used when the AI is unavailable) ──────────────────────
   var FAQ = [
-    { k: ['ai-native', 'ai native', 'pipeline', 'copilot', 'cursor', 'claude code', 'delivery', 'merge', 'pull request', 'cto', 'engineering'],
-      a: 'AI-Native Engineering is a governed delivery pipeline for AI-written code, installed inside your Jira or Linear, GitHub and CI/CD: specs from templates, architecture checks, automated pull-request checks, risk-scored merges and feature-flagged releases, with every rule deviation logged. A Claude Certified Architect runs it with your team. [See the nine stages](/ai-native-engineering)',
-      n: ['Who decides what merges?', 'How does a pilot work?', 'Does it work with Copilot or Cursor?'] },
+    { k: ['ai-native', 'ai native', 'pipeline', 'copilot', 'cursor', 'claude code', 'delivery', 'merge', 'pull request', 'cto', 'engineering', 'kit', 'gate', 'approved'],
+      a: 'We build your features with the Upcore AI Engineering Kit: your rulebook loads before any code, the AI runs 11 steps test-first, checks block on every edit, and a person approves at four gates that open only with the word **approved**. Nothing ships until your developer decides, and every step is logged. [See the 11 steps](/ai-native-engineering#pipeline)',
+      n: ['Who decides what ships?', 'How does a pilot work?', 'Does it work with Copilot or Cursor?'] },
     { k: ['pilot', 'start', 'begin', 'get started', 'trial', 'engagement', 'how does it work', 'first step'],
       a: 'Everything starts with a 45-minute discovery call and a written plan. Engineering work then begins with a pilot on one team and one service, measured against your current process; automation starts with one workflow. You see results before committing further.', act: ['book'],
       n: ['What happens on the discovery call?', 'How fast can we see results?', 'What does it cost?'] },
@@ -138,9 +139,7 @@
     '#upcore-chat-btn:focus-visible{outline:2px solid #0A84FF;outline-offset:3px;}',
     '#upcore-chat-btn.is-open{opacity:0;pointer-events:none;transform:scale(.9);}',
     '.ucw-face{position:relative;display:block;flex-shrink:0;width:1em;height:1em;font-size:38px;line-height:0;}',
-    '.ucw-ball{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 34% 26%,#C2F6FC 0,#5FE0F2 20%,#21D2ED 44%,#0B8EA5 78%,#065E6E 100%);box-shadow:0 0 0 .08em rgba(33,210,237,.16),0 0 .48em rgba(33,210,237,.42),inset 0 -.1em .2em rgba(3,45,56,.38);scale:var(--ms,1);transition:scale .5s cubic-bezier(.34,1.56,.64,1);animation:ucwBob 4.6s ease-in-out infinite;}',
-    '.ucw-ball::before{content:"";position:absolute;z-index:2;width:.4em;height:.26em;left:.12em;top:.07em;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.7),rgba(255,255,255,0));translate:calc(var(--fx,0px) * -.5) calc(var(--fy,0px) * -.5);pointer-events:none;}',
-    '.ucw-ball::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 72%,rgba(255,255,255,.4) 81%,transparent 90%);animation:ucwSpin 4.2s linear infinite;}',
+    '.ucw-ball{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#21D2ED;scale:var(--ms,1);transition:scale .4s cubic-bezier(.16,1,.3,1);}',
     '.ucw-fb{position:absolute;z-index:1;left:50%;top:50%;width:.62em;height:.46em;margin:-.21em 0 0 -.31em;transform:translate(var(--fx,0px),var(--fy,0px));}',
     '.ucw-eye{position:absolute;top:.02em;width:.15em;height:.25em;border:0 solid transparent;border-radius:.075em;background:#071A26;transform:scaleY(var(--bl,1));transition:width .2s,height .2s,top .2s,border-radius .2s,background-color .2s,border-color .2s,border-width .2s,transform .08s;}',
     '.ucw-eye:first-child{left:.1em;}.ucw-eye+.ucw-eye{right:.1em;}',
@@ -157,24 +156,19 @@
     '.ucw-face[data-mood=listen]{--ms:1.04;}',
     '.ucw-face[data-mood=think] .ucw-eye{height:.2em;}',
     '.ucw-face[data-mood=think] .ucw-mouth{width:.11em;height:0;margin-left:-.02em;border-radius:0;}',
-    '.ucw-face[data-mood=think] .ucw-ball::after{animation-duration:1.3s;}',
     '.ucw-face[data-mood=talk] .ucw-mouth{width:.14em;margin-left:-.07em;border:0;border-radius:.06em;background:#071A26;animation:ucwTalk .24s ease-in-out infinite alternate;}',
     '.ucw-face[data-mood=sleep]{--ms:.96;}',
     '.ucw-face[data-mood=sleep] .ucw-eye{top:.14em;height:.04em;border-radius:.02em;}',
     '.ucw-face[data-mood=sleep] .ucw-mouth{width:.07em;margin-left:-.035em;}',
-    '.ucw-face[data-mood=sleep] .ucw-ball{animation-duration:7s;}',
     '.ucw-face.is-nod .ucw-fb{animation:ucwNod .34s ease;}',
-    '.ucw-mini .ucw-ball{animation:none;box-shadow:inset 0 -.08em .16em rgba(3,45,56,.3);}',
-    '.ucw-mini .ucw-ball::after{display:none;}',
+    '.ucw-mini .ucw-ball{animation:none;}',
     '.ucw-mini[data-mood=think] .ucw-fb{animation:ucwPonder 1.4s ease-in-out infinite;}',
-    '@keyframes ucwBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.035em)}}',
     '@keyframes ucwTalk{from{height:.03em;top:.35em}to{height:.12em;top:.3em}}',
     '@keyframes ucwNod{50%{translate:0 .05em}}',
     '@keyframes ucwPonder{0%,100%{translate:.05em -.06em}50%{translate:-.05em -.05em}}',
     '.ucw-dot{position:absolute;top:6px;left:36px;width:11px;height:11px;border-radius:50%;background:#F2A93B;border:2px solid #071A26;display:none;}',
-    '#upcore-chat-btn.has-dot .ucw-dot{display:block;animation:ucwPing 1.8s ease-out infinite;}',
+    '#upcore-chat-btn.has-dot .ucw-dot{display:block;}',
     '@keyframes ucwSpin{to{transform:rotate(1turn)}}',
-    '@keyframes ucwPing{0%{box-shadow:0 0 0 0 rgba(242,169,59,.6)}100%{box-shadow:0 0 0 10px rgba(242,169,59,0)}}',
     '#ucw-tease{position:fixed;right:22px;bottom:90px;z-index:9990;width:292px;padding:14px 36px 14px 16px;border-radius:18px 18px 6px 18px;background:#fff;color:#0A1419;font:400 14px/1.45 ' + FONT + ';box-shadow:0 24px 50px -20px rgba(7,26,38,.45),0 0 0 1px rgba(10,20,25,.06);cursor:pointer;transform-origin:88% 100%;animation:ucwPop .55s cubic-bezier(.34,1.56,.64,1);}',
     '#ucw-tease b{display:block;font-weight:600;margin-bottom:2px;}',
     '#ucw-tease .ucw-tx{position:absolute;top:8px;right:8px;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:#5D6B73;font:400 14px/1 ' + FONT + ';cursor:pointer;}',
@@ -219,6 +213,8 @@
     '.ucw-msg b{font-weight:600;color:#0A1419;}',
     '.ucw-msg a{color:#0A6F82;font-weight:500;text-decoration:underline;text-decoration-color:rgba(10,111,130,.35);text-underline-offset:3px;}',
     '.ucw-msg a:hover{text-decoration-color:#0A6F82;}',
+    '.ucw-src{margin:6px 0 12px 34px;font:400 12px/1.5 ' + MONO + ';color:#5D6B73;}',
+    '.ucw-src a{color:#0A6F82;text-decoration:underline;text-decoration-color:rgba(10,111,130,.35);text-underline-offset:3px;}',
     '.ucw-note{font:400 12px/1.45 ' + FONT + ';color:#5D6B73;margin-top:6px;}',
     '.ucw-acts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px 34px;animation:ucwUp .45s cubic-bezier(.16,1,.3,1);}',
     '.ucw-act{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid #DFE5E8;background:#fff;color:#0A1419;font:500 13.5px/1 ' + FONT + ';text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,color .2s;}',
@@ -295,7 +291,7 @@
     send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
   };
 
-  // ── Avatar: the Upcore AI face ──────────────────────────────────────────
+  // ── Avatar: Ari's face ────────────────────────────────────────────────
   // One controller drives the live faces (launcher + panel header). The gaze follows the pointer (a tap on
   // touch screens, or the scroll direction when the pointer rests), it blinks, glances around when nothing
   // happens, dozes off after a long quiet spell and wakes up surprised. Its mood follows the chat (see ask()).
@@ -345,7 +341,6 @@
     }
     function activity() {
       lastAct = Date.now();
-      if (base === 'sleep') { base = 'idle'; flash('wow', 650); }
     }
     function pointer(e) { px = e.clientX; py = e.clientY; hasPtr = true; lastPtr = Date.now(); activity(); kick(); }
     document.addEventListener('pointermove', pointer, { passive: true });
@@ -356,27 +351,6 @@
       if (Date.now() - lastPtr > 1500 && Math.abs(d) > 2) look(0, d > 0 ? .85 : -.85, 650);
     }, { passive: true });
     document.addEventListener('visibilitychange', kick);
-    // Glance around while the pointer rests; doze off after 45 quiet seconds.
-    (function glanceLoop() {
-      setTimeout(glanceLoop, 1400 + Math.random() * 2600);
-      if (REDUCE || document.hidden || !faces.length) return;
-      var now = Date.now();
-      if (now - lastAct > 45000 && base === 'idle' && !flashM) { set('sleep'); return; }
-      if (now - lastPtr < 4000 || base !== 'idle') return;
-      glance = Math.random() < .35 ? { x: 0, y: 0 } : { x: (Math.random() * 2 - 1) * .85, y: (Math.random() * 2 - 1) * .55 };
-      kick();
-    })();
-    (function blinkLoop() {
-      setTimeout(blinkLoop, 2200 + Math.random() * 3800);
-      if (REDUCE || document.hidden) return;
-      var once = function () {
-        faces.forEach(function (f) {
-          var m = moodOf(f); if (m === 'sleep' || m === 'happy') return;
-          f.el.classList.add('is-blink'); setTimeout(function () { f.el.classList.remove('is-blink'); }, 130);
-        });
-      };
-      once(); if (Math.random() < .22) setTimeout(once, 270);
-    })();
     function add(el, opts) {
       var f = { el: el, x: 0, y: 0, r: { width: 0 }, local: '', prox: !!(opts && opts.prox), hover: false };
       faces.push(f); paint(f);
@@ -402,14 +376,14 @@
     if (document.getElementById('upcore-chat-btn')) return;
     var style = document.createElement('style'); style.id = 'ucw-style'; style.textContent = CSS; document.head.appendChild(style);
 
-    btn = h('button', '', faceHTML('ucw-lf') + '<span class="ucw-lt">Ask Upcore AI</span><span class="ucw-dot"></span>');
+    btn = h('button', '', faceHTML('ucw-lf') + '<span class="ucw-lt">Ask Ari</span><span class="ucw-dot"></span>');
     btn.id = 'upcore-chat-btn'; btn.type = 'button';
-    btn.setAttribute('aria-label', 'Ask Upcore AI'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'ucw-panel');
+    btn.setAttribute('aria-label', 'Ask Ari, Upcore’s assistant'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'ucw-panel');
     btn.addEventListener('click', function () { setOpen(true); });
 
     panel = h('div'); panel.id = 'ucw-panel';
-    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Upcore AI'); panel.setAttribute('aria-modal', 'false');
-    var head = h('div', 'ucw-head', faceHTML('ucw-hf') + '<div class="ucw-ht"><b>Upcore AI</b><span><i></i><em style="font-style:normal">AI answers from Upcore&rsquo;s own material</em></span></div>');
+    panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Ari, Upcore’s assistant'); panel.setAttribute('aria-modal', 'false');
+    var head = h('div', 'ucw-head', faceHTML('ucw-hf') + '<div class="ucw-ht"><b>Ari</b><span><i></i><em style="font-style:normal">Answers from Upcore&rsquo;s own pages</em></span></div>');
     statusDot = head.querySelector('.ucw-ht i'); statusEl = head.querySelector('.ucw-ht em');
     var rb = h('button', 'ucw-hb', ICON.reset); rb.type = 'button'; rb.setAttribute('aria-label', 'Start a new conversation'); rb.title = 'New conversation';
     rb.addEventListener('click', function () { st.msgs = []; save(); render(); input.focus(); });
@@ -422,7 +396,7 @@
     var foot = h('div', 'ucw-foot');
     var box = h('div', 'ucw-box');
     input = h('textarea', 'ucw-in'); input.rows = 1; input.maxLength = 1000;
-    input.placeholder = 'Ask Upcore AI anything…'; input.setAttribute('aria-label', 'Your question');
+    input.placeholder = 'Ask Ari'; input.setAttribute('aria-label', 'Your question');
     send = h('button', 'ucw-send', ICON.send); send.type = 'button'; send.setAttribute('aria-label', 'Send'); send.disabled = true;
     input.addEventListener('input', function () {
       input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; send.disabled = !input.value.trim() || busy;
@@ -473,7 +447,7 @@
     Face.flash('wow', 700);
     if (matchMedia('(max-width: 600px)').matches) return;
     var q0 = pickNext([])[0] || starters()[0];
-    tease = h('div', '', (kind === 'exit' ? '<b>Before you go…</b>Got a question about your AI plans? I answer in seconds.' : '<b>Hi, I’m Upcore AI.</b>Ask me anything about your AI plans. Answers in seconds.') +
+    tease = h('div', '', (kind === 'exit' ? '<b>Before you go…</b>Got a question about your AI plans? I answer in seconds.' : '<b>Ari, Upcore’s assistant</b>Ask me anything about your AI plans. Answers in seconds.') +
       '<button type="button" class="ucw-tq"></button><button type="button" class="ucw-tx" aria-label="Dismiss">✕</button>');
     tease.querySelector('.ucw-tq').textContent = q0;
     tease.id = 'ucw-tease'; tease.setAttribute('role', 'status');
@@ -512,13 +486,13 @@
   function render() {
     log.innerHTML = '';
     if (!st.msgs.length) { welcome(); return; }
-    st.msgs.forEach(function (m) { bubble(m.r, m.t, true); if (m.a && m.a.length) actions(m.a, true); });
+    st.msgs.forEach(function (m) { bubble(m.r, m.t, true); if (m.s && m.s.length) sources(m.s, true); if (m.a && m.a.length) actions(m.a, true); });
     var last = st.msgs[st.msgs.length - 1];
     if (last && last.r === 'b' && last.n && last.n.length) nextChips(last.n, true);
     scrollEnd();
   }
   function welcome() {
-    var w = h('div', 'ucw-hi', '<h3>Hi, I’m Upcore AI.</h3><p></p>');
+    var w = h('div', 'ucw-hi', '<h3>Ari, Upcore’s assistant</h3><p></p>');
     w.querySelector('p').textContent = greet();
     log.appendChild(w);
     log.appendChild(h('p', 'ucw-k', 'Try asking'));
@@ -542,6 +516,17 @@
     var m = h('div', 'ucw-msg', role === 'u' ? '<p>' + esc(text).replace(/\n/g, '<br>') + '</p>' : md(text));
     row.appendChild(m); log.appendChild(row);
     return row;
+  }
+  function sources(list, instant) {
+    if (!list || !list.length) return;
+    var p = h('p', 'ucw-src'); p.appendChild(document.createTextNode('From '));
+    list.forEach(function (x, i) {
+      var href = safeHref(x.u); if (!href) return;
+      if (i) p.appendChild(document.createTextNode(' · '));
+      var a = document.createElement('a'); a.href = href; a.textContent = x.t; p.appendChild(a);
+    });
+    if (instant) p.style.animation = 'none';
+    log.appendChild(p);
   }
   function actions(list, instant) {
     var a = h('div', 'ucw-acts'); if (instant) a.style.animation = 'none';
@@ -590,7 +575,7 @@
   function setMode(m) {
     mode = m;
     statusDot.classList.toggle('is-faq', m === 'faq');
-    statusEl.textContent = m === 'faq' ? 'Answering from our FAQ right now' : 'AI answers from Upcore’s own material';
+    statusEl.textContent = m === 'faq' ? 'Answering from our FAQ right now' : 'Answers from Upcore’s own pages';
   }
 
   // ── Asking ──────────────────────────────────────────────────────────────
@@ -611,8 +596,10 @@
         t.remove();
         setMode(m);
         var next = pickNext(res.next);
-        st.msgs.push({ r: 'b', t: res.reply, a: res.actions || [], n: next }); save();
+        var src = (res.sources || []).filter(function (x) { return x && x.u && x.t; }).slice(0, 3);
+        st.msgs.push({ r: 'b', t: res.reply, a: res.actions || [], n: next, s: src }); save();
         var row = bubble('b', res.reply), mini = row.querySelector('.ucw-face');
+        sources(src);
         keepRow(row);
         var dur = reveal(row.querySelector('.ucw-msg'));
         Face.set('talk'); if (mini) mini.setAttribute('data-mood', 'talk');
@@ -633,7 +620,7 @@
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         clearTimeout(timer);
-        if (x.ok && x.j && x.j.reply) done({ reply: x.j.reply, actions: x.j.actions, next: x.j.next }, 'ai');
+        if (x.ok && x.j && x.j.reply) done({ reply: x.j.reply, actions: x.j.actions, next: x.j.next, sources: x.j.sources }, 'ai');
         else done(faqAnswer(q), 'faq');
       })
       .catch(function () { clearTimeout(timer); done(faqAnswer(q), 'faq'); });

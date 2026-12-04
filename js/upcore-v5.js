@@ -161,20 +161,22 @@
   $$('.cta-band').forEach(offWatch);
 
 
-  /* ------------------------------------------------------------ hero artifact: pull-request gate (homepage)
-     Auto-plays two scenarios; the "Routine / Risky" switch takes over (manual mode). Tilts with the pointer,
-     drifts with scroll, and a decision-log toast slides out after each decision. */
+  /* ------------------------------------------------------------ hero artifact: a human gate (homepage)
+     The real login feature built with the AI Engineering Kit, at two of its four human gates. Auto-plays both;
+     the "Task review / Review & break" switch takes over (manual mode). The AI's checks tick, a person types
+     "approved" (the gate never opens on anything else) and an approval-log toast slides out. Tilts with the
+     pointer and drifts with scroll. 2026-12-04: replaces the old risk-score / auto-merge scenarios. */
   $$('[data-gate]').forEach(function (fig) {
     var G = function (k) { return $('[data-g="' + k + '"]', fig); };
-    var lis = $$('.gate-checks li', fig), meter = $('.meter i', fig), toggle = $('.gate-toggle', fig);
+    var lis = $$('.gate-checks li', fig), toggle = $('.gate-toggle', fig);
     var tabs = $$('.gate-tab', fig), ink = $('.gate-ink', fig), log = G('log'), stage = fig.closest('[data-tilt]');
     var SC = [
-      { repo: 'Payments service', pr: 'Pull request #418', title: 'Add partial refunds to checkout', sub: 'Written with AI \u00b7 checked by your pipeline',
-        c: [['ok', 'Template complete'], ['ok', 'Follows your API conventions'], ['ok', 'No issues found'], ['ok', '87% (minimum 80%)']],
-        risk: 12, riskT: '12 / 100', hi: false, tag: 'Merged', out: 'Under your risk limit, so it merged automatically', log: '#418 merged automatically \u00b7 risk 12' },
-      { repo: 'Sign-in service', pr: 'Pull request #77', title: 'Refactor session handling', sub: 'Written with AI \u00b7 checked by your pipeline',
-        c: [['ok', 'Template complete'], ['fail', 'Changes a shared module outside the spec'], ['ok', 'No issues found'], ['ok', '91% (minimum 80%)']],
-        risk: 78, riskT: '78 / 100', hi: true, tag: 'Held', out: 'Over your risk limit, so an architect must approve it', log: '#77 held for architect review \u00b7 risk 78' }
+      { repo: 'Login feature', pr: 'Gate 04 \u00b7 Task review', title: 'Build login', sub: 'Written with AI \u00b7 following your rulebook',
+        c: [['ok', 'Feature check', 'Nothing existed yet'], ['ok', 'Scope', '4 decisions surfaced'], ['ok', 'Task breakdown', 'Ordered checklist'], ['ok', 'Rulebook', 'CLAUDE.md loaded']],
+        hi: false, tag: 'Approved', out: 'Gate open: the AI moves on to the plan', log: 'Gate 04 approved \u00b7 who and when logged' },
+      { repo: 'Login feature', pr: 'Gate 09 \u00b7 Review & break', title: 'Build login', sub: 'Written with AI \u00b7 tested by a person',
+        c: [['ok', 'Automated tests', '70 pass'], ['ok', 'Package scan', 'No high or critical CVEs'], ['ok', 'Human testing', 'Approved in the browser'], ['fail', 'Break review', 'Rate limiting missing']],
+        hi: true, tag: 'Approved', out: 'Missing rate limiting listed as later work', log: 'Gate 09 approved \u00b7 1 item listed as later work' }
     ];
     var placeInk = function (i) {
       var t = tabs[i]; if (!t || !ink) return;
@@ -197,12 +199,12 @@
     };
     var setText = function (s) {
       G('repo').textContent = s.repo; G('pr').textContent = s.pr; G('title').textContent = s.title; G('sub').textContent = s.sub;
-      lis.forEach(function (li, i) { G('c' + i).textContent = s.c[i][1]; });
+      lis.forEach(function (li, i) { G('k' + i).textContent = s.c[i][1]; G('c' + i).textContent = s.c[i][2]; });
     };
     var final = function (s) {
       setText(s);
       lis.forEach(function (li, i) { li.className = s.c[i][0]; });
-      meter.style.setProperty('--v', s.risk + '%'); fig.classList.toggle('is-hi', s.hi); G('risk').textContent = s.riskT;
+      fig.classList.toggle('is-hi', s.hi); G('type').textContent = 'approved'; G('risk').textContent = 'logged';
       G('tag').textContent = s.tag; G('out').textContent = s.out;
       var ow = G('outwrap'); ow.classList.toggle('hold', s.hi); ow.classList.toggle('ok', !s.hi); ow.classList.remove('is-hidden');
       if (log) { G('logt').textContent = s.log; }
@@ -211,12 +213,15 @@
       var s = SC[idx]; cur = idx; placeInk(idx);
       setText(s);
       lis.forEach(function (li) { li.className = 'wait'; });
-      meter.style.setProperty('--v', '0%'); fig.classList.toggle('is-hi', s.hi); G('risk').textContent = '\u2014';
+      fig.classList.toggle('is-hi', s.hi); G('type').textContent = ''; G('risk').textContent = 'waiting';
       var ow = G('outwrap'); ow.classList.add('is-hidden'); if (log) log.classList.remove('show');
       await sleep(450, tk);
       for (var i = 0; i < lis.length; i++) { lis[i].className = 'run'; await sleep(560, tk); lis[i].className = s.c[i][0]; await sleep(150, tk); }
-      meter.style.setProperty('--v', s.risk + '%'); await sleep(950, tk);
-      G('risk').textContent = s.riskT; G('tag').textContent = s.tag; G('out').textContent = s.out;
+      await sleep(500, tk);
+      var w = 'approved';
+      for (var k = 1; k <= w.length; k++) { G('type').textContent = w.slice(0, k); await sleep(60, tk); }
+      await sleep(350, tk);
+      G('risk').textContent = 'logged'; G('tag').textContent = s.tag; G('out').textContent = s.out;
       ow.classList.toggle('hold', s.hi); ow.classList.toggle('ok', !s.hi); ow.classList.remove('is-hidden');
       await sleep(500, tk);
       if (log) { G('logt').textContent = s.log; log.classList.add('show'); }
@@ -296,7 +301,7 @@
       i.style.setProperty('--fill', ((i.value - i.min) / (i.max - i.min) * 100) + '%');
       var o = $('#o-' + i.getAttribute('data-k'), c); if (o) o.textContent = i.value + (i.getAttribute('data-u') || '');
     };
-    var calc = function () { var today = val('eng') * val('prs') * val('mins') / 60, freed = today * val('routine') / 100; return { today: today, freed: freed, fte: freed / 40 }; };
+    var calc = function () { var today = val('eng') * val('prs') * val('mins') / 60; return { today: today, fte: today / 40, year: today * 52 }; };
     var fmt = function (k, v) { return k === 'fte' ? v.toFixed(1) : Math.round(v).toLocaleString('en-US'); };
     var render = function (animate) {
       var t = calc();
@@ -308,7 +313,7 @@
         if (e < 1) raf = requestAnimationFrame(step);
       })(t0);
     };
-    var announce = function () { var t = calc(); sr.textContent = 'About ' + fmt('today', t.today) + ' hours of senior review a week, ' + fmt('freed', t.freed) + ' of them on routine changes, roughly ' + fmt('fte', t.fte) + ' full-time senior engineers.'; };
+    var announce = function () { var t = calc(); sr.textContent = 'About ' + fmt('today', t.today) + ' hours of senior review a week, roughly ' + fmt('fte', t.fte) + ' full-time senior engineers, or ' + fmt('year', t.year) + ' hours a year.'; };
     ins.forEach(function (i) {
       fill(i);
       i.addEventListener('input', function () {

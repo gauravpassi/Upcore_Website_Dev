@@ -37,9 +37,13 @@ Shared senders (all check `window.upcGTM` first):
 | `booking_iframe_engaged` / `booking_iframe_navigated` | first interaction / navigation inside the scheduler | `seconds_to_engage`, `load_count` |
 | `booking_modal_close` | modal closed | `open_seconds`, `iframe_engaged` |
 | `booking_completed` | **server-side**, Apps Script via GA4 Measurement Protocol (§5) | `booking_source`, `cta_section`, `page_path` |
-| `chat_open` / `chat_question` / `chat_action` | website assistant (`chat-widget.js`) | `source` (starter/typed), `mode` (ai/faq), `action` (book/person) |
+| `chat_open` / `chat_question` / `chat_action` / `chat_tease` | website assistant (`chat-widget.js`) | `source` (starter/typed/suggested/tease), `mode` (ai/faq), `action` (book/person), `kind` (timer/exit) |
+| `kit_gate_try` | "Try to open a gate" on `/ai-native-engineering` (`js/upcore-kit.js`) | `result` (approved/near_miss/other) |
 | `estimator_used` | homepage estimator, first interaction | |
 | `consent_update` | cookie banner choice | `consent_choice` (dataLayer only) |
+
+
+> **2026-12-04:** `chat_tease` and `kit_gate_try` were added to the "V4 site events" trigger regex in `tools/gtm-container-upcore-v4.json`. They reach GA4 only after that container is re-imported and published.
 
 ## 3. GTM container: import & publish
 

@@ -29,3 +29,5 @@ This folder is the **single source of truth** for how this website is built, sty
 - **Project root `CLAUDE.md`** — short pointer to this folder + the must-knows that future Claude Code sessions need before they touch anything. Don't duplicate the long-form content here into CLAUDE.md.
 - **`docs/`** (this folder) — long-form truth.
 - **`insights/ARTICLES-REFERENCE.md` and `insights/BATCH-*.txt`** — editorial/content metadata only. Not part of this source-of-truth set; do not move them here.
+
+- **[BRAND-VOICE.md](BRAND-VOICE.md)**: the approved direction, voice, copy mechanics, claims rules and visual language (2026-12-04). Read before writing any copy.

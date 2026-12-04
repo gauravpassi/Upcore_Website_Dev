@@ -27,10 +27,10 @@ SEG_RUN = {
         dict(id='CL-2291', title='Year-end documents', risk='lo', out='File complete and filed, ready for work'),
         dict(id='CL-1874', title='Missing bank statements', risk='md', out='Chased until complete, no one wrote a reminder'),
         dict(id='CL-3022', title='Unsigned engagement letter', risk='hi', branch=True, out='Flagged for a professional to review')]),
-    'tech-software': dict(branch='Held &middot; architect review', end='Released &middot; logged', tickets=[
-        dict(id='PAY-418', title='Add partial refunds to checkout', risk='lo', out='Low risk &middot; auto-merged, released behind a flag'),
-        dict(id='ORD-190', title='Add delivery-window field to orders', risk='md', out='Medium risk &middot; spec amended, then approved'),
-        dict(id='AUTH-77', title='Refactor session handling', risk='hi', branch=True, out='High risk &middot; held at plan sign-off for an architect')]),
+    'tech-software': dict(branch='Logged &middot; later work', end='Released by your developer', tickets=[
+        dict(id='FEAT-12', title='Add partial refunds to checkout', risk='lo', out='All four gates approved &middot; released by your developer'),
+        dict(id='FEAT-19', title='Add delivery-window field to orders', risk='md', out='Task review &middot; scope amended, then approved'),
+        dict(id='FEAT-07', title='Refactor session handling', risk='hi', branch=True, out='Review &amp; break &middot; missing rate limiting logged as later work')]),
 }
 
 SEGS = [('ecommerce-retail', 'Ecommerce &amp; Retail'), ('operations-heavy', 'Operations-Heavy Businesses'),

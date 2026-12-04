@@ -73,6 +73,22 @@ Segment hero: `.hero--split` + `.flow` (`[data-flow]` animated workflow steps).
 AI-Native Engineering is the primary offering: first item in the nav (`a.flag`), flagship tag in the Solutions menu, homepage hero, and a full-width `.flag-card` in the services grid (`.disc`).
 `.vs` vibe-coding vs AI-native comparison table · `.pipe` nine-stage pipeline rail (`[data-pipe]`, fills on scroll; `.pipe--compact` on the homepage) · `.dlog` deviation log + risk pills `.risk.hi/.md/.lo` · `.pod` lean-pod cards · `.split` + `.ticks` · `.rows-label` grouped proof rows.
 
+## Unslop pass (2026-12-04): quiet chrome, one moment
+Applied sitewide per `docs/BRAND-VOICE.md` section 5 (unslop by Damir Sokolovsky, CC BY 4.0):
+- **Labels** are sentence case; `text-transform:uppercase` is gone from `upcore-v4.css`, `upcore-v5.css` and `upcore-kit.css`, and their tracking is capped at .01em. Don't reintroduce uppercase tracked labels.
+- **No coloured glows**: box-shadow / text-shadow / drop-shadow layers with a blur and a brand colour were removed; 0-blur focus rings and neutral shadows stay.
+- **Spacing** for padding, margin and gap is on the 4px grid (1 to 2px nudges allowed).
+- **Overrides** live in the `@block unslop` at the end of `upcore-v5.css` (and a small one in `upcore-kit.css`): `.hero-glow`, `.spot`, `.mesh`, `.grid-bg` and `.cta-lines` are hidden; the CTA pulse and other decorative loops are off; marquees are static rows (the duplicate set is hidden). Motion that explains stays (scroll stories, running steps, typing, data moving along a line).
+- **Headlines**: `chrome.write()` drops the trailing period of any one-sentence h1 to h3 (`_headline_period`); headlines of two sentences keep theirs.
+- **Signature**: `.stamp` is the "approved" stamp (mono, thin border, rotated 2 degrees, optional `<time>`), used only where a person decides: the homepage gate outcome, kit gate statuses, the approval log and the "try a gate" result.
+- **AI-Native Engineering hero** is a scene: `images/hero/aine-beam-desktop|mobile(.avif|.webp)` (four glass panes straighten the light; generated with ChatGPT from the prompts kept in the 2026-12-04 session), section background `#01121C` to match the image edges, the live run rising from its floor; on phones the scene sits between the headline and the run.
+
+## AI Engineering Kit scenes (flagship page, 2026-12-04)
+`/ai-native-engineering` uses its own scene layer, `css/upcore-kit.css` + `js/upcore-kit.js`, in the kit deck's language: petrol-navy "night" sections alternating with white, paper and one cyan band; mono labels; the `WAS → NOW` chip (`.kit-wn`); tiny semantic dots only (violet `--k-ai` = AI step, amber = human gate, cyan = automated, white = you). Scenes are product visuals (run panel, terminal, 3D layer stack, rules tree, scanner rows, Drive folder), not card grids.
+- **Motion library:** GSAP 3.13.0 + ScrollTrigger from cdnjs with SRI, loaded on this page only (approved 2026-12-04). Every scene derives its state from scroll or plays once on entry; looping pieces (hero sparks, flood, hooks run) pause off-screen.
+- **Fallbacks:** `html.kit-off` (no GSAP or reduced motion) shows every scene finished; hero items carry `data-kit-in` with a 2.6s CSS failsafe; generic reveals use `data-kit-rv`, counters `data-kit-to`. Below 900px the 11-step scene is a vertical timeline.
+- **Copy rule:** facts only from the kit deck; time savings carry the "illustrative, validated in your pilot" note; lanes are labelled "Coming next".
+
 ## Logos
 - **Accolades:** light-surface variants live in `images/accolades/light/` (white text recoloured to ink, brand colours kept). Use these on white; the originals are for dark surfaces.
 - **Tools and integrations:** brand marks from Simple Icons (CC0 paths). Each page embeds one hidden SVG sprite containing only the icons it uses (`<symbol id="i-slug">`), referenced by `<use>`. `.logo` tiles show monochrome and reveal the brand colour on hover; `.logo--sm` is used in strips and inside dark bands. `.stack` (categorised rows) and `.tool-strip` ("Connects to") are the two layouts. Every logo wall carries the trademark disclaimer: compatibility, not partnership.

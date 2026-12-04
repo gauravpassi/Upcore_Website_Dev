@@ -14,6 +14,7 @@ Before making changes, **read the relevant files in [`docs/`](docs/)**. They are
 | Working on serverless functions, demo builder, deploys, env vars | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | Adding/renaming pages, internal links, new industries | [docs/CONVENTIONS.md](docs/CONVENTIONS.md) |
 | Analytics, GTM, consent, booking conversions | [docs/TRACKING.md](docs/TRACKING.md) |
+| Writing any copy, naming, claims, visual direction | [docs/BRAND-VOICE.md](docs/BRAND-VOICE.md) |
 | Catching up on what's shipped recently | [docs/CHANGELOG.md](docs/CHANGELOG.md) |
 | Lost / not sure where to start | [docs/README.md](docs/README.md) |
 
@@ -41,6 +42,7 @@ These are the gotchas that have actually bitten this repo. The full context is i
 - **Anthropic model `claude-haiku-4-5-20251001` is hard-pinned in `api/build-demo.js`.** The website assistant (`api/chat.js`) uses a free-tier OpenAI-compatible model instead (`GROQ_API_KEY`, or `CHAT_API_KEY`/`CHAT_API_BASE`/`CHAT_MODEL`); its facts live in its `SYSTEM_PROMPT` and must stay in sync with the pages.
 - **`demos/manifest.json` is owned by the demo builder + nightly cleanup cron** — don't hand-edit. `[]` is a valid state.
 - **All form/booking emails go to `gaurav@upcoretechnologies.com`, CC `saswata@upcoretechnologies.com`** via FormSubmit, hard-coded in 8 places (7 live + 1 unused legacy). Change all together — see `docs/CONVENTIONS.md` §8. New FormSubmit forms need a real test submission + inbox check after launch — FormSubmit silently withholds delivery until a first-time activation link is clicked (bit `lp/maturity-review.html` on launch day, see CHANGELOG 2026-08-06).
+- **Ari's retrieval index `api/_lib/rag-index.json` is generated** by `tools/v4-build/build_rag.py` (last step of `build_all.py`) from the built pages; rebuild after any copy change so Ari answers from the current site. Never hand-edit it.
 - **Chat widget (`chat-widget.js`)** is included on every non-demo page. It's a single vanilla-JS IIFE — don't refactor into modules. Since 2026-10-07 it is an AI assistant (answers from `/api/chat`, falling back to a built-in FAQ when no model key is set) with a "talk to a person" handoff; the booking modal lives in the same file. The script tag's `?v=N` cache-buster must be bumped across all 70 pages whenever `chat-widget.js` changes substantively, or browsers keep serving the stale cached file.
 
 ## Local development

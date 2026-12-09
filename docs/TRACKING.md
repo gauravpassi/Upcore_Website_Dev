@@ -18,6 +18,8 @@ Shared senders (all check `window.upcGTM` first):
 - [`js/v4-analytics.js`](../js/v4-analytics.js): engagement events on V4 pages.
 - [`chat-widget.js`](../chat-widget.js): chat `generate_lead` and the booking-modal events.
 
+> **2026-12-09:** on generated pages `js/v4-analytics.js`, `cta-tracking.js` and `chat-widget.js` are injected after the window `load` event by the `LATER` loader in `tools/v4-build/chrome.py` (they no longer compete with the first screen). A press on a booking button (`a[href="#book-governance"]`) before then loads them at once and is replayed when `chat-widget.js` arrives, so the modal opens and `cta_click` is still recorded. GTM itself still loads on the first interaction.
+
 `event_params` is reset (`{event_params: null}`) before every push so GTM's merged data model never carries a value from one event into the next. **No email or other personal data is ever pushed to `dataLayer` or `gtag`.**
 
 ## 2. Events

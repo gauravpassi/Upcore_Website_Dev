@@ -902,7 +902,7 @@ a.card--ink:hover{background:var(--band-2);}
 /* .h-hero added 2026-10-28: the V4 page heroes use .h-hero, so their eyebrow, lead and meta waited for JS (LCP) */
 .hero [data-reveal],.h-hero [data-reveal]{opacity:1;transition:none;animation:heroIn .7s var(--ease-out) both;animation-delay:calc(var(--d,0) * 60ms);}
 @keyframes heroIn{from{transform:translateY(14px)}to{transform:none}}
-.js [data-split]:not(.is-split){opacity:0;}
+@media (min-width:761px){.js [data-split]:not(.is-split){opacity:0;}}  /* phones show the headline at once (2026-12-09) */
 .hero h1 .w>span{animation-play-state:paused;}
 .fonts-ready .hero h1 .w>span{animation-play-state:running;}
 .hero:not(.hero--split) .t-lead{max-width:56ch;}

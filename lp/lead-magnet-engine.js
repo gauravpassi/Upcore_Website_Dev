@@ -10,6 +10,20 @@
   // scorecard). See docs/STRUCTURE.md for why this is a shared global
   // file (same precedent tier as chat-widget.js / cta-tracking.js).
 
+  // jsPDF (77 KB) is only needed for "Download PDF Report" on the result screen. It starts loading when the visitor
+  // starts the quiz (2026-12-09), so it is ready long before the result, and never competes with the page load.
+  var JSPDF_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', jspdfLoading = null;
+  function loadJsPdf() {
+    if (typeof window.jspdf !== 'undefined') return Promise.resolve();
+    if (!jspdfLoading) jspdfLoading = new Promise(function (res, rej) {
+      var s = document.createElement('script'); s.src = JSPDF_SRC; s.async = true;
+      s.onload = function () { res(); };
+      s.onerror = function () { jspdfLoading = null; rej(new Error('jspdf')); };
+      document.head.appendChild(s);
+    });
+    return jspdfLoading;
+  }
+
   function slugify(text) {
     return String(text).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
@@ -175,6 +189,17 @@
   };
 
   LeadMagnetEngine.prototype._render = function () {
+    // First hero paint (2026-12-09): the page ships a static hero whose headline is the largest thing on screen. Keep
+    // it and fill in the interactive parts around it, instead of wiping it and painting an identical copy later.
+    var stat = !this._hydrated && this.state.screen === 'hero' ? this.root.querySelector('.lm-hero[data-static]') : null;
+    this._hydrated = true;
+    if (stat) {
+      this._advancing = false;
+      document.body.classList.add('lm-on-hero');
+      this._renderHero(stat);
+      this._updateStickyCTA();
+      return;
+    }
     this.root.innerHTML = '';
     this._advancing = false;
     document.body.classList.toggle('lm-on-hero', this.state.screen === 'hero');
@@ -189,7 +214,7 @@
   };
 
   // ── HERO ─────────────────────────────────────────────────────────────────
-  LeadMagnetEngine.prototype._renderHero = function () {
+  LeadMagnetEngine.prototype._renderHero = function (stat) {
     var self = this, c = this.config, h = c.copy.hero;
     var wrap = el('div', { class: 'lm-hero' });
 
@@ -398,8 +423,9 @@
     footerCta.appendChild(el('p', { class: 'lm-legal', html: 'By continuing you agree to our <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.' }));
     wrap.appendChild(footerCta);
 
-    this.root.appendChild(wrap);
     this._footerCtaEl = footerBtn;
+    if (stat) { this._hydrateHero(stat, wrap); this._observeReveals(); return; }
+    this.root.appendChild(wrap);
     this._observeReveals();
   };
 
@@ -608,6 +634,7 @@
   // Hero CTA jumps straight into the first question — no separate intro
   // screen, which only repeated the hero's own headline/subhead.
   LeadMagnetEngine.prototype._startQuiz = function (source) {
+    loadJsPdf().catch(function () {});
     this._beginQuestions(source);
   };
 
@@ -1164,10 +1191,40 @@
     this._observeReveals();
   };
 
+  // Merge a freshly built hero into the static one: the static eyebrow, headline, subhead and guarantee line stay in
+  // place when their text matches the config (they are never removed and re-added, so they are painted once), every
+  // other built part is inserted in order around them, and static-only parts (the reload button, noscript) go.
+  LeadMagnetEngine.prototype._hydrateHero = function (stat, wrap) {
+    var keep = [];
+    ['lm-eyebrow', 'lm-h1', 'lm-sub', 'lm-guarantee-line'].forEach(function (k) {
+      var o = stat.querySelector(':scope > .' + k), n = wrap.querySelector(':scope > .' + k);
+      if (o && n && o.textContent.replace(/\s+/g, ' ').trim() === n.textContent.replace(/\s+/g, ' ').trim()) keep.push([o, n]);
+    });
+    var isKeptOld = function (node) { return keep.some(function (p) { return p[0] === node; }); };
+    var keptFor = function (node) { for (var i = 0; i < keep.length; i++) if (keep[i][1] === node) return keep[i][0]; return null; };
+    Array.prototype.slice.call(stat.childNodes).forEach(function (node) { if (!isKeptOld(node)) stat.removeChild(node); });
+    var cursor = null;
+    Array.prototype.slice.call(wrap.children).forEach(function (node) {
+      var old = keptFor(node);
+      if (old) { cursor = old; return; }
+      stat.insertBefore(node, cursor ? cursor.nextSibling : stat.firstChild);
+      cursor = node;
+    });
+    stat.removeAttribute('data-static');
+  };
+
   LeadMagnetEngine.prototype._downloadPdf = function (btn) {
+    var self = this;
     if (typeof window.jspdf === 'undefined') {
-      console.error('[lead-magnet] jsPDF not loaded');
-      if (btn) { btn.textContent = 'PDF blocked by your browser — book the call and we’ll bring it'; btn.disabled = true; }
+      var label = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Preparing your PDF\u2026'; }
+      loadJsPdf().then(function () {
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+        self._downloadPdf(btn);
+      }).catch(function () {
+        console.error('[lead-magnet] jsPDF not loaded');
+        if (btn) { btn.textContent = 'PDF blocked by your browser \u2014 book the call and we\u2019ll bring it'; btn.disabled = true; }
+      });
       return;
     }
     var blob = this._generatePdf();

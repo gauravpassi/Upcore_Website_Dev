@@ -126,7 +126,7 @@ The Anthropic model id is **hard-coded in two places** (`claude-haiku-4-5-202510
 | Vercel | Hosting + deploy + cron-relay-via-GitHub-Actions | `vercel.json` |
 | Google Apps Script (Web App) | Lead-magnet CRM **and** peer-benchmark store — `api/lead-magnet-submit.js` POSTs one row per submission to a Sheets-bound Apps Script webhook, which appends the row and returns the niche's running aggregate (count/avgOverall/avgByDim) computed from the sheet's own rows. No Vercel KV, no database — deliberately, since this account has no Vercel Pro plan. | Env var `GOOGLE_SHEETS_WEBHOOK_URL`; the Apps Script source lives outside this repo (given to the user directly, not committed — it's account-specific, not code this repo can own) |
 | Google Apps Script (Web App) — bookings | Booking intents Sheet + calendar matching → GA4 Measurement Protocol `booking_completed` and Google Ads offline-conversion rows | Env vars `BOOKING_SHEETS_WEBHOOK_URL`, `BOOKING_WEBHOOK_TOKEN`; source committed at [`tools/booking-conversions.gs`](../tools/booking-conversions.gs) (secrets live in Script properties, never in the repo) |
-| jsPDF (CDN) | Client-side PDF generation for the two lead-magnet pages | `<script>` tag, `cdnjs.cloudflare.com/ajax/libs/jspdf` |
+| jsPDF (CDN) | Client-side PDF generation for the two lead-magnet pages | injected by `lp/lead-magnet-engine.js` when the quiz starts, `cdnjs.cloudflare.com/ajax/libs/jspdf` |
 
 ## 8. Things that look broken but aren't
 

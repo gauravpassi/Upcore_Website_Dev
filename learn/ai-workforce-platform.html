@@ -124,8 +124,9 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"></svg>
 <script src="/js/upcore-v4.js?v=33" defer></script>
 <script src="/js/upcore-v5.js?v=33" defer></script>
-<script src="/js/v4-analytics.js?v=33" defer></script>
-<script src="/cta-tracking.js?v=3" defer></script>
-<script src="/chat-widget.js?v=25" defer></script>
+<script>(function(){var S=['/js/v4-analytics.js?v=33','/cta-tracking.js?v=3','/chat-widget.js?v=25'],on=0,ready=0,pend=null;
+function go(){if(on)return;on=1;S.forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;if(u.indexOf('chat-widget')>-1)e.onload=function(){ready=1;if(pend){var a=pend;pend=null;a.click();}};document.body.appendChild(e);});}
+document.addEventListener('click',function(e){if(ready)return;var a=e.target.closest&&e.target.closest('a[href="#book-governance"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();pend=a;go();},true);
+if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load',function(){setTimeout(go,0);});})();</script>
 </body>
 </html>

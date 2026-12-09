@@ -85,7 +85,10 @@
   $$('.nav-menu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
   /* ---------------- Headline word split ---------------- */
+  // Desktop only (2026-12-09): on phones the headline shows at once instead of waiting for this script and the font.
+  var phone = window.matchMedia && matchMedia('(max-width: 760px)').matches;
   $$('[data-split]').forEach(function (h) {
+    if (phone) return;
     var i = 0;
     h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim());
     var walk = function (node) {

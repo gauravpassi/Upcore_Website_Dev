@@ -6,21 +6,67 @@ lanes (planned) -> the pilot -> FAQ -> further reading -> CTA.
 Styles: css/upcore-kit.css. Motion: js/upcore-kit.js (GSAP + ScrollTrigger, self-hosted in js/vendor/, loaded only here).
 Facts come from the kit deck only; time savings stay labelled illustrative. See docs/FEATURES.md A1.
 Run from the repo root: python tools/v4-build/build_aine.py"""
-import os, sys, re, json, html as H
+import os, sys, re, io, json, html as H
 sys.path.insert(0, os.path.dirname(__file__))
 import chrome as C
 import flow as FL
 import calm as K
 
 GSAP = '3.13.0'
-HEAD_EXTRA = (f'<link rel="stylesheet" href="/css/upcore-kit.css?v={C.V}" />\n'
+# The hero's own rules are inlined (extracted from css/upcore-kit.css at build time, so the stylesheet stays the one
+# source), and the full kit stylesheet loads without blocking the first paint (2026-12-09). Everything below the hero
+# is far below the fold on every screen, so it is styled long before anyone scrolls to it.
+HERO_SEL = ('.kit-page{', 'body:has(.kit-page)', '.kit-hero', '.kit-scene', '.kit-panes', '.kit-pane', '.kit-h1', '.kit-line',
+            '.kit-accent', '.kit-lead', '.kit-ctas', '.kit-ghost', '.kit-micro', '.kit-dot', 'p.kit-h1-k')
+
+
+def css_blocks(css):
+    """Top-level blocks of a flat stylesheet: (prelude, body) for rules and at-rules (one level of nesting)."""
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = css.find('{', i)
+        if j < 0:
+            break
+        depth, k = 1, j + 1
+        while k < n and depth:
+            depth += {'{': 1, '}': -1}.get(css[k], 0)
+            k += 1
+        out.append((css[i:j].strip(), css[j + 1:k - 1]))
+        i = k
+    return out
+
+
+def hero_css():
+    css = io.open(os.path.join(C.ROOT, 'css', 'upcore-kit.css'), encoding='utf-8').read()
+    wanted = lambda sel: any(h in sel + '{' for h in HERO_SEL)
+    keep = []
+    for pre, body in css_blocks(css):
+        if pre.startswith('@keyframes'):
+            if 'kitStampIn' in pre:
+                keep.append(f'{pre}{{{body}}}')
+        elif pre.startswith('@'):
+            inner = [f'{p2}{{{b2}}}' for p2, b2 in css_blocks(body) if wanted(p2)]
+            if inner:
+                keep.append(f'{pre}{{{"".join(inner)}}}')
+        elif wanted(pre):
+            keep.append(f'{pre}{{{body}}}')
+    return re.sub(r'\s*\n\s*', '', ''.join(keep))
+
+
+KIT_CSS = f'/css/upcore-kit.css?v={C.V}'
+HEAD_EXTRA = (f'<style>{hero_css()}</style>\n'
+              f'<link rel="preload" href="{KIT_CSS}" as="style" onload="this.onload=null;this.rel=\'stylesheet\'" />\n'
+              f'<noscript><link rel="stylesheet" href="{KIT_CSS}" /></noscript>\n'
               '<link rel="preload" as="image" type="image/avif" media="(min-width: 761px)" imagesrcset="/images/hero/aine-beam-desktop-1280.avif 1280w, /images/hero/aine-beam-desktop.avif 1672w" imagesizes="100vw" fetchpriority="high" />\n'
               '<link rel="preload" as="image" type="image/avif" media="(max-width: 760px)" imagesrcset="/images/hero/aine-beam-mobile-768.avif 768w, /images/hero/aine-beam-mobile.avif 1024w" imagesizes="100vw" fetchpriority="high" />\n')
 # Self-hosted since 2026-12-04 (same files as the cdnjs release, verified against its SRI hashes) to save a
 # third-party connection on phones.
-JS_EXTRA = (f'<script src="/js/vendor/gsap-{GSAP}.min.js" defer></script>\n'
-            f'<script src="/js/vendor/ScrollTrigger-{GSAP}.min.js" defer></script>\n'
-            f'<script src="/js/upcore-kit.js?v={C.V}" defer></script>\n')
+# GSAP, ScrollTrigger and the scene script load in order once the page has loaded (2026-12-09): the scenes start on the
+# visitor's first scroll anyway, and until then every scene shows its finished state.
+JS_EXTRA = ("<script>(function(){function go(){[" + f"'/js/vendor/gsap-{GSAP}.min.js','/js/vendor/ScrollTrigger-{GSAP}.min.js','/js/upcore-kit.js?v={C.V}'"
+            + "].forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e);});}"
+            + "if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load',function(){setTimeout(go,0);});})();</script>\n")
 
 P = {
     'chat': '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',

@@ -45,7 +45,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="/css/upcore-v4.css?v=33" />
 <link rel="stylesheet" href="/css/upcore-v5.css?v=33" />
 <!-- @end head -->
-<link rel="preload" as="script" href="/lp/lead-magnet-engine.js?v=21"/>
+<link rel="preload" as="script" href="/lp/lead-magnet-engine.js?v=22"/>
 <style>
 :root{--teal:#21D2ED;--bg:#FFFFFF;--bg2:#F6F8F9;--card:#FFFFFF;--txt:#0A1419;--txt2:#34434B;--txt3:#5D6B73;--border:#DFE5E8;}
 
@@ -371,9 +371,10 @@ body{background:radial-gradient(ellipse 70% 460px at 50% 0%,rgba(33,210,237,.10)
 <main id="main" class="lp-main" data-island-label="Governance Index">
 <div id="lm-root">
   <!-- Static above-the-fold fallback: paints before JS and survives a JS
-       failure (the engine wipes and re-renders it identically on init).
+       failure. On init the engine keeps its eyebrow, headline, subhead and guarantee line
+       (data-static) and adds the interactive parts around them, so the headline paints once.
        KEEP IN SYNC with NICHE_CONFIG.copy.hero below. -->
-  <div class="lm-hero">
+  <div class="lm-hero" data-static>
     <div class="lm-eyebrow"><span class="lm-eyebrow-dot"></span><span>Free 2-minute diagnostic · AI code governance</span></div>
     <h1 class="lm-h1">AI-written code introduced a security flaw in 45% of tests. How governed is yours?</h1>
     <p class="lm-sub">Ten questions, two minutes. Score your AI code governance across the same five layers a Fractional AI Officer runs, and see your gaps before an auditor, a customer or a diligence team finds them.</p>
@@ -573,10 +574,9 @@ document.addEventListener('DOMContentLoaded', function () {
   LeadMagnetEngine.init(NICHE_CONFIG);
 });
 </script>
-<script src="/lp/lead-magnet-engine.js?v=21" defer></script>
+<script src="/lp/lead-magnet-engine.js?v=22" defer></script>
 <script src="/cta-tracking.js?v=3" defer></script>
 <!-- jsPDF loads LAST so a slow/blocked CDN can never delay engine init -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <!-- @chrome js -->
 <script src="/js/upcore-v4.js?v=33" defer></script>
 <script src="/js/upcore-v5.js?v=33" defer></script>

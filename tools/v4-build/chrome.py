@@ -186,6 +186,15 @@ def _headline_period(m):
     return f'<{tag}{attrs}>{inner[:i]}{inner[i + 1:]}</{tag}>'
 
 
+# Engagement analytics, CTA click tracking and the chat widget (Ari + the booking modal) load once the page has
+# finished loading (2026-12-09), so they never compete with the first screen. A booking button pressed before then
+# loads them at once, and the press is replayed when chat-widget.js has arrived, so the modal still opens.
+LATER = """<script>(function(){var S=['/js/v4-analytics.js?v=__V__','/cta-tracking.js?v=__CTA__','/chat-widget.js?v=__CHAT__'],on=0,ready=0,pend=null;
+function go(){if(on)return;on=1;S.forEach(function(u){var e=document.createElement('script');e.src=u;e.async=false;if(u.indexOf('chat-widget')>-1)e.onload=function(){ready=1;if(pend){var a=pend;pend=null;a.click();}};document.body.appendChild(e);});}
+document.addEventListener('click',function(e){if(ready)return;var a=e.target.closest&&e.target.closest('a[href="#book-governance"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();pend=a;go();},true);
+if(document.readyState==='complete')setTimeout(go,0);else addEventListener('load',function(){setTimeout(go,0);});})();</script>"""
+
+
 def og_card(key, title):
     """The page's own social card (images/og/pages/<slug>.jpg, made by build_og.mjs) when it exists, else the
     site-wide image. Returns (absolute image URL, alt text)."""
@@ -255,9 +264,7 @@ def write(fname, key, title, meta, body, active='', ld=None, og=None, group='pag
 {TL.sprite()}
 <script src="/js/upcore-v4.js?v={V}" defer></script>
 <script src="/js/upcore-v5.js?v={V}" defer></script>
-<script src="/js/v4-analytics.js?v={V}" defer></script>
-<script src="/cta-tracking.js?v={CTA_V}" defer></script>
-<script src="/chat-widget.js?v={CHAT_V}" defer></script>
+{LATER.replace('__V__', str(V)).replace('__CTA__', str(CTA_V)).replace('__CHAT__', str(CHAT_V))}
 {js_extra}</body>
 </html>
 '''

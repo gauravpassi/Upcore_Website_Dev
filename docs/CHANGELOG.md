@@ -12,6 +12,11 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-09 – Mobile speed pass: four pages to 98+
+**Type:** perf | decision
+**Files:** `tools/v4-build/chrome.py`, `css/upcore-v4.css`, `js/upcore-v4.js`, `tools/v4-build/build_aine.py`, `lp/lead-magnet-engine.js` (v22), `lp/governance-index.html`, `lp/ai-maturity-index.html`, `docs/TRACKING.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`
+Owner decisions (all as recommended): (1) phones show the hero headline at once (no word split, never hidden; desktop keeps the word rise); (2) engagement analytics, CTA tracking and the chat widget load after the page has loaded, with an early booking press replayed; (3) the quiz engine keeps the static hero instead of repainting an identical one, and jsPDF loads when the quiz starts; (4) /ai-native-engineering inlines its hero rules (extracted from `upcore-kit.css` at build time), loads the kit stylesheet without blocking, and loads GSAP, ScrollTrigger and the scene script after the page. Mobile was 95 (home, AI Maturity quiz), 96 (AI-Native Engineering, Professional Services).
+
 ## 2026-12-09 – Ari: reply time stays "within 24 hours"
 **Type:** fix
 **Files:** `api/chat.js`, `api/_lib/guard.js`, `tools/chat-eval/questions.json`

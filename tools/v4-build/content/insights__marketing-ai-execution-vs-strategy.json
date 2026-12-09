@@ -20,7 +20,7 @@
    "Four criteria for a first agent that succeeds: high volume, a clear metric, low error cost and a human in the loop."
   ],
   [
-   "/platform",
+   "/business-process-automation",
    "Service",
    "Business Process Automation",
    "AI agents that chase documents and payments, answer status questions and update your systems, with people approving what matters."
@@ -46,7 +46,7 @@
   [
    "the-three-ai-agents-every-marketing-team-should-",
    "The Three AI Agents Every Marketing Team Should Deploy First",
-   "<p><a href=\"/platform\">Campaign Report Agent</a> is the easiest to deploy and shows immediate value. Every Monday morning at 8am, the agent pulls weekend and previous week data from Google Ads, Meta, HubSpot, and any other data sources you connect. It calculates the metrics your leadership team cares about, conversions, cost per conversion, quality score changes, funnel progression. It interprets the data in plain English: \"Paid search performance dipped 8% week-over-week due to budget constraints on Tuesday-Wednesday, but recovery is tracking toward normal.\" It posts this as a Slack message and optionally generates a Google Sheet with detailed breakdowns. One human still reviews it, but the synthesis work is eliminated.</p>\n\n      <p>Lead Nurture Agent watches every lead interaction. Website visit, email open, form submission, LinkedIn profile view, the agent collects signals. It assesses intent level (cold, warm, sales-ready) based on learned patterns. It generates a personalized message sequence. For a warm lead from your target vertical who visited pricing, the message is different from a cold lead from a non-target company who only read your blog. The sequences are sent through your existing CRM. When a lead hits sales-ready criteria, it routes to the sales team with context: here's what this person looked at, here's what they care about, here's the right person to call. That conversion routing happens in real time instead of requiring manual review and assignment.</p>\n\n      <p><a href=\"/results\">Content Brief Agent</a> generates structured briefs from three inputs: keyword, target audience, and goal. The brief includes search intent analysis, recommended angles, subheading suggestions, CTA recommendations, and even competitor positioning analysis. A content writer who would normally spend an hour researching and synthesizing gets a brief in five minutes. They focus on writing, not research.</p>"
+   "<p><a href=\"/business-process-automation\">Campaign Report Agent</a> is the easiest to deploy and shows immediate value. Every Monday morning at 8am, the agent pulls weekend and previous week data from Google Ads, Meta, HubSpot, and any other data sources you connect. It calculates the metrics your leadership team cares about, conversions, cost per conversion, quality score changes, funnel progression. It interprets the data in plain English: \"Paid search performance dipped 8% week-over-week due to budget constraints on Tuesday-Wednesday, but recovery is tracking toward normal.\" It posts this as a Slack message and optionally generates a Google Sheet with detailed breakdowns. One human still reviews it, but the synthesis work is eliminated.</p>\n\n      <p>Lead Nurture Agent watches every lead interaction. Website visit, email open, form submission, LinkedIn profile view, the agent collects signals. It assesses intent level (cold, warm, sales-ready) based on learned patterns. It generates a personalized message sequence. For a warm lead from your target vertical who visited pricing, the message is different from a cold lead from a non-target company who only read your blog. The sequences are sent through your existing CRM. When a lead hits sales-ready criteria, it routes to the sales team with context: here's what this person looked at, here's what they care about, here's the right person to call. That conversion routing happens in real time instead of requiring manual review and assignment.</p>\n\n      <p><a href=\"/results\">Content Brief Agent</a> generates structured briefs from three inputs: keyword, target audience, and goal. The brief includes search intent analysis, recommended angles, subheading suggestions, CTA recommendations, and even competitor positioning analysis. A content writer who would normally spend an hour researching and synthesizing gets a brief in five minutes. They focus on writing, not research.</p>"
   ],
   [
    "measurement-does-marketing-execution-ai-actually",
@@ -62,11 +62,12 @@
  "lead": "",
  "eyebrow": "Marketing",
  "date_label": "",
+ "author": "saswata-sengupta",
  "kind": "playbook",
  "h1": "Your Marketing Team Is Spending 60% of Its Time on Execution. AI Agents Flip That Ratio.",
  "aside": [
   "Business Process Automation",
-  "/platform"
+  "/business-process-automation"
  ],
  "updated": ""
 }

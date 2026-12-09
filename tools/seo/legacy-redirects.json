@@ -254,9 +254,9 @@
     },
     {
       "source": "/insights/robotic-process-automation-in-finance",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true,
-      "reason": "RPA in finance -> /platform (AI agents for collections, reconciliation, document checks).",
+      "reason": "RPA in finance -> /business-process-automation (AI agents for collections, reconciliation, document checks).",
       "archived_title": "Robotic process automation in finance (no archived copy; from slug)",
       "title_source": "slug",
       "confidence": "medium",
@@ -264,9 +264,9 @@
     },
     {
       "source": "/insights/robotic-process-automation-rpa-in-healthcare",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true,
-      "reason": "RPA in healthcare -> /platform (AI agents for scheduling, intake, document checks).",
+      "reason": "RPA in healthcare -> /business-process-automation (AI agents for scheduling, intake, document checks).",
       "archived_title": "Robotic process automation rpa in healthcare (no archived copy; from slug)",
       "title_source": "slug",
       "confidence": "medium",
@@ -284,9 +284,9 @@
     },
     {
       "source": "/insights/rpa-in-real-estate",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true,
-      "reason": "RPA in real estate -> /platform (AI agents for lead response and document collection).",
+      "reason": "RPA in real estate -> /business-process-automation (AI agents for lead response and document collection).",
       "archived_title": "RPA in Real Estate: Exploring Use Cases, Applications, Challenges, and Examples",
       "title_source": "archived link text (listing, feed or menu)",
       "confidence": "medium",
@@ -334,9 +334,9 @@
     },
     {
       "source": "/insights/top-robotic-process-automation-rpa-trends",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true,
-      "reason": "RPA trends -> /platform (Business Process Automation with AI agents); same rule as the RPA service.",
+      "reason": "RPA trends -> /business-process-automation (Business Process Automation with AI agents); same rule as the RPA service.",
       "archived_title": "Top robotic process automation rpa trends (no archived copy; from slug)",
       "title_source": "slug",
       "confidence": "medium",
@@ -414,9 +414,9 @@
     },
     {
       "source": "/services/chatbot-development",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true,
-      "reason": "Old chatbot service; /platform AI agents answer status questions and handle intake (audit rule).",
+      "reason": "Old chatbot service; /business-process-automation AI agents answer status questions and handle intake (audit rule).",
       "archived_title": "AI Chatbot Development Services & Solutions | Chatbot Development Company",
       "title_source": "archived page <title>",
       "confidence": "medium",
@@ -424,9 +424,9 @@
     },
     {
       "source": "/services/crm-implementation-and-development",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true,
-      "reason": "Old CRM implementation service; /platform runs AI agents that keep CRM records current (\"CRM hygiene\") (audit rule).",
+      "reason": "Old CRM implementation service; /business-process-automation runs AI agents that keep CRM records current (\"CRM hygiene\") (audit rule).",
       "archived_title": "Custom CRM Implementation and Development Services Company",
       "title_source": "archived page <title>",
       "confidence": "medium",
@@ -504,9 +504,9 @@
     },
     {
       "source": "/services/robotic-process-automation-solutions",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true,
-      "reason": "Old RPA service; /platform is Business Process Automation with AI agents, the successor offer (audit rule).",
+      "reason": "Old RPA service; /business-process-automation is Business Process Automation with AI agents, the successor offer (audit rule).",
       "archived_title": "Robotic Process Automation (RPA) Solutions | RPA Consulting Services",
       "title_source": "archived page <title>",
       "confidence": "high",
@@ -1495,7 +1495,7 @@
     {
       "path": "/services/computer-vision-solutions",
       "archived_title": "Computer Vision Solutions & Services | Computer Vision Company",
-      "fallback_if_backlinks": "/platform",
+      "fallback_if_backlinks": "/business-process-automation",
       "reason": "Low-confidence match (destination does not cover the topic); left as 404 on 2026-10-28 to avoid a soft 404. Redirect to the fallback only if Search Console or backlink data shows the URL has value."
     },
     {
@@ -1513,55 +1513,55 @@
     {
       "path": "/services/microsoft-dynamics",
       "archived_title": "Microsoft dynamics (no archived copy; from slug)",
-      "fallback_if_backlinks": "/platform",
+      "fallback_if_backlinks": "/business-process-automation",
       "reason": "Low-confidence match (destination does not cover the topic); left as 404 on 2026-10-28 to avoid a soft 404. Redirect to the fallback only if Search Console or backlink data shows the URL has value."
     },
     {
       "path": "/services/microsoft-dynamics-crm-implementation",
       "archived_title": "Microsoft Dynamics 365 Implementation Services | Upcore Tech",
-      "fallback_if_backlinks": "/platform",
+      "fallback_if_backlinks": "/business-process-automation",
       "reason": "Low-confidence match (destination does not cover the topic); left as 404 on 2026-10-28 to avoid a soft 404. Redirect to the fallback only if Search Console or backlink data shows the URL has value."
     },
     {
       "path": "/services/predictive-analysis-solutions",
       "archived_title": "Predictive Analytics Solutions | Predictive Analytics Consulting Services",
-      "fallback_if_backlinks": "/platform",
+      "fallback_if_backlinks": "/business-process-automation",
       "reason": "Low-confidence match (destination does not cover the topic); left as 404 on 2026-10-28 to avoid a soft 404. Redirect to the fallback only if Search Console or backlink data shows the URL has value."
     },
     {
       "path": "/services/salesforce",
       "archived_title": "Salesforce (no archived copy; from slug)",
-      "fallback_if_backlinks": "/platform",
+      "fallback_if_backlinks": "/business-process-automation",
       "reason": "Low-confidence match (destination does not cover the topic); left as 404 on 2026-10-28 to avoid a soft 404. Redirect to the fallback only if Search Console or backlink data shows the URL has value."
     },
     {
       "path": "/services/salesforce-consulting",
       "archived_title": "Salesforce Consultant",
-      "fallback_if_backlinks": "/platform",
+      "fallback_if_backlinks": "/business-process-automation",
       "reason": "Low-confidence match (destination does not cover the topic); left as 404 on 2026-10-28 to avoid a soft 404. Redirect to the fallback only if Search Console or backlink data shows the URL has value."
     },
     {
       "path": "/services/salesforce-development",
       "archived_title": "Salesforce development services",
-      "fallback_if_backlinks": "/platform",
+      "fallback_if_backlinks": "/business-process-automation",
       "reason": "Low-confidence match (destination does not cover the topic); left as 404 on 2026-10-28 to avoid a soft 404. Redirect to the fallback only if Search Console or backlink data shows the URL has value."
     },
     {
       "path": "/services/salesforce-implementation",
       "archived_title": "Salesforce implementation",
-      "fallback_if_backlinks": "/platform",
+      "fallback_if_backlinks": "/business-process-automation",
       "reason": "Low-confidence match (destination does not cover the topic); left as 404 on 2026-10-28 to avoid a soft 404. Redirect to the fallback only if Search Console or backlink data shows the URL has value."
     },
     {
       "path": "/services/salesforce-implementation-and-development",
       "archived_title": "Salesforce Implementation and Development Services Company",
-      "fallback_if_backlinks": "/platform",
+      "fallback_if_backlinks": "/business-process-automation",
       "reason": "Low-confidence match (destination does not cover the topic); left as 404 on 2026-10-28 to avoid a soft 404. Redirect to the fallback only if Search Console or backlink data shows the URL has value."
     },
     {
       "path": "/services/salesforce-solutions",
       "archived_title": "Salesforce Solutions",
-      "fallback_if_backlinks": "/platform",
+      "fallback_if_backlinks": "/business-process-automation",
       "reason": "Low-confidence match (destination does not cover the topic); left as 404 on 2026-10-28 to avoid a soft 404. Redirect to the fallback only if Search Console or backlink data shows the URL has value."
     }
   ],

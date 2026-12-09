@@ -49,7 +49,7 @@ DPATH = f'''<figure class="dp" data-dpath>
 <li class="dp-l dp-l--m"><i aria-hidden="true"></i><span {alt(*L2)}>{L2[0]}</span></li>
 <li class="dp-n dp-mod"><span class="dp-i">{MOD_I}</span><span class="dp-c"><b {alt(*M_T)}>{M_T[0]}</b><span {alt(*M_D)}>{M_D[0]}</span></span><em class="dp-g" {alt(*M_G)}>{M_G[0]}</em></li>
 </ol>
-<dl class="dp-facts"><div><dt>Code copied to Upcore servers</dt><dd>No</dd></div><div><dt>Training on your data</dt><dd>No</dd></div><div><dt>Provider named</dt><dd>Before you sign</dd></div></dl>
+<dl class="dp-facts"><div><dt>Code copied to Upcore machines</dt><dd>No</dd></div><div><dt>Training on your data</dt><dd>No</dd></div><div><dt>Provider named</dt><dd>Before you sign</dd></div></dl>
 </div>
 <figcaption>Choose a setup to see how the path changes</figcaption>
 </figure>'''
@@ -61,8 +61,8 @@ hero = K.hero_split([(C.URL['home'], 'Home'), (None, 'Security')], 'Security &am
 
 # ------------------------------------------------------------------ 2. six short answers + certifications
 QA = [('Yes', 'Is Upcore ISO 27001 certified?', 'Yes. Upcore Technologies Pvt. Ltd. holds ISO 27001:2022 certification at organization level, covering information security management across all delivery functions.'),
-      ('Only with your permission', 'Does our code leave our environment?', 'Work happens in your repositories through OAuth-scoped access. No code is copied to Upcore servers, and snippets shared for analysis are not kept after the session.'),
-      ('Named in your contract', 'Which AI providers process our data?', 'They are named in your Statement of Work and Data Processing Agreement before the engagement starts. We use enterprise-tier API agreements, and no provider we use trains on customer data.'),
+      ('No', 'Does our code leave our environment?', 'No. Work happens in your environment: your repositories, and your servers or the machines you provide, through access scoped to the engagement. AI-Native Engineering builds run there on your own AI model accounts, so no code is copied to Upcore systems or to our engineers&rsquo; machines. Snippets shared for analysis are not kept after the session.'),
+      ('Named in your contract', 'Which AI providers process our data?', 'They are named in your Statement of Work and Data Processing Agreement before the engagement starts. For AI-Native Engineering builds the AI runs on your own model accounts, under your agreements with the provider. Elsewhere we use enterprise-tier API agreements, and no provider we use trains on customer data.'),
       ('Yes', 'Can you sign a Business Associate Agreement?', 'Yes, for any engagement where protected health information may be in scope. Raise it on the discovery call and it is added to your contract package.'),
       ('Yes', 'Can we use our own model, on-premise or in a private cloud?', 'Yes. For air-gapped requirements we deploy open-weight models on your infrastructure. It adds about two weeks to the initial deployment.'),
       ('On request', 'What is your compliance and audit posture?', f'We hold ISO 27001, ISO 9001 and a CMMI Level 3 appraisal. Scope, data handling and subprocessors are covered in a Security Review Pack, available on request during procurement from <a class="link" href="mailto:{MAIL}">{MAIL}</a>. Our governance work also produces the AI evidence clients need for their own SOC 2, HIPAA and EU AI Act audits.')]
@@ -78,8 +78,8 @@ answers = f'''<section class="h-sec" id="answers" aria-labelledby="qa-h"><div cl
 </div></section>'''
 
 # ------------------------------------------------------------------ 3. how code and data are handled
-HANDLE = [('<path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="m9 13 2 2 4-4"/>', 'Repository access', 'OAuth with the minimum permissions, scoped to the branches in your SOW: read access for AI Governance and review work, and for AI-Native Engineering builds the access the SOW sets out. Revoked at the end of the engagement or whenever you ask.'),
-          ('<path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/>', 'Code retention', 'No code is copied to Upcore systems. Snippets shared for AI-assisted review are processed in context and not stored after the session. Audit-log entries are kept for the engagement and handed to you when it ends.'),
+HANDLE = [('<path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="m9 13 2 2 4-4"/>', 'Repository access', 'OAuth with the minimum permissions, scoped to the branches in your SOW: read access for AI Governance and review work. AI-Native Engineering builds happen inside your environment, on your servers or the machines you provide. Access is revoked at the end of the engagement or whenever you ask.'),
+          ('<path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/>', 'Code retention', 'No code is copied to Upcore systems or to our engineers&rsquo; machines: builds and AI sessions run in your environment, on your own model accounts. Snippets shared for AI-assisted review are processed in context and not stored after the session. Audit-log entries are kept for the engagement and handed to you when it ends.'),
           ('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/>', 'Data residency', 'Analysis uses the model provider&rsquo;s regional endpoint nearest your data. EU clients get EU-region endpoints by default; US-only residency is configured at onboarding. The specifics are written into your DPA.'),
           ('<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>', 'Access controls', 'Only the named people on your engagement can reach your environment, unless you approve someone else. Credentials are held in an ISO 27001-compliant credential management system.'),
           ('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>', 'Subprocessors', 'The full list, including model providers, credential management and communication tools, is in your DPA. New subprocessors come with 30 days&rsquo; notice and the right to object.'),

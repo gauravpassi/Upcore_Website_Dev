@@ -18,7 +18,7 @@ WAYS = [('book', 'Book a discovery call', '45 minutes on your situation. You lea
          C.btn('contact_ways', cls='btn btn--sm', label='Choose a time')),
         ('wa', 'WhatsApp', 'Best for quick questions and first conversations. We usually reply within 30 minutes during business hours.', '+91 99881 35327',
          f'<a class="link" href="{WA}" target="_blank" rel="noopener" data-gtm-cta="whatsapp" data-gtm-cta-type="secondary" data-gtm-cta-section="contact_ways">Open WhatsApp<span class="sr"> (opens in a new tab)</span></a>'),
-        ('mail', 'Email', 'For detailed questions, partnerships or security reviews. We reply within 4 business hours.', MAIL,
+        ('mail', 'Email', 'For detailed questions, partnerships or security reviews. We reply within 24 hours.', MAIL,
          f'<a class="link" href="mailto:{MAIL}" data-gtm-cta="email" data-gtm-cta-type="secondary" data-gtm-cta-section="contact_ways">Write to us</a>')]
 W_I = {'book': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/>',
        'wa': '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/>',
@@ -47,8 +47,8 @@ FORM = f'''<div class="ct-form-wrap" data-reveal="scale" style="--d:2">
 <div class="ct-done" hidden tabindex="-1" aria-live="polite">
 <svg class="ct-tick" viewBox="0 0 52 52" aria-hidden="true" focusable="false"><circle cx="26" cy="26" r="24"/><path d="m15 27 7.5 7.5L38 19"/></svg>
 <h2 class="ct-fh">Message sent. Thank you.</h2>
-<p class="ct-fs">A member of our team will reply to your email within 4 business hours, usually much sooner on business days.</p>
-<ol class="ct-next"><li><b>Today</b><span>We read your message and check who is best placed to answer it.</span></li><li><b>Within 4 business hours</b><span>A reply from a person, with answers or a proposed time for a call.</span></li><li><b>On the call</b><span>45 minutes on your situation, and a written plan afterwards.</span></li></ol>
+<p class="ct-fs">A member of our team will reply to your email within 24 hours, usually sooner on business days.</p>
+<ol class="ct-next"><li><b>Today</b><span>We read your message and check who is best placed to answer it.</span></li><li><b>Within 24 hours</b><span>A reply from a person, with answers or a proposed time for a call.</span></li><li><b>On the call</b><span>45 minutes on your situation, and a written plan afterwards.</span></li></ol>
 </div>
 </div>'''
 
@@ -62,7 +62,7 @@ hero = f'''<section class="h-hero ct-hero" aria-labelledby="hero-h"><div class="
 </div></section>'''
 
 where = f'''<section class="h-sec h-sec--alt" aria-labelledby="where-h"><div class="wrap ct-where">
-<div>{K.eyebrow("Where we are")}<h2 id="where-h" class="h-h2 h-h2--sm" data-reveal>Mohali, India. Working with clients in six countries.</h2></div>
+<div>{K.eyebrow("Where we are")}<h2 id="where-h" class="h-h2 h-h2--sm" data-reveal>Mohali, India. Working with clients in eight countries.</h2></div>
 <dl class="ct-facts">
 <div data-reveal><dt>Office</dt><dd>Upcore Technologies<br />Unit No. 625, 6th Floor, Tower-A<br />Bestech Business Tower, Sector 66<br />Mohali, Punjab 160062, India<br /><a class="link" href="{MAPS}" target="_blank" rel="noopener">Open in Google Maps<span class="sr"> (opens in a new tab)</span></a></dd></div>
 <div data-reveal style="--d:1"><dt>Business hours</dt><dd>Monday to Saturday<br />9:00 am to 7:00 pm IST<br /><span class="ct-mut">WhatsApp has extended hours. Pilot working hours are agreed with each client.</span></dd></div>
@@ -71,7 +71,7 @@ where = f'''<section class="h-sec h-sec--alt" aria-labelledby="where-h"><div cla
 
 FAQ = [('What happens on a discovery call?', 'Forty-five minutes on where you are with AI and what you want to fix. We ask about your delivery process or your highest-volume workflows, then send a written plan: what to do first, in what order and what it should return. You get the plan whether or not we work together.'),
        ('Can we sign an NDA before sharing details?', f'Yes. We sign a mutual NDA before any call where sensitive details are shared. Our contracts, data handling and certifications are on the <a class="link" href="{C.URL["security"]}">security page</a>.'),
-       ('Which time zones do you work in?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia, Mauritius and India. Working hours are agreed in each pilot plan, together with your point of contact.')]
+       ('Which time zones do you work in?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia, the UAE, New Zealand, Mauritius and India. Working hours are agreed in each pilot plan, together with your point of contact.')]
 faq = K.faq(FAQ, 'Before you get in touch.')
 
 page = '\n'.join([hero, where, faq])
@@ -81,5 +81,5 @@ ld = C.graph('contact', [{'@type': 'ContactPage', 'name': 'Contact Upcore Techno
                                                      'addressLocality': 'Mohali', 'addressRegion': 'Punjab', 'postalCode': '160062', 'addressCountry': 'IN'}}},
                          K.faq_ld(FAQ)], crumb='Contact')
 print('contact', C.write('contact.html', 'contact', 'Contact Upcore: Book a Call, WhatsApp or Email | Upcore',
-      'Talk to a person at Upcore: book a 45-minute discovery call, message us on WhatsApp or email. We reply within 4 business hours.',
+      'Talk to a person at Upcore: book a 45-minute discovery call, message us on WhatsApp or email. We reply within 24 hours.',
       page, active='contact', ld=ld, group='company', spine=False, main_cls='is-calm'))

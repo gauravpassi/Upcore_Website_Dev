@@ -26,7 +26,7 @@
    "Automate, notify, approve or escalate: how to decide where people belong in every AI decision."
   ],
   [
-   "/platform",
+   "/business-process-automation",
    "Service",
    "Business Process Automation",
    "AI agents that chase documents and payments, answer status questions and update your systems, with people approving what matters."
@@ -52,7 +52,7 @@
   [
    "the-tat-reduction-math",
    "The TAT Reduction Math",
-   "<p>How much time does <a href=\"/platform\">an AI orchestration agent</a> save? Removing the document collection lag by sending a WhatsApp notification the moment the application is submitted, and then sending a follow-up reminder if documents are not uploaded within 4 hours, typically eliminates 12 to 18 hours of wait time. That is day-one-to-day-two time that becomes instant.</p>\n            \n            <p>Automating completeness checking removes the human batching delay. Instead of checking documents once per day at 10 AM, the system checks them the moment they arrive. Most applications that are incomplete get flagged within 30 minutes, not 24 hours. If this is at 5 PM, the customer is notified the same evening, and they can upload corrections before bed. Many do. Saving 24 to 36 hours of the back-and-forth cycle becomes possible.</p>\n            \n            <p>Automating data entry removes the queue. Information is extracted from documents and entered into the system at ingestion time, not at the data entry step. Work that was queued for 24 hours now happens in seconds. This eliminates another day.</p>\n            \n            <p>Intelligent routing ensures applications go to the next available credit officer instead of a general queue. An application that would have waited 36 hours to be reviewed is reviewed within 4 hours. For applications that pass the credit check, they move to approval immediately instead of waiting in another queue.</p>\n            \n            <p>Combining these changes, a 7-day KYC process becomes a 16 to 18-hour process in most cases, and a 4-hour process for applications that are straightforward and complete. An applicant who submits documents on Monday evening with all required information can receive approval by Monday night or Tuesday morning, not Thursday or Friday.</p>"
+   "<p>How much time does <a href=\"/business-process-automation\">an AI orchestration agent</a> save? Removing the document collection lag by sending a WhatsApp notification the moment the application is submitted, and then sending a follow-up reminder if documents are not uploaded within 4 hours, typically eliminates 12 to 18 hours of wait time. That is day-one-to-day-two time that becomes instant.</p>\n            \n            <p>Automating completeness checking removes the human batching delay. Instead of checking documents once per day at 10 AM, the system checks them the moment they arrive. Most applications that are incomplete get flagged within 30 minutes, not 24 hours. If this is at 5 PM, the customer is notified the same evening, and they can upload corrections before bed. Many do. Saving 24 to 36 hours of the back-and-forth cycle becomes possible.</p>\n            \n            <p>Automating data entry removes the queue. Information is extracted from documents and entered into the system at ingestion time, not at the data entry step. Work that was queued for 24 hours now happens in seconds. This eliminates another day.</p>\n            \n            <p>Intelligent routing ensures applications go to the next available credit officer instead of a general queue. An application that would have waited 36 hours to be reviewed is reviewed within 4 hours. For applications that pass the credit check, they move to approval immediately instead of waiting in another queue.</p>\n            \n            <p>Combining these changes, a 7-day KYC process becomes a 16 to 18-hour process in most cases, and a 4-hour process for applications that are straightforward and complete. An applicant who submits documents on Monday evening with all required information can receive approval by Monday night or Tuesday morning, not Thursday or Friday.</p>"
   ],
   [
    "rbi-considerations",
@@ -68,11 +68,12 @@
  "lead": "",
  "eyebrow": "NBFCs",
  "date_label": "",
+ "author": "saswata-sengupta",
  "kind": "playbook",
- "h1": "How NBFCs Are Cutting KYC TAT from 7 Days to 4 Hours Without Compromising Compliance",
+ "h1": "How NBFCs in India Are Cutting KYC TAT from 7 Days to 4 Hours Without Compromising Compliance",
  "aside": [
   "Business Process Automation",
-  "/platform"
+  "/business-process-automation"
  ],
  "updated": ""
 }

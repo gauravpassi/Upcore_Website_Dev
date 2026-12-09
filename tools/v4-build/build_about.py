@@ -1,11 +1,14 @@
 """/about (2026-10-07, calm rebuild). Who Upcore is, for a buyer checking us out:
 hero + key facts -> why we exist (scroll-lit statement) -> what we do -> what we believe ->
-leadership (headshots from images/team/) -> where we are (client map) + credentials -> CTA.
-Every fact here already appears elsewhere on the site; nothing new is claimed.
+leadership (headshots from images/team/) -> where we are (client map) + credentials -> who writes our
+insights (article authors, 2026-12-04) -> CTA.
+Every fact here already appears elsewhere on the site; nothing new is claimed. Author facts come from
+authors.py (the same data as the article bylines, which link to /about#<slug>).
 Run from the repo root: python tools/v4-build/build_about.py"""
 import os, sys, math
 sys.path.insert(0, os.path.dirname(__file__))
 import chrome as C
+import authors as AU
 
 ARROW = C.ARROW
 
@@ -15,7 +18,7 @@ def eyebrow(t):
 
 
 # ------------------------------------------------------------------ 1. hero
-FACTS = [('2020', 'Delivering for clients since'), ('6', 'Countries where clients run our work'), ('5.0&#9733;', 'Rated on Clutch and DesignRush')]
+FACTS = [('2020', 'Delivering for clients since'), ('8', 'Countries where clients run our work'), ('5.0&#9733;', 'Rated on Clutch and DesignRush')]
 facts = ''.join(f'<div data-reveal style="--d:{i + 3}"><dt>{v}</dt><dd>{l}</dd></div>' for i, (v, l) in enumerate(FACTS))
 hero = f'''<section class="h-hero h-hero--page" aria-labelledby="hero-h"><div class="hero-glow" aria-hidden="true"></div><div class="wrap">
 <nav class="crumb" aria-label="Breadcrumb" data-reveal><ol><li><a href="{C.URL["home"]}">Home</a></li><li aria-current="page">About</li></ol></nav>
@@ -101,7 +104,7 @@ LAND = [
     [(44, -25), (48, -25), (50, -15), (49, -12), (44, -17)],
 ]
 LON0, LAT0, SC = -170, 78, 2  # viewBox x = (lon + 170) * 2, y = (78 - lat) * 2
-W, H = 700, 256
+W, H = 700, 266  # 266 (was 256) leaves room for the New Zealand label below its dot
 
 
 def xy(lon, lat):
@@ -126,9 +129,17 @@ for lat in range(75, -50, -3):
 land = ''.join(dots)
 
 HUB = (76.7, 30.7)  # Mohali, India
+# (key, label, (lon, lat), label anchor, label dx, dy). The UAE and New Zealand were added 2026-12-04 (owner confirmed
+# clients there); Australia's label moved above its dot so New Zealand's fits below its own.
 PLACES = [('us', 'United States', (-96, 37), 'middle', 0, 22), ('uk', 'United Kingdom', (-1, 52), 'end', -10, -8),
+          ('ae', 'UAE', (54.4, 24.4), 'end', -10, 4),
           ('za', 'South Africa', (28, -26), 'end', -10, 16), ('mu', 'Mauritius', (57.5, -20.2), 'start', 10, 16),
-          ('au', 'Australia', (151, -34), 'end', -10, 18)]
+          ('au', 'Australia', (151, -34), 'end', -10, -10), ('nz', 'New Zealand', (174.8, -41.3), 'end', -10, 18)]
+# Countries whose route has a hover-highlight rule in css/upcore-v5.css ([data-hl="xx"] .c-xx). Others get a neutral
+# class and no data-c, so hovering them does nothing instead of dimming the whole map; add 'ae' and 'nz' here once
+# those CSS rules exist.
+HL_CSS = {'us', 'uk', 'za', 'mu', 'au', 'ae', 'nz'}
+cls = lambda k: f'c-{k}' if k in HL_CSS else f'k-{k}'
 hx, hy = xy(*HUB)
 arcs, nodes = '', ''
 for i, (k, name, (lon, lat), anchor, dx, dy) in enumerate(PLACES):
@@ -140,16 +151,17 @@ for i, (k, name, (lon, lat), anchor, dx, dy) in enumerate(PLACES):
         nx, ny = -nx, -ny
     lift = min(d * 0.28, 72)
     path = f'M{hx:.1f} {hy:.1f}Q{mx + nx * lift:.1f} {my + ny * lift:.1f} {x:.1f} {y:.1f}'
-    arcs += f'<path class="ab-arc c-{k}" style="--i:{i}" d="{path}" pathLength="1"/><path class="ab-comet c-{k}" style="--i:{i}" d="{path}" pathLength="1"/>'
-    nodes += (f'<g class="ab-node c-{k}" style="--i:{i}"><circle class="ab-ping" cx="{x:.1f}" cy="{y:.1f}" r="9"/><circle cx="{x:.1f}" cy="{y:.1f}" r="3.6"/>'
+    arcs += f'<path class="ab-arc {cls(k)}" style="--i:{i}" d="{path}" pathLength="1"/><path class="ab-comet {cls(k)}" style="--i:{i}" d="{path}" pathLength="1"/>'
+    nodes += (f'<g class="ab-node {cls(k)}" style="--i:{i}"><circle class="ab-ping" cx="{x:.1f}" cy="{y:.1f}" r="9"/><circle cx="{x:.1f}" cy="{y:.1f}" r="3.6"/>'
               f'<text x="{x + dx:.1f}" y="{y + dy:.1f}" text-anchor="{anchor}">{name}</text></g>')
-MAP = f'''<figure class="ab-map" data-map data-reveal style="--d:1"><svg viewBox="0 0 {W} {H}" role="img" aria-label="Map: the delivery team in India works with clients in the United States, the United Kingdom, South Africa, Mauritius and Australia" focusable="false">
+MAP = f'''<figure class="ab-map" data-map data-reveal style="--d:1"><svg viewBox="0 0 {W} {H}" role="img" aria-label="Map: the delivery team in India works with clients in the United States, the United Kingdom, the UAE, South Africa, Mauritius, Australia and New Zealand" focusable="false">
 <path class="ab-land" d="{land}"/>{arcs}{nodes}
 <g class="ab-hub"><circle class="ab-ping" cx="{hx:.1f}" cy="{hy:.1f}" r="12"/><circle cx="{hx:.1f}" cy="{hy:.1f}" r="5.5"/><text x="{hx + 12:.1f}" y="{hy - 12:.1f}">Delivery team &middot; India</text></g>
 </svg></figure>'''
 
 PL = [('in', 'India', 'Delivery team, Mohali')] + [(k, n, 'Clients') for k, n, *_ in PLACES]
-places = ''.join(f'<li data-c="{k}"><i aria-hidden="true"></i><b>{n}</b><span>{s}</span></li>' for k, n, s in PL)
+data_c = lambda k: f' data-c="{k}"' if k == 'in' or k in HL_CSS else ''
+places = ''.join(f'<li{data_c(k)}><i aria-hidden="true"></i><b>{n}</b><span>{s}</span></li>' for k, n, s in PL)
 CREDS = [('<img src="/images/accolades/light/iso27001.svg" alt="" width="26" height="26" />', 'ISO 27001', 'Information security management', ''),
          ('<img src="/images/accolades/light/iso9001.svg" alt="" width="26" height="26" />', 'ISO 9001', 'Quality management', ''),
          ('<img src="/images/accolades/light/cmmi.svg" alt="" width="46" height="26" />', 'CMMI Level 3', 'Delivery processes', ''),
@@ -169,7 +181,7 @@ def cred(img, t, d, u):
 creds = ''.join(cred(*c) for c in CREDS)
 where = f'''<section class="h-sec" id="where" aria-labelledby="where-h"><div class="wrap">
 <div class="ab-where"><div>
-{eyebrow("Where we are")}<h2 id="where-h" class="h-h2 h-h2--sm" data-reveal>One delivery team in India. Clients in six countries.</h2>
+{eyebrow("Where we are")}<h2 id="where-h" class="h-h2 h-h2--sm" data-reveal>One delivery team in India. Clients in eight countries.</h2>
 <p class="ab-side" data-reveal style="--d:1">Working hours and your point of contact are agreed in each pilot plan.</p>
 <ul class="ab-places" data-reveal style="--d:2">{places}</ul>
 <address class="ab-addr" data-reveal style="--d:3"><span class="h-col">Office</span>Upcore Technologies, Unit No. 625, 6th Floor, Tower-A, Bestech Business Tower, Sector 66, Mohali, Punjab 160062, India</address>
@@ -178,7 +190,32 @@ where = f'''<section class="h-sec" id="where" aria-labelledby="where-h"><div cla
 <a class="link" href="/security">How we handle security</a></div>
 </div></section>'''
 
-# ------------------------------------------------------------------ 7. CTA
+# ------------------------------------------------------------------ 7. who writes our insights: article authors (authors.py).
+#    Same person markup as the leadership list (.ab-p, initials instead of a headshot), in the page's two-column split.
+WEB_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>'
+
+
+def author_block(slug, i=0):
+    p = AU.PEOPLE[slug]
+    ini = ''.join(w[0] for w in p['name'].split()[:2])
+    role = p['role'] + (f' &middot; {p["place"]}' if p.get('place') else '')
+    links = []
+    for u in AU.same_as(slug):
+        li = 'linkedin.com' in u
+        label = 'LinkedIn' if li else u.split('//', 1)[-1].rstrip('/')
+        links.append(f'<a class="ab-li" href="{u}" target="_blank" rel="me noopener">{LI_ICON if li else WEB_ICON}'
+                     f'<span>{label}<span class="sr">: {p["name"]} (opens in a new tab)</span></span></a>')
+    return (f'<div class="ab-p" id="{slug}" data-reveal style="--d:{i}"><span class="ab-av" aria-hidden="true"><span>{ini}</span></span>'
+            f'<h3>{p["name"]}</h3><p class="ab-role">{role}</p><p class="ab-bio">{p["bio"]}</p>{" &emsp;".join(links)}</div>')
+
+
+authors = f'''<section class="h-sec h-sec--tight h-sec--alt" id="authors" aria-labelledby="auth-h"><div class="wrap ab-split">
+<div>{eyebrow("Authors")}<h2 id="auth-h" class="h-h2 h-h2--sm" data-reveal>Who writes our insights</h2>
+<p class="ab-side" data-reveal style="--d:1">Every guide, comparison and playbook in <a class="link" href="{C.URL["insights"]}">Insights</a> names its author, and each byline links here.</p></div>
+{"".join(author_block(s, n) for n, s in enumerate(AU.PEOPLE))}
+</div></section>'''
+
+# ------------------------------------------------------------------ 8. CTA
 final = f'''<section class="band band--flow cta-band h-cta" aria-labelledby="cta-h"><div class="spot" aria-hidden="true"></div><div class="wrap">
 <h2 id="cta-h" class="t-display" data-reveal>Talk to the people <span class="hl">who will do the work.</span></h2>
 <p class="t-lead" data-reveal style="--d:1">Book a 45-minute discovery call. You&rsquo;ll get a written plan, whether or not we work together.</p>
@@ -186,9 +223,10 @@ final = f'''<section class="band band--flow cta-band h-cta" aria-labelledby="cta
 <p class="cta-alt" data-reveal style="--d:3">Prefer to write first? <a href="/contact">Contact us <span aria-hidden="true">&rarr;</span></a></p>
 </div></section>'''
 
-page = '\n'.join([hero, why, what, believe, team, where, final])
+page = '\n'.join([hero, why, what, believe, team, where, authors, final])
 people = [{'@type': 'Person', '@id': f'{C.SITE}/about#{ini}', 'name': n, 'jobTitle': r.split(' &middot; ')[0].replace('&amp;', '&'), 'image': f'{C.SITE}/images/team/{ini}.jpg', 'sameAs': [u], 'worksFor': {'@id': C.ORG_ID}} for ini, n, r, b, u in TEAM]
+people += [AU.person(s) for s in AU.PEOPLE]  # same Person node (and @id) as the article bylines
 ld = C.graph('about', [{'@type': 'AboutPage', 'name': 'About Upcore Technologies', 'url': C.SITE + C.FINAL_URL['about'], 'about': {'@id': C.ORG_ID}}] + people, crumb='About')
 print('about', C.write('about.html', 'about', 'About Upcore: Leadership, Convictions &amp; Credentials | Upcore',
-      'Upcore builds governed AI-native engineering and automation for clients in six countries. Meet the leadership, what we believe and our credentials.',
+      'Upcore builds governed AI-native engineering and automation for clients in eight countries. Meet the leadership, what we believe and our credentials.',
       page, active='about', ld=ld, group='company', spine=False, main_cls='is-calm'))

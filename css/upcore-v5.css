@@ -1157,8 +1157,8 @@ a.btn--cyan:hover{box-shadow:none;}
 .ab-hub text{fill:var(--ink);font-weight:500;}
 .ab-map[data-hl] .ab-arc{opacity:.14;}
 .ab-map[data-hl] .ab-node{opacity:.3;}
-.ab-map[data-hl="us"] .c-us,.ab-map[data-hl="uk"] .c-uk,.ab-map[data-hl="za"] .c-za,.ab-map[data-hl="mu"] .c-mu,.ab-map[data-hl="au"] .c-au{opacity:1;}
-.ab-map[data-hl="us"] .ab-arc.c-us,.ab-map[data-hl="uk"] .ab-arc.c-uk,.ab-map[data-hl="za"] .ab-arc.c-za,.ab-map[data-hl="mu"] .ab-arc.c-mu,.ab-map[data-hl="au"] .ab-arc.c-au{stroke-width:2.2;}
+.ab-map[data-hl="us"] .c-us,.ab-map[data-hl="uk"] .c-uk,.ab-map[data-hl="za"] .c-za,.ab-map[data-hl="mu"] .c-mu,.ab-map[data-hl="au"] .c-au,.ab-map[data-hl="ae"] .c-ae,.ab-map[data-hl="nz"] .c-nz{opacity:1;}
+.ab-map[data-hl="us"] .ab-arc.c-us,.ab-map[data-hl="uk"] .ab-arc.c-uk,.ab-map[data-hl="za"] .ab-arc.c-za,.ab-map[data-hl="mu"] .ab-arc.c-mu,.ab-map[data-hl="au"] .ab-arc.c-au,.ab-map[data-hl="ae"] .ab-arc.c-ae,.ab-map[data-hl="nz"] .ab-arc.c-nz{stroke-width:2.2;}
 .ab-node{cursor:default;}
 
 .ab-creds-wrap{margin-top:clamp(56px,6vw,88px);}
@@ -2387,3 +2387,16 @@ body{font-size:var(--fs-md);line-height:1.6;}
 .fl-log li.is-old,.fl-log li.is-old code,.fl-log li.is-old em,.fl-log .r-hi.is-old em{color:#5D6B73;}
 /* quiz pages: the engine re-renders and grows the page after load; reserving a screen keeps the footer from jumping (CLS) */
 #lm-root{min-height:calc(100svh - 120px);}
+
+/* Homepage problem, 2026-12-04: independent research under the three pains (same sources as /ai-native-engineering). */
+.h-evidence{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin:clamp(40px,5vw,64px) 0 0;padding:28px 0 0;border-top:1px solid var(--hair);}
+.h-evidence b{display:block;font-size:var(--fs-h3);line-height:1;font-weight:600;letter-spacing:-.035em;color:var(--ink);}
+.h-evidence p{margin:12px 0 0;max-width:34ch;font-size:var(--fs-sm);line-height:1.5;color:var(--muted);}
+.h-evidence cite{display:block;margin-top:10px;font:500 var(--fs-micro)/1.45 var(--f-mono);font-style:normal;color:var(--muted);}
+@media (max-width:760px){.h-evidence{grid-template-columns:1fr;gap:24px;}}
+
+/* Insights hub topic groups (2026-12-04, moved from build_insights.py): jump links, group spacing, and a topic
+   with no visible rows after filtering is hidden. */
+.hb-jump{display:flex;flex-wrap:wrap;gap:12px 28px;}
+.hb-grp{margin-top:clamp(44px,5vw,72px);}
+.hb-grp:not(:has(.hb-list>li:not([hidden]))){display:none;}

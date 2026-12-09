@@ -121,8 +121,8 @@ def further_reading(key, h2='Further reading', track=True):
 
 def lp_alt(page, kind='gov'):
     if kind == 'gov':
-        return f'Not ready for a call? <a href="/lp/governance-index?utm_source=website&amp;utm_medium={page}&amp;utm_campaign=cta_secondary">Score your AI code governance in 2 minutes <span aria-hidden="true">&rarr;</span></a>'
-    return f'Not ready for a call? <a href="/lp/ai-maturity-index?utm_source=website&amp;utm_medium={page}&amp;utm_campaign=cta_secondary">Get your AI Maturity Score in 2 minutes <span aria-hidden="true">&rarr;</span></a>'
+        return f'Not ready for a call? <a href="/lp/governance-index">Score your AI code governance in 2 minutes <span aria-hidden="true">&rarr;</span></a>'
+    return f'Not ready for a call? <a href="/lp/ai-maturity-index">Get your AI Maturity Score in 2 minutes <span aria-hidden="true">&rarr;</span></a>'
 
 
 def svg_icon(paths, sw='1.6'):

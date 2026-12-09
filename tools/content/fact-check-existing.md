@@ -18,7 +18,7 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
 - Related kickers are `Service`, `Who we help`, `Guide`, `Playbook`, `Framework` or `Comparison`.
 - Titles and descriptions are plain text taken from each target page's own title and meta, with no statistics.
 - Service descriptions paraphrase each service page's meta.
-- The old related entries ("Platform · April 2, 2025 · 8 min read" descriptions, `/platform` listed twice, misleading titles like "AI Workforce vs. AI Tools" pointing at `/ai-engineering-governance`) are gone.
+- The old related entries ("Platform · April 2, 2025 · 8 min read" descriptions, `/business-process-automation` listed twice, misleading titles like "AI Workforce vs. AI Tools" pointing at `/ai-engineering-governance`) are gone.
 
 ### Import artifacts fixed
 - **H1s:**
@@ -45,20 +45,20 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
 **Compare: `ai-agents-vs-copilot-financial-services`**
 - Meta (144): "Why Microsoft Copilot pilots stall in financial services, and where custom AI agents win on data sovereignty, domain knowledge and auditability."
 - Links:
-  - `/platform` "Custom AI agents deployed for FS workflows"
+  - `/business-process-automation` "Custom AI agents deployed for FS workflows"
   - `/insights/nbfc-kyc-automation` "The KYC agent"
   - `/insights/banking-ai-customer-service` "Customer service agents"
 - Related: `/learn/ai-in-banking`, `/insights/banking-ai-customer-service`, `/insights/nbfc-kyc-automation`, `/ai-engineering-governance` (Service)
-- Aside: changed from AI Governance to **Business Process Automation** (`/platform`). The page argues for buying custom agents.
+- Aside: changed from AI Governance to **Business Process Automation** (`/business-process-automation`). The page argues for buying custom agents.
 
 **`insights/banking-ai-customer-service`**
 - Meta (155): "Indian banks are moving customer service to WhatsApp. See how AI agents answer routine queries, escalate sensitive ones and keep the oversight RBI expects."
 - Links:
   - `/insights/human-in-the-loop` "appropriate human oversight"
   - `/learn/ai-in-banking` "AI in banking"
-  - `/platform` "deploying AI customer service"
+  - `/business-process-automation` "deploying AI customer service"
   - `/who-we-help/operations-heavy` "expanding service capacity without proportional cost increases"
-- Related: `/learn/ai-in-banking`, `/compare/ai-agents-vs-copilot-financial-services`, `/insights/nbfc-kyc-automation`, `/platform`
+- Related: `/learn/ai-in-banking`, `/compare/ai-agents-vs-copilot-financial-services`, `/insights/nbfc-kyc-automation`, `/business-process-automation`
 - Aside: BPA (unchanged)
 
 **`insights/choosing-first-ai-agent`**
@@ -66,7 +66,7 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
 - Links:
   - `/insights/human-in-the-loop` "Human in the loop"
   - `/who-we-help/operations-heavy` "KYC and document collection agents"
-  - `/platform` "how Upcore approaches first deployments"
+  - `/business-process-automation` "how Upcore approaches first deployments"
   - `/fractional-ai-officer` "best AI strategy for an organization"
 - Related: `/insights/roi-business-case-ai-agents`, `/insights/human-in-the-loop`, `/learn/enterprise-ai-strategy`, `/fractional-ai-officer`
 - Aside: BPA (unchanged)
@@ -76,35 +76,35 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
 - Links:
   - `/who-we-help/ecommerce-retail` "ecommerce platforms"
   - `/insights/logistics-wismo-ai-agents` "order updates, tracking information"
-  - `/platform` "An AI recovery agent"
-- Related: `/insights/logistics-wismo-ai-agents`, `/who-we-help/ecommerce-retail`, `/insights/edtech-enrollment-ai`, `/platform`
+  - `/business-process-automation` "An AI recovery agent"
+- Related: `/insights/logistics-wismo-ai-agents`, `/who-we-help/ecommerce-retail`, `/insights/edtech-enrollment-ai`, `/business-process-automation`
 - Aside: BPA
 
 **`insights/edtech-enrollment-ai`**
 - Meta (150): "EdTech platforms lose qualified leads to slow, generic follow-up. An AI enrollment agent replies in seconds, personalizes and hands off to counselors."
 - Links:
   - `/who-we-help/operations-heavy` "speed of first response"
-  - `/platform` "An AI enrollment agent"
+  - `/business-process-automation` "An AI enrollment agent"
   - `/insights/human-in-the-loop` "hands off to human counselors"
-- Related: `/insights/real-estate-lead-conversion`, `/insights/ecommerce-cart-recovery-whatsapp`, `/who-we-help/operations-heavy`, `/platform`
+- Related: `/insights/real-estate-lead-conversion`, `/insights/ecommerce-cart-recovery-whatsapp`, `/who-we-help/operations-heavy`, `/business-process-automation`
 - Aside: BPA
 
 **`insights/government-ai-citizen-services`**
 - Meta (154): "How AI agents on WhatsApp help government bodies answer citizen queries in local languages, track grievances and escalate to officers with an audit trail."
 - Links:
-  - `/platform` "An AI agent on that same channel"
+  - `/business-process-automation` "An AI agent on that same channel"
   - `/who-we-help/operations-heavy` "provides an immediate update"
   - `/insights/human-in-the-loop` "Escalation to a human officer"
-- Related: `/insights/banking-ai-customer-service`, `/insights/human-in-the-loop`, `/who-we-help/operations-heavy`, `/platform`
+- Related: `/insights/banking-ai-customer-service`, `/insights/human-in-the-loop`, `/who-we-help/operations-heavy`, `/business-process-automation`
 - Aside: BPA
 
 **`insights/healthcare-patient-no-show-ai`**
 - Meta (152): "Patient no-shows cost clinics more than an empty slot. An AI appointment agent goes beyond reminders: it confirms, reschedules and fills canceled slots."
 - Links:
-  - `/platform` "An AI appointment agent"
+  - `/business-process-automation` "An AI appointment agent"
   - `/learn/ai-data-governance` "data privacy"
   - `/who-we-help/operations-heavy` "appointment scheduling, reminders, and follow-up"
-- Related: `/learn/hipaa-compliant-ai`, `/who-we-help/operations-heavy`, `/insights/logistics-wismo-ai-agents`, `/platform`
+- Related: `/learn/hipaa-compliant-ai`, `/who-we-help/operations-heavy`, `/insights/logistics-wismo-ai-agents`, `/business-process-automation`
 - Aside: BPA
 
 **`insights/human-in-the-loop`**
@@ -113,44 +113,44 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
 - Links:
   - `/insights/manufacturing-ai-quality-control` "an AI quality control system"
   - `/ai-native-engineering` "The QA engineer approved the release"
-  - `/platform` "Upcore's approach to human-in-the-loop implementation"
-- Related: `/insights/choosing-first-ai-agent`, `/insights/manufacturing-ai-quality-control`, `/learn/how-ai-agents-work`, `/platform`
+  - `/business-process-automation` "Upcore's approach to human-in-the-loop implementation"
+- Related: `/insights/choosing-first-ai-agent`, `/insights/manufacturing-ai-quality-control`, `/learn/how-ai-agents-work`, `/business-process-automation`
 - Aside: BPA
 
 **`insights/legal-ai-contract-review`**
 - Meta (155): "First-pass contract review is pattern-based work. See how AI contract review flags non-standard clauses and risks, so lawyers spend their time on judgment."
 - Links:
-  - `/platform` "An AI contract review agent"
+  - `/business-process-automation` "An AI contract review agent"
   - `/insights/human-in-the-loop` "escalation to a partner"
   - `/who-we-help/professional-services` "Law firms that adopt AI"
-- Related: `/who-we-help/professional-services`, `/insights/human-in-the-loop`, `/insights/roi-business-case-ai-agents`, `/platform`
+- Related: `/who-we-help/professional-services`, `/insights/human-in-the-loop`, `/insights/roi-business-case-ai-agents`, `/business-process-automation`
 - Aside: BPA
 
 **`insights/logistics-wismo-ai-agents`**
 - Meta (154): "WISMO queries flood logistics support. See how AI agents send proactive WhatsApp tracking updates, so customers know where their order is before they ask."
 - Links:
-  - `/platform` "A full AI communication layer"
+  - `/business-process-automation` "A full AI communication layer"
   - `/who-we-help/ecommerce-retail` "direct-to-consumer e-commerce deliveries"
   - `/who-we-help/operations-heavy` "The operations team can focus on exceptions"
-- Related: `/insights/ecommerce-cart-recovery-whatsapp`, `/who-we-help/ecommerce-retail`, `/who-we-help/operations-heavy`, `/platform`
+- Related: `/insights/ecommerce-cart-recovery-whatsapp`, `/who-we-help/ecommerce-retail`, `/who-we-help/operations-heavy`, `/business-process-automation`
 - Aside: BPA
 
 **`insights/manufacturing-ai-quality-control`**
 - Meta (150): "Manufacturing defects surface in the field months after shipment. See how an AI quality control agent spots patterns across shifts and lines in hours."
 - Links:
   - `/who-we-help/operations-heavy` "A manufacturing operations team"
-  - `/platform` "An AI quality control agent"
+  - `/business-process-automation` "An AI quality control agent"
   - `/insights/human-in-the-loop` "human-in-the-loop approval gate"
-- Related: `/insights/human-in-the-loop`, `/who-we-help/operations-heavy`, `/insights/choosing-first-ai-agent`, `/platform`
+- Related: `/insights/human-in-the-loop`, `/who-we-help/operations-heavy`, `/insights/choosing-first-ai-agent`, `/business-process-automation`
 - Aside: BPA
 
 **`insights/marketing-ai-execution-vs-strategy`**
 - Meta (153): "Marketers lose most of their week to reporting, follow-up and briefs. See how AI agents take over marketing execution so your team can focus on strategy."
 - Links:
-  - `/platform` "Campaign Report Agent"
+  - `/business-process-automation` "Campaign Report Agent"
   - `/results` "Content Brief Agent" (the real briefing-agent case)
   - `/insights/roi-business-case-ai-agents` "Time saved per week per team member"
-- Related: `/insights/roi-business-case-ai-agents`, `/insights/choosing-first-ai-agent`, `/platform`
+- Related: `/insights/roi-business-case-ai-agents`, `/insights/choosing-first-ai-agent`, `/business-process-automation`
 - No segment link: marketing-agencies redirects to professional-services, which doesn't fit in-house marketing teams.
 - Aside: BPA
 
@@ -159,8 +159,8 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
 - Links:
   - `/insights/human-in-the-loop` "decision-making steps that require human judgment"
   - `/who-we-help/operations-heavy` "Document collection"
-  - `/platform` "an AI orchestration agent"
-- Related: `/learn/ai-in-banking`, `/insights/banking-ai-customer-service`, `/insights/human-in-the-loop`, `/platform`
+  - `/business-process-automation` "an AI orchestration agent"
+- Related: `/learn/ai-in-banking`, `/insights/banking-ai-customer-service`, `/insights/human-in-the-loop`, `/business-process-automation`
 - Aside: BPA
 
 **`insights/real-estate-lead-conversion`**
@@ -168,8 +168,8 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
 - Links:
   - `/who-we-help/operations-heavy` "A mid-sized residential builder"
   - `/insights/edtech-enrollment-ai` "first meaningful outreach"
-  - `/platform` "An AI agent that processes the inquiry"
-- Related: `/insights/edtech-enrollment-ai`, `/who-we-help/operations-heavy`, `/insights/roi-business-case-ai-agents`, `/platform`
+  - `/business-process-automation` "An AI agent that processes the inquiry"
+- Related: `/insights/edtech-enrollment-ai`, `/who-we-help/operations-heavy`, `/insights/roi-business-case-ai-agents`, `/business-process-automation`
 - Aside: BPA
 
 **`insights/roi-business-case-ai-agents`**
@@ -178,7 +178,7 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
   - `/fractional-ai-officer` "no owner of the outcome"
   - `/insights/nbfc-kyc-automation` "NBFC KYC follow-up"
   - `/insights/real-estate-lead-conversion` "Lead Qualification Agent"
-  - `/platform` "Deadline Tracker Agent"
+  - `/business-process-automation` "Deadline Tracker Agent"
 - Related: `/insights/choosing-first-ai-agent`, `/learn/enterprise-ai-strategy`, `/insights/nbfc-kyc-automation`, `/fractional-ai-officer`
 - Aside: Fractional AI Officer (unchanged)
 
@@ -186,30 +186,30 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
 - Meta (155): "SaaS churn decisions are made 30 to 60 days before the cancellation email. See how an AI health scoring agent spots the warning signs and alerts your CSMs."
 - Links:
   - `/who-we-help/tech-software` "SaaS company"
-  - `/platform` "An AI health scoring agent"
+  - `/business-process-automation` "An AI health scoring agent"
   - `/insights/human-in-the-loop` "the handover"
-- Related: `/who-we-help/tech-software`, `/insights/human-in-the-loop`, `/insights/roi-business-case-ai-agents`, `/platform`
+- Related: `/who-we-help/tech-software`, `/insights/human-in-the-loop`, `/insights/roi-business-case-ai-agents`, `/business-process-automation`
 - Aside: BPA
 - The tech-software link is a weak topical match (that page is about engineering delivery). I kept it because the audit asked for it.
 
 **`learn/ai-agent-memory`**
 - Meta (152): "How AI agent memory works: episodic, semantic, procedural and working memory, how each is built, and the governance controls regulated enterprises need."
 - Links:
-  - `/platform` "custom agents"
+  - `/business-process-automation` "custom agents"
   - `/ai-engineering-governance` "data governance controls"
-- Related: `/learn/how-ai-agents-work`, `/learn/ai-agent-vs-llm`, `/learn/ai-agent-skills`, `/platform`
+- Related: `/learn/how-ai-agents-work`, `/learn/ai-agent-vs-llm`, `/learn/ai-agent-skills`, `/business-process-automation`
 - Aside: BPA
 
-**`learn/ai-agent-skills`**
+**`learn/ai-agent-skills`** (merged into `/learn/how-ai-agents-work` and redirected there on 2026-12-04, backlog R12)
 - Meta (149): "AI agent skills: tool use, API calls, memory retrieval and form filling, each mapped to an enterprise use case, plus how skills are built and tested."
-- Link: `/platform` "how Upcore implements skills"
-- Related: `/learn/how-ai-agents-work`, `/learn/ai-agent-memory`, `/learn/ai-agent-vs-llm`, `/platform` (the duplicate `/platform` entry is removed)
+- Link: `/business-process-automation` "how Upcore implements skills"
+- Related: `/learn/how-ai-agents-work`, `/learn/ai-agent-memory`, `/learn/ai-agent-vs-llm`, `/business-process-automation` (the duplicate `/business-process-automation` entry is removed)
 - Aside: BPA
 
 **`learn/ai-agent-vs-llm`**
 - Meta (151): "AI agent vs LLM: an LLM is a stateless reasoning engine; an agent adds memory, tools, goals and orchestration to take action. Learn when you need each."
-- Link: `/platform` "embedded in a system architecture"
-- Related: `/learn/how-ai-agents-work`, `/learn/ai-agent-memory`, `/learn/ai-agent-skills`, `/platform`
+- Link: `/business-process-automation` "embedded in a system architecture"
+- Related: `/learn/how-ai-agents-work`, `/learn/ai-agent-memory`, `/learn/ai-agent-skills`, `/business-process-automation`
 - Aside: BPA
 
 **`learn/ai-data-governance`**
@@ -221,17 +221,17 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
 **`learn/ai-in-banking`**
 - Meta (155): "AI in banking: front, middle and back office use cases, the compliance limits of generic AI tools, and the architecture that keeps regulated data in-house."
 - Links:
-  - `/platform` "Purpose-built AI agents"
+  - `/business-process-automation` "Purpose-built AI agents"
   - `/insights/banking-ai-customer-service` "24/7 resolution of balance inquiries"
-- Related: `/compare/ai-agents-vs-copilot-financial-services`, `/insights/banking-ai-customer-service`, `/insights/nbfc-kyc-automation`, `/platform`
+- Related: `/compare/ai-agents-vs-copilot-financial-services`, `/insights/banking-ai-customer-service`, `/insights/nbfc-kyc-automation`, `/business-process-automation`
 - Aside: BPA
 
-**`learn/ai-workforce-platform`**
+**`learn/ai-workforce-platform`** (rewritten 2026-12-04 as "AI Agents for Business Operations: A Buyer's Guide", backlog R08; the notes below describe the old page)
 - Meta (154): "What an AI workforce platform is: a coordinated team of specialized agents, how it compares with point tools, how it is built and who should evaluate one."
 - Links:
-  - `/platform` "Upcore's platform deployment methodology"
+  - `/business-process-automation` "Upcore's platform deployment methodology"
   - `/who-we-help/operations-heavy` "Your workflows generate more volume than your human teams can handle"
-- Related: `/learn/how-ai-agents-work`, `/learn/top-ai-agent-platforms`, `/insights/choosing-first-ai-agent`, `/platform`
+- Related: `/learn/how-ai-agents-work`, `/learn/top-ai-agent-platforms`, `/insights/choosing-first-ai-agent`, `/business-process-automation`
 - Aside: BPA
 
 **`learn/enterprise-ai-strategy`**
@@ -255,15 +255,15 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
 - Links:
   - `/forward-deployed-engineer` "an integration and systems engineering project"
   - `/insights/human-in-the-loop` "human-in-the-loop policies"
-- Related: `/learn/ai-agent-vs-llm`, `/learn/ai-agent-memory`, `/learn/ai-agent-skills`, `/platform`
+- Related: `/learn/ai-agent-vs-llm`, `/learn/ai-agent-memory`, `/learn/ai-agent-skills`, `/business-process-automation`
 - Aside: BPA
 
 **`learn/top-ai-agent-platforms`**
 - Meta (154): "AI agent platforms compared: AutoGen, LangChain, Vertex AI Agents and Copilot Studio. Where each fits, where each falls short and how to choose your path."
 - Links:
   - `/forward-deployed-engineer` "the quality of the implementation team matters more than the quality of the framework"
-  - `/platform` "a working agent that runs your business"
-- Related: `/learn/how-ai-agents-work`, `/learn/ai-workforce-platform`, `/learn/ai-agent-skills`, `/platform`
+  - `/business-process-automation` "a working agent that runs your business"
+- Related: `/learn/how-ai-agents-work`, `/learn/ai-workforce-platform`, `/learn/ai-agent-skills`, `/business-process-automation`
 - Aside: changed from BPA to **Fractional FDE** (`/forward-deployed-engineer`), per strategy R2.
 
 ### Left alone on purpose
@@ -289,10 +289,10 @@ I did not commit or build anything, and did not touch `privacy.json` or `terms.j
 - **`learn__enterprise-ai-strategy`**
   - "85% Of AI projects never reach production": often misattributed (R10).
   - "18 mo average time to first meaningful AI ROI" and "3x more likely to scale": unsourced.
-- **`learn__ai-workforce-platform`**
+- **`learn__ai-workforce-platform`** (fixed 2026-12-04 by the R08 rewrite: the figures and the pricing below are gone)
   - "6–8" tools and "40% average utilisation", while the body says "below 50%": unsourced and inconsistent.
   - Body pricing "$80,000 to $300,000 for initial deployment … maintenance 15–25%" and "$100,000 deployment pays back in 6–8 months": unpublished Upcore pricing. This conflicts with the guardrail (only the FAO price is published) and with the segment pages ("We don't publish a price list").
-- **`learn__ai-agent-skills`** "100% Of enterprise workflows require at least 3 agent skills" and **`learn__ai-agent-memory`** "100% Of context-dependent decisions require memory": unsourced or circular.
+- **`learn__ai-agent-skills`** (page merged 2026-12-04; the figure was not carried over) "100% Of enterprise workflows require at least 3 agent skills" and **`learn__ai-agent-memory`** "100% Of context-dependent decisions require memory": unsourced or circular.
 - **"30 days" stats** in skills, data-governance and ai-in-banking ("Upcore deployment time"): the site's wording is "first agent live within 30 days of design sign-off". Align the qualifier.
 
 **Compare page (`compare__ai-agents-vs-copilot-financial-services`)**

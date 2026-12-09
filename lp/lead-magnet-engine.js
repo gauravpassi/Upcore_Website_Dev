@@ -39,6 +39,17 @@
       var v = params.get(k);
       if (v) utm[k] = v;
     });
+    // Links from the rest of the site carry no UTM tags (2026-12-04: tags on internal links restart the GA4
+    // session). A visit that arrives from another page of the site is still credited in the lead: source
+    // "website", medium "internal", campaign = the path of the page the visitor came from.
+    if (!utm.utm_source && !utm.gclid && document.referrer) {
+      try {
+        var ref = new URL(document.referrer);
+        if (ref.host === window.location.host && ref.pathname !== window.location.pathname) {
+          utm.utm_source = 'website'; utm.utm_medium = 'internal'; utm.utm_campaign = ref.pathname;
+        }
+      } catch (e) {}
+    }
     return utm;
   }
 

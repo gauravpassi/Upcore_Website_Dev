@@ -99,28 +99,33 @@
       "permanent": true
     },
     {
+      "source": "/platform",
+      "destination": "/business-process-automation",
+      "permanent": true
+    },
+    {
       "source": "/agent-builder",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {
       "source": "/platform/ai-agent-builder",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {
       "source": "/solutions/build-ai-agent-no-code",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {
       "source": "/platform/custom-ai-agents",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {
       "source": "/platform/30-day-deployment",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {
@@ -156,6 +161,11 @@
     {
       "source": "/compare/ai-workforce-vs-ai-tools",
       "destination": "/ai-engineering-governance",
+      "permanent": true
+    },
+    {
+      "source": "/learn/ai-agent-skills",
+      "destination": "/learn/how-ai-agents-work",
       "permanent": true
     },
     {
@@ -485,12 +495,12 @@
     },
     {
       "source": "/insights/robotic-process-automation-in-finance",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {
       "source": "/insights/robotic-process-automation-rpa-in-healthcare",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {
@@ -500,7 +510,7 @@
     },
     {
       "source": "/insights/rpa-in-real-estate",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {
@@ -525,7 +535,7 @@
     },
     {
       "source": "/insights/top-robotic-process-automation-rpa-trends",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {
@@ -565,12 +575,12 @@
     },
     {
       "source": "/services/chatbot-development",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {
       "source": "/services/crm-implementation-and-development",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {
@@ -610,7 +620,7 @@
     },
     {
       "source": "/services/robotic-process-automation-solutions",
-      "destination": "/platform",
+      "destination": "/business-process-automation",
       "permanent": true
     },
     {

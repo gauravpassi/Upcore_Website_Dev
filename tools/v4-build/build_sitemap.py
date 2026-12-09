@@ -17,7 +17,7 @@ OUT = os.path.join(C.ROOT, 'sitemap.xml')
 # Indexable pages that are not content/*.json library pages: (path, changefreq, priority). Add new pages here.
 PAGES = [
     ('/', 'weekly', '1.0'),
-    ('/ai-native-engineering', 'monthly', '0.9'), ('/ai-engineering-governance', 'weekly', '0.9'), ('/platform', 'monthly', '0.9'),
+    ('/ai-native-engineering', 'monthly', '0.9'), ('/ai-engineering-governance', 'weekly', '0.9'), ('/business-process-automation', 'monthly', '0.9'),
     ('/fractional-ai-officer', 'monthly', '0.8'), ('/forward-deployed-engineer', 'monthly', '0.8'),
     ('/who-we-help/tech-software', 'monthly', '0.8'), ('/who-we-help/ecommerce-retail', 'monthly', '0.8'),
     ('/who-we-help/operations-heavy', 'monthly', '0.8'), ('/who-we-help/professional-services', 'monthly', '0.8'),

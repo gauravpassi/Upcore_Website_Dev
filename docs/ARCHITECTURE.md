@@ -17,7 +17,7 @@ This stack is intentional. **Do not introduce React/Vue/Svelte, a bundler, Tailw
 /ai-native-engineering   → ai-native-engineering.html  (V4.1 flagship, generated)
 /who-we-help/<segment>   → who-we-help/{tech-software,ecommerce-retail,operations-heavy,professional-services}.html  (V4.1, generated)
 /about                   → about.html
-/platform                → platform.html
+/business-process-automation                → platform.html
 /contact                 → contact.html
 /assessment              → assessment.html  (Discovery Call form, FormSubmit)
 /build-your-demo         → build-your-demo.html  (calls /api/build-demo)

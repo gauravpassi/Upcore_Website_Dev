@@ -26,7 +26,7 @@
    "Agents for collections, document chasing, lead response and status updates, with people approving what matters."
   ],
   [
-   "/platform",
+   "/business-process-automation",
    "Service",
    "Business Process Automation",
    "AI agents that chase documents and payments, answer status questions and update your systems, with people approving what matters."
@@ -47,7 +47,7 @@
   [
    "whatsapp-as-governance-infrastructure",
    "WhatsApp as Governance Infrastructure",
-   "<p>WhatsApp reached 500 million users in India by 2023. Most of those users have never visited a government website. The Government of India recognized this during COVID-19 when it deployed a WhatsApp chatbot to distribute vaccine and pandemic information. Within weeks, the chatbot reached 5 crore users. No marketing budget. No portal to build. The infrastructure already existed.</p>\n\n      <p>The channel itself carries inherent trust. When a government body sends a WhatsApp message, citizens know it's from the government. The interface is familiar to everyone who has WhatsApp, no special training needed. The interaction is asynchronous, so a citizen can message at midnight and get a response in the morning without waiting in a phone queue.</p>\n\n      <p>More importantly, WhatsApp is the communication channel where citizens already contact government offices. Government employees post their numbers on scheme websites. Citizens WhatsApp them questions. The infrastructure is just disorganized, it's individual officers responding to individual messages instead of an organized system. <a href=\"/platform\">An AI agent on that same channel</a> is just adding organization and availability to an interaction pattern that already exists.</p>\n\n      <div class=\"ar-call\">\n        <p class=\"ar-call-k\">Key takeaway</p>\n        <p>Government AI isn't about replacing officials. It's about making officials accessible. When a farmer in rural Maharashtra can get scheme eligibility information at 11pm in Marathi without calling anyone, that's not automation, that's equitable access.</p>\n      </div>"
+   "<p>WhatsApp reached 500 million users in India by 2023. Most of those users have never visited a government website. The Government of India recognized this during COVID-19 when it deployed a WhatsApp chatbot to distribute vaccine and pandemic information. Within weeks, the chatbot reached 5 crore users. No marketing budget. No portal to build. The infrastructure already existed.</p>\n\n      <p>The channel itself carries inherent trust. When a government body sends a WhatsApp message, citizens know it's from the government. The interface is familiar to everyone who has WhatsApp, no special training needed. The interaction is asynchronous, so a citizen can message at midnight and get a response in the morning without waiting in a phone queue.</p>\n\n      <p>More importantly, WhatsApp is the communication channel where citizens already contact government offices. Government employees post their numbers on scheme websites. Citizens WhatsApp them questions. The infrastructure is just disorganized, it's individual officers responding to individual messages instead of an organized system. <a href=\"/business-process-automation\">An AI agent on that same channel</a> is just adding organization and availability to an interaction pattern that already exists.</p>\n\n      <div class=\"ar-call\">\n        <p class=\"ar-call-k\">Key takeaway</p>\n        <p>Government AI isn't about replacing officials. It's about making officials accessible. When a farmer in rural Maharashtra can get scheme eligibility information at 11pm in Marathi without calling anyone, that's not automation, that's equitable access.</p>\n      </div>"
   ],
   [
    "three-use-cases-that-work-right-now",
@@ -68,11 +68,12 @@
  "lead": "",
  "eyebrow": "Government",
  "date_label": "",
+ "author": "saswata-sengupta",
  "kind": "playbook",
- "h1": "Jan Seva at Scale: How AI Agents Are Helping Government Bodies Serve Crores of Citizens",
+ "h1": "Jan Seva at Scale: How AI Agents Are Helping Government Bodies in India Serve Crores of Citizens",
  "aside": [
   "Business Process Automation",
-  "/platform"
+  "/business-process-automation"
  ],
  "updated": ""
 }

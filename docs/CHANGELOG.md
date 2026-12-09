@@ -12,6 +12,33 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-04 – AI-Native Engineering run sheet and hero, owner answers, homepage, /business-process-automation, social cards
+**Type:** feature | content | decision
+**Files:** `tools/v4-build/build_aine.py`, `css/upcore-kit.css`, `js/upcore-kit.js`, `build_home.py`, `build_security.py`, `build_contact.py`, `build_fao.py`, `build_compare.py`, `build_library.py`, `chrome.py`, `v4parts.py`, `calm.py`, `build_og.mjs`, `css/upcore-v5.css`, `api/chat.js`, `chat-widget.js`, `ai-operations.html`, `lp/lead-magnet-engine.js`, `lp/*.html`, `vercel.json`, `docs/REVIEW-2026-12.md`
+- /ai-native-engineering "A person at every risky step" rebuilt from scratch (the owner called the pinned sideways scene terrible): a run sheet on paper, rows by SDLC phase on an AI lane or a People lane, a scroll-drawn line that steps to People at each gate and stamps it; never pinned. Hero: the four glass panes are labelled as gates 04/08/09/10 and stamped "approved" in turn, and a spec strip (where it runs, who decides, what you keep, certified) closes the first screen. Reveals that a jump scrolls past now appear at once.
+- Owner answers (see `docs/REVIEW-2026-12.md`): builds run in the client's environment on the client's own AI accounts, nothing copied to Upcore machines; the client pays model usage; other stacks get a rule set during pilot setup; replies within 24 hours; quiz pages say 53+ teams; UAE and New Zealand in `areaServed` and the client lists; the two AI consulting testimonials on /fractional-ai-officer (plus a link to the FDE page). Ari's prompt and the chat fallback match. `CHAT_V` 25.
+- /ai-operations polished: no struck-through $97, no unsourced "30–60%" stat, next steps open the booking modal or /build-your-demo instead of a `hello@` mailto, Razorpay's checkout.js loads on intent to pay (best practices 79 to 100).
+- Internal links to the quiz pages carry no UTM tags (they restarted GA4 sessions); `lp/lead-magnet-engine.js` (v21) credits a visit from another page of the site as source `website`, medium `internal`, campaign = the referring path, so the CRM lead source keeps working.
+- Homepage: independent research under the pains, engineering-led results, "your code stays in your environment", FAQs on stacks, model costs and handover, leadership line in the final CTA.
+- `/platform` is now `/business-process-automation` (301 from the old URL; the old redirects point at the new one directly). Every source link was rewritten; history entries here still say `/platform`.
+- Social cards: `tools/v4-build/build_og.mjs` renders a 1200×630 card per indexed page into `images/og/pages/`; `chrome.og_card()` uses it when present. Run it after adding a page, then rebuild.
+- Bylines on the two Python comparisons; legal pages' `dateModified` follows their "Last updated" line; the hub's topic CSS moved into `upcore-v5.css`.
+
+## 2026-12-04 – Library pass: author on /about, agent guides merged and rewritten, insights hub by topic
+**Type:** content
+**Files:** `tools/v4-build/authors.py`, `article.py`, `build_about.py`, `build_guide.py`, `build_insights.py`, `reading.py`, `segment_copy.py`, `content/*.json`, `vercel.json`, `tools/content/backlog.json`, `sitemap.xml`
+- Author: Saswata Sengupta (Product Manager, Enterprise AI) has a section on /about (`#saswata-sengupta`, bio and profiles from `authors.py`); every byline and the Person JSON-LD `url` point there, `sameAs` lists LinkedIn and saswatasg.com, and every library article plus the pillar now carries the byline.
+- /about: clients in the UAE and New Zealand added to the map, list and aria-label ("eight countries"); their routes highlight on hover like the others (`ae`/`nz` rules in `upcore-v5.css`, keys in `HL_CSS`).
+- R12: `/learn/ai-agent-skills` merged into `/learn/how-ai-agents-work` (capability tables, how capabilities are added and tested), JSON and HTML deleted, 301 in `vercel.json`, related links repointed; the prune review of three insights pages split out as R13 (blocked on Search Console data).
+- R08: `/learn/ai-workforce-platform` rewritten in place as "AI Agents for Business Operations: A Buyer's Guide" (use-case map, L0–L4, buy/build/partner, buyer's checklist); old unpublished pricing and unsourced figures removed.
+- R01 first pass: the pillar shows byline, Published (Oct 7) and Updated (Dec 4) dates and cites DORA 2024 (7.2% stability drop per 25% AI adoption, a correlation) beside Veracode; expansion still queued.
+- Agent articles no longer send readers to `/assessment`: CTAs open the discovery-call modal (`#book-governance`) or link `/platform`.
+- India: h1s of the cart-recovery, citizen-services, NBFC, real-estate and AI-in-banking articles say India like their titles; the legal article keeps the general framework first and India last (an unsupported "Upcore's legal AI" claim softened); 47 British spellings fixed across older articles.
+- Read time: one calculation, `article.read_minutes` (body words / 230, minimum 3), used by the article pages and by /insights, which now reads each page's article column, so the numbers always match.
+- /insights: the full list is grouped into five topics (AI-native engineering, governance and security, strategy and the business case, agents and automation, by industry) with h3 headings, `#anchor` jump links and counts; type chips and search still filter every row and empty topics hide. Two small rules are inline (`HUB_CSS`) until they move into `upcore-v5.css`.
+- Segments: ecommerce, operations-heavy and professional-services link `/platform` in context; tech-software links `/ai-engineering-governance` (placeholders `__BPA__`/`__GOV__` in `segment_copy.py` follow `chrome.URL`).
+- Terms: the "In particular" list now describes the service model, indicative prices and anonymized, reported client results (owner-approved wording); last updated 4 December 2026.
+
 ## 2026-12-04 — AI-Native Engineering: clean hero (option B) and a smooth 11-step scene (option 1)
 **Type:** design
 **Files:** `tools/v4-build/build_aine.py`, `js/upcore-kit.js`, `css/upcore-kit.css`, `css/upcore-v5.css`, `api/chat.js`, `api/_lib/guard.js`, V 31

@@ -57,7 +57,7 @@
   [
    "the-48-hour-proof-of-concept",
    "Start with a narrow proof of concept",
-   "<p>Once you've picked the right first workflow, don't build the complete system immediately. Start narrow. Build for one channel, one use case, measure for two weeks, and then expand based on what works. The ₹5L mistake happens when organizations build big infrastructure before proving the value exists.</p>\n\n      <p>Here's <a href=\"/platform\">how Upcore approaches first deployments</a>: Week 1, configure the agent for the specific workflow. Weeks 2–3, pilot with 10% of the volume. Measure accuracy, time to resolution, escalation rate, user satisfaction. Week 4, decide whether to expand or pivot. This is a one-week setup followed by two weeks of validation, not a six-month implementation followed by six months of debugging.</p>\n\n      <p>The first deployment doesn't have to be perfect. It has to prove the concept. Once the concept is proven with real data on real workflows, then you invest in scaling it. Once you have one successful deployment under your belt, the second one is much easier. You have proof that AI works in your organization. You have a playbook. You have advocates who've seen it work. Skeptics become believers. The next project moves faster because you're not fighting organizational resistance, you're riding organizational momentum.</p>"
+   "<p>Once you've picked the right first workflow, don't build the complete system immediately. Start narrow. Build for one channel, one use case, measure for two weeks, and then expand based on what works. The ₹5L mistake happens when organizations build big infrastructure before proving the value exists.</p>\n\n      <p>Here's <a href=\"/business-process-automation\">how Upcore approaches first deployments</a>: Week 1, configure the agent for the specific workflow. Weeks 2–3, pilot with 10% of the volume. Measure accuracy, time to resolution, escalation rate, user satisfaction. Week 4, decide whether to expand or pivot. This is a one-week setup followed by two weeks of validation, not a six-month implementation followed by six months of debugging.</p>\n\n      <p>The first deployment doesn't have to be perfect. It has to prove the concept. Once the concept is proven with real data on real workflows, then you invest in scaling it. Once you have one successful deployment under your belt, the second one is much easier. You have proof that AI works in your organization. You have a playbook. You have advocates who've seen it work. Skeptics become believers. The next project moves faster because you're not fighting organizational resistance, you're riding organizational momentum.</p>"
   ],
   [
    "building-a-flywheel",
@@ -68,11 +68,12 @@
  "lead": "",
  "eyebrow": "Platform",
  "date_label": "",
+ "author": "saswata-sengupta",
  "kind": "framework",
  "h1": "How to choose <span class=\"hl\">your first AI agent</span>",
  "aside": [
   "Business Process Automation",
-  "/platform"
+  "/business-process-automation"
  ],
  "updated": ""
 }

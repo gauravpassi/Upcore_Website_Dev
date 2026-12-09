@@ -1,4 +1,4 @@
-"""/platform: Business Process Automation (2026-10-07, calm rebuild; replaces the old Studio/Forge/
+"""/business-process-automation: Business Process Automation (2026-10-07, calm rebuild; replaces the old Studio/Forge/
 Workforce services overview). For COOs and operations leaders: live work-queue view (hero) ->
 what we automate, by function -> the Autonomy Ladder -> results -> how engagements work ->
 controls -> who we help -> FAQ -> further reading -> CTA. Workflows, results and FAQs reuse segment_copy.py.
@@ -127,6 +127,6 @@ page = '\n'.join([hero, work, ladder, results, engage, controls, who, faq, K.fur
 ld = C.graph('bpa', [{'@type': 'Service', 'name': 'Business Process Automation', 'serviceType': 'AI agents for business process automation', 'url': C.SITE + C.FINAL_URL['bpa'], 'provider': {'@id': C.ORG_ID},
                       'description': 'AI agents that run repetitive support, operations, finance, sales and compliance work inside existing systems, with human approval thresholds and a full audit trail.', 'areaServed': C.AREA},
                      K.faq_ld(FAQ)], crumb='Business Process Automation')
-print('bpa', C.write('platform.html', 'bpa', 'Business Process Automation with AI Agents | Upcore',
+print('bpa', C.write('business-process-automation.html', 'bpa', 'Business Process Automation with AI Agents | Upcore',
       'AI agents that chase documents and payments, answer status questions and keep records current in your systems, with people approving what matters.',
       page, active='bpa', ld=ld, group='solution', spine=False, main_cls='is-calm', annc_kind=C.ANNC_OPS))

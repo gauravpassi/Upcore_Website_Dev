@@ -56,7 +56,7 @@ NEW_NAV_HTML = """<nav>
   <div class="nav-logo"><a href="/"><img src="/upcore-logo.png" alt="Upcore Technologies"/></a></div>
   <ul class="nav-links">
     <li><a href="/ai-engineering-governance">AI Governance</a></li>
-    <li><a href="/platform">Products</a></li>
+    <li><a href="/business-process-automation">Products</a></li>
     <li><a href="/industries">Industries</a></li>
     <li><a href="/insights">Resources</a></li>
     <li><a href="/about">About</a></li>
@@ -68,7 +68,7 @@ NEW_NAV_HTML = """<nav>
 # Map path prefixes → which nav link should get class="active"
 ACTIVE_MAP = [
     ('/ai-engineering-governance', 'AI Governance'),
-    ('/platform',                  'Products'),
+    ('/business-process-automation',                  'Products'),
     ('/industries',                'Industries'),
     ('/insights',                  'Resources'),
     ('/about',                     'About'),

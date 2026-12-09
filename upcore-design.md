@@ -254,7 +254,7 @@ nav {
 | URL prefix | Active link |
 |---|---|
 | `/ai-engineering-governance` | AI Governance |
-| `/platform` | Products |
+| `/business-process-automation` | Products |
 | `/industries` | Industries |
 | `/insights`, `/kw/`, `/learn/`, `/compare/`, `/solutions/` | Resources |
 | `/about` | About |

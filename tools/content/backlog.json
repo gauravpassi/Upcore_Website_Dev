@@ -60,7 +60,7 @@
     },
     "E": {
       "name": "Business process automation agents",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "pillar": "/learn/ai-workforce-platform"
     }
   },
@@ -190,14 +190,16 @@
       "review_every_days": 180,
       "cta": "booking",
       "refresh_actions": [
-        "Expand from a 5-minute read to a pillar of about 2,500 words",
-        "Name the author (Gaurav Passi, Claude Certified Architect) and reviewer (Shanker Dhand)",
-        "Cite DORA 2025 alongside Veracode 2025",
+        "DONE 2026-12-04: named author Saswata Sengupta (the 2026-10-28 byline decision overrides the Gaurav Passi/Shanker Dhand suggestion below), visible Published (2026-10-07) and Updated (2026-12-04) dates, Person author in the Article JSON-LD",
+        "DONE 2026-12-04: DORA cited next to Veracode 2025 (Accelerate State of DevOps Report 2024: an estimated 7.2% drop in delivery stability for every 25% rise in AI adoption, stated as a correlation, linked to dora.dev); 'DORA 2025 findings' were not added (not yet cited on the site)",
+        "DONE 2026-12-04: building blocks aligned with the kit wording (hooks on every edit, four gates opened only by the exact word \"approved\", nothing merges automatically, scans that fail closed)",
+        "Expand from a 6-minute read to a pillar of about 2,500 words",
         "Add an \"AI-native vs agentic engineering\" FAQ and shorten the AI-assisted vs AI-native section to a summary that links to N13",
         "Use \"AI-native engineering framework\" and \"operating model\" in subheads (competitor table A, no Upcore page today)",
-        "Link down to every cluster A spoke as it ships: N01, N02, N03, N08, N09, then N13, N18, N19, N26, N40, N46"
+        "Add the stage-by-stage framework table (stage, input, check, owner, evidence)",
+        "Link down to every cluster A spoke as it ships: N01, N02 (published, link still to add), N03, N08, N09, then N13, N18, N19, N26, N40, N46"
       ],
-      "notes": "Strategy R1, week 1, alongside site-wide fixes G1 (Person author plus reviewedBy) and G2 (real Published and Updated dates), which are generator changes in article.py done by a person, not by the writer. This page is Python-defined in tools/v4-build/build_guide.py, not a content JSON: the writer edits that builder, or a person first migrates it to tools/v4-build/content/learn__what-is-ai-native-engineering.json. Score 5x4=20 is an estimate; the strategy does not score refreshes."
+      "notes": "Strategy R1, week 1, alongside site-wide fixes G1 (Person author plus reviewedBy) and G2 (real Published and Updated dates), which are generator changes in article.py done by a person, not by the writer. This page is Python-defined in tools/v4-build/build_guide.py, not a content JSON: the writer edits that builder, or a person first migrates it to tools/v4-build/content/learn__what-is-ai-native-engineering.json. Score 5x4=20 is an estimate; the strategy does not score refreshes. 2026-12-04: first pass done by hand in tools/v4-build/build_guide.py (byline, dates, DORA, kit wording; see refresh_actions). Status stays queued for the expansion."
     },
     {
       "id": "N02",
@@ -351,7 +353,7 @@
       "money_page": "/forward-deployed-engineer",
       "link_to": [
         "/forward-deployed-engineer",
-        "/platform",
+        "/business-process-automation",
         "/learn/how-ai-agents-work",
         "N22",
         "N39",
@@ -552,7 +554,7 @@
       "link_to": [
         "/ai-engineering-governance",
         "/security",
-        "/platform",
+        "/business-process-automation",
         "N15",
         "N31"
       ],
@@ -615,7 +617,7 @@
       "money_page": "/forward-deployed-engineer",
       "link_to": [
         "/forward-deployed-engineer",
-        "/platform",
+        "/business-process-automation",
         "/ai-native-engineering",
         "/learn/top-ai-agent-platforms",
         "N22",
@@ -917,9 +919,9 @@
       "intent": "informational",
       "persona": "COO, CTO",
       "market": "global",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/ai-native-engineering",
         "N31",
         "N35",
@@ -941,15 +943,15 @@
       ],
       "needs_human_data": false,
       "fact_check": [
-        "L0-L4 wording on /platform",
+        "L0-L4 wording on /business-process-automation",
         "The 80/20 and 85%/95% figures: source them or remove them"
       ],
       "review_every_days": 180,
       "cta": "ai_maturity_score",
       "refresh_actions": [
         "Retarget to \"human in the loop AI agents\"",
-        "Add the L0-L4 autonomy levels from /platform (replaces a separate autonomy-levels article)",
-        "Add 4-6 FAQs and 2-4 body links, including /platform and /ai-native-engineering (\"autonomy is earned\")",
+        "Add the L0-L4 autonomy levels from /business-process-automation (replaces a separate autonomy-levels article)",
+        "Add 4-6 FAQs and 2-4 body links, including /business-process-automation and /ai-native-engineering (\"autonomy is earned\")",
         "Remove or source the 80/20 and 85%/95% figures",
         "Point related links at same-cluster pages; US spelling"
       ],
@@ -1037,9 +1039,9 @@
       "intent": "commercial",
       "persona": "COO or operations leader in lending, real estate, accounting or staffing",
       "market": "global",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/who-we-help/operations-heavy",
         "/who-we-help/professional-services",
         "/insights/nbfc-kyc-automation",
@@ -1066,7 +1068,7 @@
       "needs_human_data": false,
       "fact_check": [
         "Residential developer case figures exactly as on /results (6-10 weeks to about 3 weeks)",
-        "L0-L4 autonomy wording matches /platform",
+        "L0-L4 autonomy wording matches /business-process-automation",
         "WhatsApp Business messaging rules referenced"
       ],
       "review_every_days": 180,
@@ -1097,9 +1099,9 @@
       "intent": "commercial",
       "persona": "COO, CEO",
       "market": "global",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/assessment",
         "/results",
         "N11",
@@ -1123,7 +1125,7 @@
       "needs_human_data": false,
       "fact_check": [
         "Case facts as on /results",
-        "\"First agent live within 30 days of design sign-off\" wording on /platform"
+        "\"First agent live within 30 days of design sign-off\" wording on /business-process-automation"
       ],
       "review_every_days": 180,
       "cta": "ai_maturity_score",
@@ -1131,7 +1133,7 @@
         "Retarget to \"which process to automate first with AI\"",
         "Replace the rupee \"5 Lakh\" framing in the H1 with neutral or USD framing",
         "Add real cases from /results (no client names)",
-        "Link to /platform and /assessment in the body",
+        "Link to /business-process-automation and /assessment in the body",
         "Add 4-6 FAQs; fix related links"
       ],
       "notes": "Strategy R5, week 6. Score 3x4=12 is an estimate."
@@ -1447,7 +1449,8 @@
     {
       "id": "R08",
       "type": "refresh",
-      "status": "queued",
+      "status": "in_review",
+      "drafted": "2026-12-04",
       "queue": 23,
       "week": 8,
       "score": 12,
@@ -1467,9 +1470,9 @@
       "intent": "commercial",
       "persona": "COO, CFO, operations leaders",
       "market": "global",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/who-we-help/operations-heavy",
         "/who-we-help/professional-services",
         "/who-we-help/ecommerce-retail",
@@ -1496,19 +1499,19 @@
       ],
       "needs_human_data": false,
       "fact_check": [
-        "Offer wording on /platform (first agent live within 30 days of design sign-off; L0-L4)",
+        "Offer wording on /business-process-automation (first agent live within 30 days of design sign-off; L0-L4)",
         "Case facts on /results"
       ],
       "review_every_days": 180,
       "cta": "ai_maturity_score",
       "refresh_actions": [
         "Rewrite as the cluster E pillar and drop the retired \"AI workforce platform\" positioning",
-        "Retarget to \"AI agents for business operations\"; the money page /platform keeps \"AI agents for business process automation\"",
+        "Retarget to \"AI agents for business operations\"; the money page /business-process-automation keeps \"AI agents for business process automation\"",
         "Check Search Console first: with little traffic, move to a new slug (for example /learn/ai-agents-for-business-operations) with a 301 in vercel.json (a person does this); otherwise rewrite in place",
         "Link down to N11, N24, N37, N38 and N39 as they ship",
         "Add 4-6 FAQs, named author and dates"
       ],
-      "notes": "Strategy R8, week 8. The strategy's working title used \"AI agents for business process automation\"; the primary was changed because the competitor report shows /platform targets that phrase. A slug change would also change this item's path and the cluster E pillar path. Score 4x3=12 is an estimate."
+      "notes": "Strategy R8, week 8. The strategy's working title used \"AI agents for business process automation\"; the primary was changed because the competitor report shows /business-process-automation targets that phrase. A slug change would also change this item's path and the cluster E pillar path. Score 4x3=12 is an estimate. 2026-12-04: rewritten in place by hand (slug kept; Search Console not checked, so no slug change): \"AI Agents for Business Operations: A Buyer's Guide\" with a short answer, what agents can run today, a use-case map by function with what stays with a person, autonomy levels L0-L4 (from /business-process-automation), buy/build/partner, getting the first agent live (proof from /results without percentages), an 8-question buyer's checklist and 6 FAQs. All Upcore facts from /business-process-automation, the segment pages and /results; the old unpublished pricing and unsourced figures are gone. Byline Saswata Sengupta, ai_assisted true, updated 2026-12-04. Added to the Further reading lists of /business-process-automation and /who-we-help/operations-heavy (reading.py). Needs a person's review before production; set published after the deploy. N11, N24, N37, N38 and N39 links still to add as they ship."
     },
     {
       "id": "N18",
@@ -1648,9 +1651,9 @@
       "intent": "commercial",
       "persona": "COO or head of customer experience at retailers and logistics companies",
       "market": "global",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/who-we-help/ecommerce-retail",
         "/results",
         "N36"
@@ -1679,7 +1682,7 @@
       "refresh_actions": [
         "Add the first-hand case from /results (national food and fashion retailer, 900+ stores, South Africa: 60%+ fewer delivery-support tickets)",
         "Retarget to \"WISMO automation\" and use US terms",
-        "Link to /who-we-help/ecommerce-retail and /platform in the body",
+        "Link to /who-we-help/ecommerce-retail and /business-process-automation in the body",
         "Add 4-6 FAQs; fix related links; US spelling"
       ],
       "notes": "Strategy R9, week 9. Score 3x4=12 is an estimate."
@@ -1999,9 +2002,9 @@
       "intent": "informational/commercial",
       "persona": "CTO, CRO and operations heads at Indian banks and NBFCs",
       "market": "India",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/ai-engineering-governance",
         "/insights/nbfc-kyc-automation",
         "/insights/banking-ai-customer-service",
@@ -2064,9 +2067,9 @@
       "intent": "commercial",
       "persona": "COO or VP of operations at US multi-location dental groups and DSOs",
       "market": "US",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/who-we-help/operations-heavy",
         "/learn/hipaa-compliant-ai",
         "/insights/healthcare-patient-no-show-ai",
@@ -2161,12 +2164,13 @@
     {
       "id": "R12",
       "type": "refresh",
-      "status": "blocked",
+      "status": "in_review",
+      "drafted": "2026-12-04",
       "queue": 35,
       "week": 12,
       "score": 9,
       "cluster": "E",
-      "working_title": "Merge and Prune Decisions: ai-agent-skills into how-ai-agents-work; review three orphaned insights",
+      "working_title": "Merge /learn/ai-agent-skills into /learn/how-ai-agents-work",
       "section": "learn",
       "slug": "ai-agent-skills",
       "path": "/learn/ai-agent-skills",
@@ -2179,10 +2183,10 @@
       "intent": "informational",
       "persona": "COO, CTO",
       "market": "global",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
         "/learn/how-ai-agents-work",
-        "/platform"
+        "/business-process-automation"
       ],
       "angle": "Concentrate authority: fold overlapping tool-use content into the stronger page and prune pages that lost their hub, based on Search Console data rather than guesses.",
       "outline": [
@@ -2195,7 +2199,7 @@
         "What does a 16-month Search Console export show for /learn/ai-agent-skills, /insights/government-ai-citizen-services, /insights/edtech-enrollment-ai and /insights/marketing-ai-execution-vs-strategy?",
         "Does sales use any of these pages?"
       ],
-      "needs_human_data": true,
+      "needs_human_data": false,
       "fact_check": [
         "16-month Search Console export for the five pages",
         "Backlinks to each page"
@@ -2203,12 +2207,57 @@
       "review_every_days": 180,
       "cta": "ai_maturity_score",
       "refresh_actions": [
-        "Merge /learn/ai-agent-skills into /learn/how-ai-agents-work (overlapping tool-use content) and add a 301 in vercel.json (a person does this)",
+        "DONE 2026-12-04: merged into /learn/how-ai-agents-work (a capability table with 12 rows and examples, the use-case-to-capability table, 'How a new capability is added and tested', the tool-use FAQ); the phrase 'AI agent skills' is not targeted (search results now mean skill packages)",
+        "DONE 2026-12-04: tools/v4-build/content/learn__ai-agent-skills.json and learn/ai-agent-skills.html deleted; 301 /learn/ai-agent-skills -> /learn/how-ai-agents-work in vercel.json; related links in ai-agent-memory, ai-agent-vs-llm and top-ai-agent-platforms repointed; sitemap.xml regenerated",
+        "The keep/merge/prune review of the three orphaned insights pages moved to R13"
+      ],
+      "notes": "Strategy R12, week 12. 2026-12-04: the merge was done by hand on the owner's request (no Search Console export; the page targeted a phrase that now means skill packages). how-ai-agents-work got byline Saswata Sengupta, ai_assisted true, updated 2026-12-04, 6 FAQs (from 8). Needs a person's review before production; set published after the deploy. api/_lib/rag-index.json still mentions the old URL until build_rag.py runs."
+    },
+    {
+      "id": "R13",
+      "type": "refresh",
+      "status": "blocked",
+      "queue": 59,
+      "week": 12,
+      "score": 9,
+      "cluster": "E",
+      "working_title": "Prune decisions: three orphaned insights pages (government, edtech, marketing)",
+      "section": "learn",
+      "slug": "government-ai-citizen-services",
+      "path": "/insights/government-ai-citizen-services",
+      "content_file": "tools/v4-build/content/insights__government-ai-citizen-services.json",
+      "kind": "playbook",
+      "primary_keyword": "AI agents for citizen services",
+      "secondary_keywords": [],
+      "intent": "informational",
+      "persona": "COO, CTO",
+      "market": "global",
+      "money_page": "/business-process-automation",
+      "link_to": [
+        "/who-we-help/operations-heavy"
+      ],
+      "angle": "Split from R12 on 2026-12-04 (the ai-agent-skills merge is done). Decide keep, merge or prune for /insights/government-ai-citizen-services, /insights/edtech-enrollment-ai and /insights/marketing-ai-execution-vs-strategy from Search Console data rather than guesses.",
+      "outline": [
+        "Keep, merge or prune decision for each of the three pages"
+      ],
+      "original_asset": "Decision table: page, 16-month impressions and clicks, backlinks, assisted bookings, decision.",
+      "sme_questions": [
+        "Does sales use any of these pages?",
+        "What does a 16-month Search Console export show for /insights/government-ai-citizen-services, /insights/edtech-enrollment-ai and /insights/marketing-ai-execution-vs-strategy?"
+      ],
+      "needs_human_data": true,
+      "fact_check": [
+        "16-month Search Console export for the three pages",
+        "Backlinks to each page"
+      ],
+      "review_every_days": 180,
+      "cta": "ai_maturity_score",
+      "refresh_actions": [
         "Review /insights/government-ai-citizen-services, /insights/edtech-enrollment-ai and /insights/marketing-ai-execution-vs-strategy: their industry pages now redirect to operations-heavy, so keep them only if they get impressions; otherwise 301 to the hub or noindex",
         "Prune rule: fewer than 30 impressions a month after 6 months, no backlinks, no assisted bookings and no sales use",
         "Update sitemap.xml and related links after any merge"
       ],
-      "notes": "Strategy R12, week 12. BLOCKED: needs a 16-month Search Console export and a person's keep, merge or prune decision (site data, not client data, but the writer cannot decide it honestly). Redirects and sitemap edits are outside the writer's scope. If still blocked in week 12, the refresh slot that week stays empty. Score 3x3=9 is an estimate."
+      "notes": "Split from R12 on 2026-12-04. BLOCKED: needs a 16-month Search Console export and a person's keep, merge or prune decision. Redirects and sitemap changes are done by a person."
     },
     {
       "id": "N25",
@@ -2481,9 +2530,9 @@
       "intent": "commercial",
       "persona": "COO, CFO, CTO",
       "market": "global",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/forward-deployed-engineer",
         "/insights/roi-business-case-ai-agents",
         "N39",
@@ -2839,7 +2888,7 @@
       "market": "global",
       "money_page": "/ai-engineering-governance",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/ai-engineering-governance",
         "/security",
         "/insights/human-in-the-loop",
@@ -2865,7 +2914,7 @@
       "fact_check": [
         "IMDA agentic AI governance framework (January 2026): title and content",
         "NIST guidance referenced (AI RMF or any agent-specific profile)",
-        "L0-L4 wording on /platform"
+        "L0-L4 wording on /business-process-automation"
       ],
       "review_every_days": 180,
       "cta": "governance_score",
@@ -3008,7 +3057,7 @@
       "money_page": "/forward-deployed-engineer",
       "link_to": [
         "/forward-deployed-engineer",
-        "/platform",
+        "/business-process-automation",
         "/learn/how-ai-agents-work",
         "N23",
         "N31"
@@ -3031,7 +3080,7 @@
       "needs_human_data": false,
       "fact_check": [
         "Any eval tool named and its capabilities",
-        "L0-L4 wording on /platform"
+        "L0-L4 wording on /business-process-automation"
       ],
       "review_every_days": 180,
       "cta": "booking",
@@ -3061,9 +3110,9 @@
       "intent": "commercial",
       "persona": "COO, automation lead",
       "market": "global",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/learn/how-ai-agents-work",
         "/insights/choosing-first-ai-agent",
         "N39"
@@ -3114,9 +3163,9 @@
       "intent": "commercial",
       "persona": "CFO, controller, COO",
       "market": "global",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/who-we-help/operations-heavy",
         "/insights/human-in-the-loop",
         "N11"
@@ -3171,9 +3220,9 @@
       "intent": "commercial",
       "persona": "COO, CTO",
       "market": "global",
-      "money_page": "/platform",
+      "money_page": "/business-process-automation",
       "link_to": [
-        "/platform",
+        "/business-process-automation",
         "/forward-deployed-engineer",
         "/learn/enterprise-ai-strategy",
         "/learn/top-ai-agent-platforms",
@@ -3232,7 +3281,7 @@
       "link_to": [
         "/fractional-ai-officer#economics",
         "/forward-deployed-engineer",
-        "/platform",
+        "/business-process-automation",
         "N06",
         "N24",
         "N41"
@@ -3348,7 +3397,7 @@
       "money_page": "/ai-engineering-governance",
       "link_to": [
         "/ai-engineering-governance",
-        "/platform",
+        "/business-process-automation",
         "/insights/nbfc-kyc-automation",
         "/insights/banking-ai-customer-service",
         "/learn/ai-in-banking",
@@ -3463,7 +3512,7 @@
       "money_page": "/forward-deployed-engineer",
       "link_to": [
         "/forward-deployed-engineer",
-        "/platform",
+        "/business-process-automation",
         "N22",
         "N35",
         "N23"

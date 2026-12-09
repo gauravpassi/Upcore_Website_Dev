@@ -26,7 +26,7 @@
    "The perception, reasoning and action loop, explained for technically curious executives."
   ],
   [
-   "/platform",
+   "/business-process-automation",
    "Service",
    "Business Process Automation",
    "AI agents that chase documents and payments, answer status questions and update your systems, with people approving what matters."
@@ -52,7 +52,7 @@
   [
    "how-upcore-implements-human-in-the-loop-design",
    "How Upcore Implements Human-in-the-Loop Design",
-   "<p><a href=\"/platform\">Upcore's approach to human-in-the-loop implementation</a> has four components that work together. The first is defining the automation boundary for each use case. For a lending workflow, the boundary might be that applications from previously approved customers go into automate-layer if they have not changed economic profile. New applicants go into approve-layer. Applicants with fraud signals go into escalate-layer. That boundary is specific to the client's risk tolerance and regulatory requirements. It is not a generic vendor setting.</p>\n            \n            <p>The second component is building the escalation trigger logic. The system needs to know which conditions trigger a move from one layer to another. If a customer service AI is handling a refund request in notify-layer, what condition triggers an escalation to approve-layer? It might be \"refund amount exceeds 10,000 rupees\" or \"customer has open disputes with the company\" or \"refund is requested more than 90 days after purchase.\" These rules are business rules, not AI rules. The business team defines them. The AI system enforces them.</p>\n            \n            <p>The third component is designing the handover experience. When a system escalates to a human, what context transfers with it? For a customer service escalation, the human sees the full conversation history, the customer's purchase history, the original reason for the request, and the refund amount being requested. They do not see just a flag saying \"escalated.\" They see a complete picture. This handover quality determines whether the human is enabled or frustrated by the system.</p>\n            \n            <p>The fourth component is audit and review loops. The system logs which cases were handled in automate, which were approved, which escalated. Over time, this data shows patterns. It shows whether the automation boundary is correct. It shows whether escalations are actually necessary or whether the system could confidently handle more of them. It shows whether humans are overriding the system's recommendations in ways that suggest the boundaries are mis-calibrated. Quarterly or monthly reviews of these patterns allow the organization to improve the boundaries over time.</p>"
+   "<p><a href=\"/business-process-automation\">Upcore's approach to human-in-the-loop implementation</a> has four components that work together. The first is defining the automation boundary for each use case. For a lending workflow, the boundary might be that applications from previously approved customers go into automate-layer if they have not changed economic profile. New applicants go into approve-layer. Applicants with fraud signals go into escalate-layer. That boundary is specific to the client's risk tolerance and regulatory requirements. It is not a generic vendor setting.</p>\n            \n            <p>The second component is building the escalation trigger logic. The system needs to know which conditions trigger a move from one layer to another. If a customer service AI is handling a refund request in notify-layer, what condition triggers an escalation to approve-layer? It might be \"refund amount exceeds 10,000 rupees\" or \"customer has open disputes with the company\" or \"refund is requested more than 90 days after purchase.\" These rules are business rules, not AI rules. The business team defines them. The AI system enforces them.</p>\n            \n            <p>The third component is designing the handover experience. When a system escalates to a human, what context transfers with it? For a customer service escalation, the human sees the full conversation history, the customer's purchase history, the original reason for the request, and the refund amount being requested. They do not see just a flag saying \"escalated.\" They see a complete picture. This handover quality determines whether the human is enabled or frustrated by the system.</p>\n            \n            <p>The fourth component is audit and review loops. The system logs which cases were handled in automate, which were approved, which escalated. Over time, this data shows patterns. It shows whether the automation boundary is correct. It shows whether escalations are actually necessary or whether the system could confidently handle more of them. It shows whether humans are overriding the system's recommendations in ways that suggest the boundaries are mis-calibrated. Quarterly or monthly reviews of these patterns allow the organization to improve the boundaries over time.</p>"
   ],
   [
    "the-business-case-why-oversight-enables-scale",
@@ -68,11 +68,12 @@
  "lead": "",
  "eyebrow": "Platform",
  "date_label": "",
+ "author": "saswata-sengupta",
  "kind": "framework",
  "h1": "Human in the loop AI agents: <span class=\"hl\">where people decide</span>",
  "aside": [
   "Business Process Automation",
-  "/platform"
+  "/business-process-automation"
  ],
  "updated": ""
 }

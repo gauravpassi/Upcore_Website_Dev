@@ -6,8 +6,8 @@ import tools as TL
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))  # repo root
 SITE = 'https://www.upcoretech.com'
-V = 31          # cache-buster for css/js/upcore-v4 + v4-analytics
-CHAT_V = 24    # chat-widget.js (bump sitewide when it changes)
+V = 32          # cache-buster for css/js/upcore-v4 + v4-analytics
+CHAT_V = 25    # chat-widget.js (bump sitewide when it changes)
 CTA_V = 3      # cta-tracking.js (bump sitewide when it changes)
 LIVE = True
 OG_IMAGE = SITE + '/images/og/upcore-v4.png'
@@ -17,7 +17,7 @@ PREVIEW_URL = {
     'tech-software': '/preview/who-we-help-tech-software', 'ecommerce-retail': '/preview/who-we-help-ecommerce-retail',
     'operations-heavy': '/preview/who-we-help-operations-heavy', 'professional-services': '/preview/who-we-help-professional-services',
     'results': '/preview/results', '404': '/preview/404', 'about': '/preview/about',
-    'security': '/preview/security', 'contact': '/preview/contact', 'gov': '/preview/ai-engineering-governance', 'bpa': '/preview/platform', 'fao': '/preview/fractional-ai-officer', 'fde': '/preview/forward-deployed-engineer',
+    'security': '/preview/security', 'contact': '/preview/contact', 'gov': '/preview/ai-engineering-governance', 'bpa': '/preview/business-process-automation', 'fao': '/preview/fractional-ai-officer', 'fde': '/preview/forward-deployed-engineer',
     'insights': '/preview/insights', 'guide-aine': '/preview/what-is-ai-native-engineering',
     'cmp-tools': '/preview/ai-native-engineering-vs-ai-coding-tools', 'cmp-inhouse': '/preview/upcore-vs-building-in-house',
 }
@@ -26,7 +26,7 @@ FINAL_URL = {
     'tech-software': '/who-we-help/tech-software', 'ecommerce-retail': '/who-we-help/ecommerce-retail',
     'operations-heavy': '/who-we-help/operations-heavy', 'professional-services': '/who-we-help/professional-services',
     'results': '/results', '404': '/404', 'about': '/about',
-    'security': '/security', 'contact': '/contact', 'gov': '/ai-engineering-governance', 'bpa': '/platform', 'fao': '/fractional-ai-officer', 'fde': '/forward-deployed-engineer',
+    'security': '/security', 'contact': '/contact', 'gov': '/ai-engineering-governance', 'bpa': '/business-process-automation', 'fao': '/fractional-ai-officer', 'fde': '/forward-deployed-engineer',
     'insights': '/insights', 'guide-aine': '/learn/what-is-ai-native-engineering',
     'cmp-tools': '/compare/ai-native-engineering-vs-ai-coding-tools', 'cmp-inhouse': '/compare/upcore-vs-building-in-house',
 }
@@ -158,7 +158,7 @@ ORG = {'@type': 'Organization', '@id': ORG_ID, 'name': 'Upcore Technologies', 'u
        'address': {'@type': 'PostalAddress', 'streetAddress': 'Unit No. 625, 6th Floor, Tower-A, Bestech Business Tower, Sector 66',
                    'addressLocality': 'Mohali', 'addressRegion': 'Punjab', 'postalCode': '160062', 'addressCountry': 'IN'},
        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'sales', 'email': 'gaurav@upcoretechnologies.com', 'telephone': '+91-99881-35327'}}
-AREA = ['US', 'GB', 'ZA', 'AU', 'MU', 'IN']
+AREA = ['US', 'GB', 'ZA', 'AU', 'AE', 'NZ', 'MU', 'IN']
 
 
 def graph(key, nodes, crumb=None, parents=()):
@@ -186,11 +186,21 @@ def _headline_period(m):
     return f'<{tag}{attrs}>{inner[:i]}{inner[i + 1:]}</{tag}>'
 
 
+def og_card(key, title):
+    """The page's own social card (images/og/pages/<slug>.jpg, made by build_og.mjs) when it exists, else the
+    site-wide image. Returns (absolute image URL, alt text)."""
+    slug = FINAL_URL[key].strip('/').replace('/', '__') or 'home'
+    if os.path.exists(os.path.join(ROOT, 'images', 'og', 'pages', slug + '.jpg')):
+        return SITE + '/images/og/pages/' + slug + '.jpg', title
+    return OG_IMAGE, 'Upcore: AI-native engineering, governed from spec to production.'
+
+
 def write(fname, key, title, meta, body, active='', ld=None, og=None, group='page', annc_kind=ANNC_ENG, spine=True, main_cls='', noindex=False, article=None,
           head_extra='', js_extra=''):
     """article: {'published': ISO date, 'modified': ISO date, 'author': name or ''} switches og:type to article.
     head_extra / js_extra: page-specific stylesheet and script tags (the AI-Native Engineering page's kit scenes)."""
     canon = SITE + FINAL_URL[key]
+    og_img, og_alt = og_card(key, og or title)
     og_type, og_article = 'website', ''
     if article:
         og_type = 'article'
@@ -219,12 +229,12 @@ def write(fname, key, title, meta, body, active='', ld=None, og=None, group='pag
 <meta property="og:url" content="{canon}" />
 <meta property="og:title" content="{og or title}" />
 <meta property="og:description" content="{meta}" />
-<meta property="og:image" content="{OG_IMAGE}" />
+<meta property="og:image" content="{og_img}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Upcore: AI-native engineering, governed from spec to production." />
+<meta property="og:image:alt" content="{og_alt}" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="{OG_IMAGE}" />
+<meta name="twitter:image" content="{og_img}" />
 <meta name="theme-color" content="#FFFFFF" />
 <link rel="icon" href="/favicon.ico" />
 {FONTS}

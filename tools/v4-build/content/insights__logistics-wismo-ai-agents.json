@@ -26,7 +26,7 @@
    "Agents for collections, document chasing, lead response and status updates, with people approving what matters."
   ],
   [
-   "/platform",
+   "/business-process-automation",
    "Service",
    "Business Process Automation",
    "AI agents that chase documents and payments, answer status questions and update your systems, with people approving what matters."
@@ -52,7 +52,7 @@
   [
    "the-last-mile-communication-stack",
    "The Last-Mile Communication Stack",
-   "<p>\n                    <a href=\"/platform\">A full AI communication layer</a> for a logistics operation looks like this: All shipment status events (departure, en-route, out for delivery, etc.) trigger a notification workflow. Each event has a message template in multiple languages: Hindi, Tamil, Telugu, Kannada, Marathi, etc. Each template is personalized with the customer's name, package contents, and relevant details.\n                </p>\n\n                <p>\n                    The agent sends the message via WhatsApp. If the customer responds, the conversation continues. If they confirm \"I'll be home at 4pm,\" that information goes back to the driver's app. If they say \"I can't take delivery today,\" the system offers alternatives. This two-way loop is critical.\n                </p>\n\n                <p>\n                    For exceptions &ndash; packages delayed beyond SLA, damaged packages, lost packages &ndash; the logic is different. These aren't simple status updates. They require customer care intervention. But the AI still plays a role. It detects the exception, sends an immediate notification: \"We've detected an issue with your delivery. Our support team will contact you within 2 hours,\" and flags the case to the appropriate ops team.\n                </p>\n\n                <p>\n                    The POD (Proof of Delivery) collection agent is a separate workflow. After delivery, many logistics companies struggle to get drivers to actually submit their POD evidence (photo, signature). This leads to disputes with customers who claim non-delivery. An AI agent can follow up with the driver: \"We need your POD for delivery XYZ123. Upload photo here: [link].\" It can also follow up with the customer if there's a mismatch.\n                </p>\n\n                <p>\n                    All of this runs on top of your existing TMS (Transport Management System) and OMS (Order Management System). The AI agent is an orchestration layer, not a replacement system. It reads the status from your existing systems and coordinates communication.\n                </p>"
+   "<p>\n                    <a href=\"/business-process-automation\">A full AI communication layer</a> for a logistics operation looks like this: All shipment status events (departure, en-route, out for delivery, etc.) trigger a notification workflow. Each event has a message template in multiple languages: Hindi, Tamil, Telugu, Kannada, Marathi, etc. Each template is personalized with the customer's name, package contents, and relevant details.\n                </p>\n\n                <p>\n                    The agent sends the message via WhatsApp. If the customer responds, the conversation continues. If they confirm \"I'll be home at 4pm,\" that information goes back to the driver's app. If they say \"I can't take delivery today,\" the system offers alternatives. This two-way loop is critical.\n                </p>\n\n                <p>\n                    For exceptions &ndash; packages delayed beyond SLA, damaged packages, lost packages &ndash; the logic is different. These aren't simple status updates. They require customer care intervention. But the AI still plays a role. It detects the exception, sends an immediate notification: \"We've detected an issue with your delivery. Our support team will contact you within 2 hours,\" and flags the case to the appropriate ops team.\n                </p>\n\n                <p>\n                    The POD (Proof of Delivery) collection agent is a separate workflow. After delivery, many logistics companies struggle to get drivers to actually submit their POD evidence (photo, signature). This leads to disputes with customers who claim non-delivery. An AI agent can follow up with the driver: \"We need your POD for delivery XYZ123. Upload photo here: [link].\" It can also follow up with the customer if there's a mismatch.\n                </p>\n\n                <p>\n                    All of this runs on top of your existing TMS (Transport Management System) and OMS (Order Management System). The AI agent is an orchestration layer, not a replacement system. It reads the status from your existing systems and coordinates communication.\n                </p>"
   ],
   [
    "b2b-logistics-the-consignee-communication-gap",
@@ -68,11 +68,12 @@
  "lead": "",
  "eyebrow": "Logistics",
  "date_label": "",
+ "author": "saswata-sengupta",
  "kind": "playbook",
  "h1": "35% of Your Support Volume Is \"Where Is My Order?\" Here's How to Eliminate It",
  "aside": [
   "Business Process Automation",
-  "/platform"
+  "/business-process-automation"
  ],
  "updated": ""
 }

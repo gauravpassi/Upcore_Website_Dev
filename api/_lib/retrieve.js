@@ -22,7 +22,7 @@ const SYN = {
   kit: ['rulebook', 'workflow', 'gate', 'hook'], rule: ['rulebook', 'claude'], test: ['tests', 'testing', 'register'],
   timezone: ['hours', 'india'], time: ['hours', 'days', 'weeks'], hipaa: ['baa', 'health'], nda: ['contract', 'msa'],
 };
-const CORE = new Set(['/', '/ai-native-engineering', '/ai-engineering-governance', '/platform', '/fractional-ai-officer',
+const CORE = new Set(['/', '/ai-native-engineering', '/ai-engineering-governance', '/business-process-automation', '/fractional-ai-officer',
   '/forward-deployed-engineer', '/security', '/results', '/about', '/contact']);
 
 function stem(w) {

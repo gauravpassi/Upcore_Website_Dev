@@ -19,7 +19,7 @@ MAX_WORDS, MIN_WORDS = 220, 12
 INLINE = {'span', 'b', 'i', 'em', 'strong', 'small', 'a', 'code', 'q', 'cite'}
 # Short names shown in Ari's "From" line; other pages use their <title> up to the first colon.
 NAMES = {'/': 'Home', '/ai-native-engineering': 'AI-Native Engineering', '/ai-engineering-governance': 'AI Governance',
-         '/platform': 'Business Process Automation', '/fractional-ai-officer': 'Fractional AI Officer',
+         '/business-process-automation': 'Business Process Automation', '/fractional-ai-officer': 'Fractional AI Officer',
          '/forward-deployed-engineer': 'Forward Deployed Engineer', '/results': 'Results', '/about': 'About',
          '/security': 'Security & trust', '/contact': 'Contact', '/insights': 'Insights',
          '/who-we-help/tech-software': 'Tech & software teams', '/who-we-help/ecommerce-retail': 'Ecommerce & retail',

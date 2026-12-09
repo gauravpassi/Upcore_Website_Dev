@@ -26,7 +26,7 @@
    "Automate the waiting between KYC steps while credit decisions stay with people."
   ],
   [
-   "/platform",
+   "/business-process-automation",
    "Service",
    "Business Process Automation",
    "AI agents that chase documents and payments, answer status questions and update your systems, with people approving what matters."
@@ -62,17 +62,18 @@
   [
    "banking-ai-isn-t-about-replacing-relationship-ma",
    "Banking AI Isn't About Replacing Relationship Managers",
-   "<p>\n                    There's a persistent myth that <a href=\"/platform\">deploying AI customer service</a> is about cutting headcount. That's a short-term thinking trap. The real opportunity is about <a href=\"/who-we-help/operations-heavy\">expanding service capacity without proportional cost increases</a>, which means you can afford to serve smaller customer segments profitably, faster time-to-resolution, and, most importantly, serving customers at times when your team isn't available.\n                </p>\n\n                <p>\n                    A customer at 11pm wondering about a card block doesn't need a relationship manager. They don't need a complex conversation. They need a quick answer from a system they trust. An AI that says \"Your card ending in 4537 has been blocked due to three failed PIN attempts. It will be automatically unblocked in 24 hours, or you can visit your nearest ATM to reset your PIN now.\" That customer is satisfied. The bank hasn't lost a relationship. It's just eliminated unnecessary friction.\n                </p>\n\n                <p>\n                    For actual relationship-driven queries &ndash; new product discussions, renewal negotiations, service complaints that require empathy and judgment &ndash; the human team has more time because the AI has already handled the transactional noise. Your relationship managers spend their time on relationship management, not on repeating account numbers.\n                </p>\n\n                <p>\n                    The banks that will dominate the next three years are not the ones with the most branches or the biggest ad budgets. They're the ones that answer customer questions in 30 seconds and make the banking experience feel effortless. WhatsApp is the channel. AI is the tool. Compliance and escalation design are the foundation.\n                </p>"
+   "<p>\n                    There's a persistent myth that <a href=\"/business-process-automation\">deploying AI customer service</a> is about cutting headcount. That's a short-term thinking trap. The real opportunity is about <a href=\"/who-we-help/operations-heavy\">expanding service capacity without proportional cost increases</a>, which means you can afford to serve smaller customer segments profitably, faster time-to-resolution, and, most importantly, serving customers at times when your team isn't available.\n                </p>\n\n                <p>\n                    A customer at 11pm wondering about a card block doesn't need a relationship manager. They don't need a complex conversation. They need a quick answer from a system they trust. An AI that says \"Your card ending in 4537 has been blocked due to three failed PIN attempts. It will be automatically unblocked in 24 hours, or you can visit your nearest ATM to reset your PIN now.\" That customer is satisfied. The bank hasn't lost a relationship. It's just eliminated unnecessary friction.\n                </p>\n\n                <p>\n                    For actual relationship-driven queries &ndash; new product discussions, renewal negotiations, service complaints that require empathy and judgment &ndash; the human team has more time because the AI has already handled the transactional noise. Your relationship managers spend their time on relationship management, not on repeating account numbers.\n                </p>\n\n                <p>\n                    The banks that will dominate the next three years are not the ones with the most branches or the biggest ad budgets. They're the ones that answer customer questions in 30 seconds and make the banking experience feel effortless. WhatsApp is the channel. AI is the tool. Compliance and escalation design are the foundation.\n                </p>"
   ]
  ],
  "lead": "",
  "eyebrow": "Banking & Finance",
  "date_label": "",
+ "author": "saswata-sengupta",
  "kind": "playbook",
  "h1": "Why Indian Banks Are Moving Customer Service to WhatsApp (And What It Takes to Do It Right)",
  "aside": [
   "Business Process Automation",
-  "/platform"
+  "/business-process-automation"
  ],
  "updated": ""
 }

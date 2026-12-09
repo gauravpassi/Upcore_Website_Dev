@@ -128,7 +128,7 @@ nav{width:100%;background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.08);
     <li><a href="/">Home</a></li>
     <li><a href="/ai-engineering-governance">AI Governance</a></li>
     <li><a href="/ai-adoption-strategy">AI Strategy</a></li>
-    <li><a href="/platform">AI Agents</a></li>
+    <li><a href="/business-process-automation">AI Agents</a></li>
     <li class="nav-item-extra"><a href="/pricing">Pricing</a></li>
     <li class="nav-item-extra"><a href="/industries">Industries</a></li>
     <li class="nav-item-extra"><a href="/insights">Resources</a></li>
@@ -157,7 +157,7 @@ nav{width:100%;background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.08);
 | `/` | Home |
 | `/ai-engineering-governance` | AI Governance |
 | `/ai-adoption-strategy` | AI Strategy |
-| `/platform`, `/sdlc-agent`, `/agent-builder`, `/fde-engineers`, `/platform/*` | AI Agents |
+| `/business-process-automation`, `/sdlc-agent`, `/agent-builder`, `/fde-engineers`, `/platform/*` | AI Agents |
 | `/pricing` | Pricing |
 | `/industries/*` | Industries |
 | `/insights/*` | Resources |

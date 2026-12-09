@@ -43,7 +43,7 @@ COPY = {
         ('$1,127', 'average Google Ads spend wasted per account per month', 'WordStream via PPC Land', 'https://ppc.land/most-google-ads-accounts-waste-1-127-a-month-study-of-15k-accounts-finds/'),
     ],
     wf_h2='Five workflows, <span class="ul-draw">starting where the volume is.</span>',
-    wf_lead='We start with the work that is high-volume and rules-based, where every hour saved shows up in your support costs or your margin.',
+    wf_lead='We start with the work that is high-volume and rules-based, where every hour saved shows up in your support costs or your margin. Each workflow is one agent from our <a class="link" href="__BPA__">business process automation</a> service, set up for your store, ERP and helpdesk.',
     workflows=[
         ('Order and delivery status', 'Answers &ldquo;where is my order?&rdquo; on WhatsApp, email and chat from live store, ERP and carrier data, including made-to-order production status and white-glove delivery windows.', 'Fewer tickets, faster replies at peak'),
         ('Returns and damage claims', 'Collects photos and order details, checks your returns policy, books collections and routes refunds above your threshold to a person.', 'Claims logged in minutes, not days'),
@@ -89,7 +89,7 @@ COPY = {
               out=('~3 weeks', 'to first installment for one developer, down from 6&ndash;10 weeks')),
     stats=None,
     wf_h2='The work that grows <span class="ul-draw">faster than headcount.</span>',
-    wf_lead='Every operations team carries the same hidden load: chasing people, documents and payments, and telling everyone where things stand. That is exactly what agents are good at.',
+    wf_lead='Every operations team carries the same hidden load: chasing people, documents and payments, and telling everyone where things stand. That is exactly what agents are good at, and it is the core of our <a class="link" href="__BPA__">business process automation</a> work.',
     workflows=[
         ('Collections and payment follow-ups', 'Tracks every milestone and invoice, chases customers, banks and partners on your schedule and escalates only the exceptions.', 'Cash in sooner'),
         ('Document collection and checks', 'Requests, chases, reads and checks documents against your SOPs, and files them in the right place.', 'Complete files without the back-and-forth'),
@@ -155,7 +155,7 @@ COPY = {
     proof_h2='Our closest work, <span class="hl">already live.</span>', proof_lead='We haven&rsquo;t published an accounting or law case study yet. These are our closest engagements, and first firms in each sector get a pilot built around their own workflow.',
     proof=[P_WEALTH, P_RE, P_COMPLIANCE],
     quotes='ops',
-    path_h2='Prove it on <span class="ul-draw">one workflow first.</span>', path_lead='Pilots are scoped around a single high-volume workflow, such as document collection or review prep, with success measures agreed up front.',
+    path_h2='Prove it on <span class="ul-draw">one workflow first.</span>', path_lead='Pilots are scoped around a single high-volume workflow, such as document collection or review prep, with success measures agreed up front. As in all our <a class="link" href="__BPA__">business process automation</a> work, each agent starts by drafting for a professional to approve.',
     path=PATH_STD,
     faq_h2='Questions <span class="ul-draw">firms ask.</span>',
     faq=[
@@ -190,7 +190,7 @@ COPY = {
     wf_h2='Three ways we help <span class="ul-draw">engineering teams.</span>',
     wf_lead='Each stands alone. Together they make AI-written delivery governed and visible to leadership. <a class="link" href="__AINE__#pipeline">See the 11 steps</a>',
     workflows=[
-        ('AI governance and spend visibility', 'Dashboards for AI tool and token spend by team and user, where your tools expose usage data; controls that keep personal data out of AI tools; and review of the quality of AI-written code.', 'Know what AI costs and what it changes'),
+        ('AI governance and spend visibility', 'Dashboards for AI tool and token spend by team and user, where your tools expose usage data; controls that keep personal data out of AI tools; and review of the quality of AI-written code. It is available on its own as our <a class="link" href="__GOV__">AI Governance</a> service.', 'Know what AI costs and what it changes'),
         ('AI-Native Engineering with the kit', 'Features built with the Upcore AI Engineering Kit: your rulebook loaded before any code, an 11-step workflow with four human gates, checks that block on every edit, security scans that fail closed and a written trail for every feature.', 'Governed delivery without more review load'),
         ('Delivery agents and joint teams', 'Agents for requirements, user stories, developer onboarding, testing and DevOps, and Upcore engineers working alongside yours under one rulebook.', 'More shipped per engineer'),
     ],
@@ -244,3 +244,20 @@ COPY['professional-services']['wf_custom'] = _tablist + _panels
 
 import chrome as _C  # noqa: E402
 COPY['tech-software']['wf_lead'] = COPY['tech-software']['wf_lead'].replace('__AINE__', _C.URL['aine'])
+# Service links in the copy use placeholders, so a URL change in chrome.py carries through (2026-12-04: contextual
+# links from the automation segments to /business-process-automation and from tech-software to /ai-engineering-governance).
+_SVC = {'__BPA__': _C.URL['bpa'], '__GOV__': _C.URL['gov']}
+
+
+def _fill(v):
+    if isinstance(v, str):
+        for ph, url in _SVC.items():
+            v = v.replace(ph, url)
+        return v
+    if isinstance(v, (list, tuple)):
+        return type(v)(_fill(x) for x in v)
+    return v
+
+
+for _slug in COPY:
+    COPY[_slug] = {k: _fill(v) for k, v in COPY[_slug].items()}

@@ -29,7 +29,7 @@
     '/': ['What is AI-native engineering?', 'How does a pilot work?', 'What does it cost?', 'Is our code and data secure?'],
     '/ai-native-engineering': ['How is this different from Copilot or Cursor?', 'What happens in a pilot?', 'Who decides what ships?', 'What does it cost?'],
     '/ai-engineering-governance': ['What does AI Governance include?', 'What happens in the first 30 days?', 'Can we see our AI spend by team?', 'What does it cost?'],
-    '/platform': ['Which workflows can you automate?', 'How fast can a first agent go live?', 'Do agents act on their own?', 'Which systems do you connect to?'],
+    '/business-process-automation': ['Which workflows can you automate?', 'How fast can a first agent go live?', 'Do agents act on their own?', 'Which systems do you connect to?'],
     '/forward-deployed-engineer': ['What does a Forward Deployed Engineer do?', 'How is this different from an agency?', 'What would our FDE build first?', 'How do we start?'],
     '/fractional-ai-officer': ['What does a Fractional AI Officer do?', 'How is it different from a full-time hire?', 'What happens in 90 days?', 'What does it cost?'],
     '/security': ['Does our code leave our environment?', 'Which AI providers process our data?', 'Can you sign a BAA?', 'Can we use our own model?'],
@@ -46,7 +46,7 @@
   var GREET = {
     '/ai-native-engineering': 'Curious how AI-written code gets to production safely? Ask me about the pipeline, pilots or pricing.',
     '/ai-engineering-governance': 'Want to know which AI tools your teams use, and what they cost? Ask me about AI Governance or the 90-day plan.',
-    '/platform': 'Wondering which workflow to hand to an AI agent first? Ask me what we automate and how people stay in control.',
+    '/business-process-automation': 'Wondering which workflow to hand to an AI agent first? Ask me what we automate and how people stay in control.',
     '/forward-deployed-engineer': 'Have an AI pilot that never shipped? Ask me how a Forward Deployed Engineer gets it into production.',
     '/fractional-ai-officer': 'Wondering whether a Fractional AI Officer fits your company? Ask me about the first 90 days or the cost.',
     '/security': 'Questions about where your code and data go? Ask me about access, model providers, contracts or certifications.',
@@ -72,13 +72,13 @@
       a: 'The only price we publish is the Fractional AI Officer: **from $1,999 a month**. Everything else is scoped after a discovery call, and you get a written proposal with a fixed scope and price before any build starts. [Fractional AI Officer](/fractional-ai-officer#economics)', act: ['book', 'person'],
       n: ['What does the Fractional AI Officer include?', 'How does a pilot work?', 'Can I see results like ours?'] },
     { k: ['secure', 'security', 'data', 'privacy', 'iso', 'soc', 'gdpr', 'hipaa', 'baa', 'nda', 'train', 'confidential'],
-      a: 'Code stays in your repositories, access is scoped to what the work needs, and no code is copied to our servers. Model providers are named in your contract and do not train on your data. We hold ISO 27001, ISO 9001 and CMMI Level 3, and a Security Review Pack is available on request. [Security details](/security)',
+      a: 'Code stays in your environment, access is scoped to what the work needs, and no code is copied to Upcore machines. AI-Native Engineering builds run on your own AI model accounts; other model providers are named in your contract and do not train on your data. We hold ISO 27001, ISO 9001 and CMMI Level 3, and a Security Review Pack is available on request. [Security details](/security)',
       n: ['Can we use our own model?', 'Can you sign a BAA?', 'Which AI providers process our data?'] },
     { k: ['governance', 'spend', 'audit', 'policy', 'compliance', 'eu ai act', 'inventory', 'shadow ai'],
       a: 'AI Governance gives you an inventory of every AI tool with an owner, AI spend by team, data controls, AI-aware security checks on every commit and an audit trail. It is installed in 90 days, with a risk report at Day 30 when you can walk away. [AI Governance](/ai-engineering-governance)',
       n: ['What happens in the first 30 days?', 'Can we see AI spend by team?', 'Which regulations does it map to?'] },
     { k: ['automate', 'automation', 'agent', 'workflow', 'operations', 'crm', 'whatsapp', 'support', 'follow-up', 'follow up', 'invoice', 'documents'],
-      a: 'We build AI agents that run repetitive support, operations, finance and sales work inside your CRM, ERP, helpdesk, email and WhatsApp, with people approving what matters. Our standard is a first agent live within 30 days of design sign-off. [Business Process Automation](/platform)',
+      a: 'We build AI agents that run repetitive support, operations, finance and sales work inside your CRM, ERP, helpdesk, email and WhatsApp, with people approving what matters. Our standard is a first agent live within 30 days of design sign-off. [Business Process Automation](/business-process-automation)',
       n: ['Do agents act on their own?', 'Which systems do you connect to?', 'Can I see a result like ours?'] },
     { k: ['fractional', 'officer', 'caio', 'chief ai', 'strategy', 'roadmap', 'portfolio', 'pilots'],
       a: 'A Fractional AI Officer is an embedded AI lead on retainer, from $1,999 a month. They inventory every AI pilot and tool, pick the two or three worth scaling and stay accountable until they are live and used, with a Day-30 walk-away. [Fractional AI Officer](/fractional-ai-officer)',
@@ -96,7 +96,7 @@
       a: 'We work with tech and software companies, ecommerce and retail brands, operations-heavy businesses and professional services firms such as accounting, law, wealth and staffing. [Who we help](/#who-we-help)',
       n: ['Do you have results in our industry?', 'What would you automate first for us?', 'How does a pilot work?'] },
     { k: ['who are you', 'company', 'team', 'founder', 'where', 'india', 'located', 'based', 'leadership', 'about'],
-      a: 'Upcore Technologies has delivered for clients since 2020, in the US, UK, South Africa, Australia, Mauritius and India, from a delivery team in Mohali, India. It is led by Gaurav Passi (Co-Founder & CEO), Shrikant Maniar (Executive Director) and Shanker Dhand (Technical Head). [About Upcore](/about)',
+      a: 'Upcore Technologies has delivered for clients since 2020, in the US, UK, South Africa, Australia, the UAE, New Zealand, Mauritius and India, from a delivery team in Mohali, India. It is led by Gaurav Passi (Co-Founder & CEO), Shrikant Maniar (Executive Director) and Shanker Dhand (Technical Head). [About Upcore](/about)',
       n: ['What certifications do you hold?', 'Which time zones do you work in?', 'Can I see your results?'] }
   ];
   function faqAnswer(q) {
@@ -632,7 +632,7 @@
     track('chat_action', { action: 'person' });
     if (!st.msgs.length) log.innerHTML = '';
     var f = h('form', 'ucw-form'); f.noValidate = true;
-    f.innerHTML = '<p>Leave your details and a member of the team will reply by email within 4 business hours.</p>' +
+    f.innerHTML = '<p>Leave your details and a member of the team will reply by email within 24 hours.</p>' +
       '<input name="name" type="text" autocomplete="name" placeholder="Your name" aria-label="Your name" required>' +
       '<input name="email" type="email" autocomplete="email" placeholder="Work email" aria-label="Work email" required>' +
       '<input name="q" type="text" placeholder="What would you like to ask?" aria-label="Your question" value="' + esc(q || '') + '">' +
@@ -655,7 +655,7 @@
         .then(function (j) {
           if (j && (j.success === false || j.success === 'false')) throw new Error('not sent');
           f.remove();
-          var msg = 'Thanks, ' + n.split(' ')[0] + '. Your question is with the team, and you will get a reply at ' + em + ' within 4 business hours.';
+          var msg = 'Thanks, ' + n.split(' ')[0] + '. Your question is with the team, and you will get a reply at ' + em + ' within 24 hours.';
           st.msgs.push({ r: 'b', t: msg }); save(); bubble('b', msg); scrollEnd(); Face.flash('happy', 1600);
           track('generate_lead', { lead_source: 'chat_widget' });
         })

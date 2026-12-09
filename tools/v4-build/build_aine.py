@@ -1,7 +1,7 @@
 """AI-Native Engineering page (2026-12 rebuild around the Upcore AI Engineering Kit deck).
 Cinematic scroll scenes in the deck's language, alternating dark and light:
-hero (copy and the scene image) -> the problem -> research -> three ways to build -> four layers -> rules ->
-the 11 steps (pinned) + try a gate -> hooks -> security -> documentation -> proof + client results ->
+hero (copy, the scene image with the four gates, a spec strip) -> the problem -> research -> three ways to build -> four layers -> rules ->
+the 11 steps (a run sheet) + try a gate -> hooks -> security -> documentation -> proof + client results ->
 lanes (planned) -> the pilot -> FAQ -> further reading -> CTA.
 Styles: css/upcore-kit.css. Motion: js/upcore-kit.js (GSAP + ScrollTrigger, self-hosted in js/vendor/, loaded only here).
 Facts come from the kit deck only; time savings stay labelled illustrative. See docs/FEATURES.md A1.
@@ -69,20 +69,31 @@ SCENE = '''<picture class="kit-scene">
 <source type="image/avif" srcset="/images/hero/aine-beam-desktop-1280.avif 1280w, /images/hero/aine-beam-desktop.avif 1672w" sizes="100vw" />
 <img src="/images/hero/aine-beam-desktop.webp" srcset="/images/hero/aine-beam-desktop-1280.webp 1280w, /images/hero/aine-beam-desktop.webp 1672w" sizes="100vw" width="1672" height="941" fetchpriority="high" decoding="async" alt="Scattered cyan light passing through four glass panes and leaving as one straight line" />
 </picture><div class="kit-scene-fade" aria-hidden="true"></div>'''
+# The four panes are the four human gates (2026-12-04): each pane carries its gate number and gets an "approved"
+# stamp in turn, so the image explains the process instead of decorating it. Positions are measured on the
+# source images (percent of the image) and placed on a box that covers the scene exactly like the img's
+# object-fit: cover (css/upcore-kit.css, .kit-panes).
+PANES = [('04', 'Task review', 54.2), ('08', 'Human testing', 64.0), ('09', 'Review and break', 73.6), ('10', 'Completion check', 83.0)]
+panes = ''.join(f'<span class="kit-pane" style="--px:{x}%;--i:{i}"><b>{n}</b><span class="t">{t}</span><span class="s">approved</span></span>' for i, (n, t, x) in enumerate(PANES))
+SPEC = [('Where it runs', 'In your environment, on your own AI accounts. Nothing is copied to Upcore machines.'),
+        ('Who decides', 'A person, at four gates. Only the word &ldquo;approved&rdquo; opens one.'),
+        ('What you keep', 'Scope, tasks, test cases and an approval log for every feature.'),
+        ('Certified', 'ISO 27001 &middot; ISO 9001 &middot; CMMI Level 3 &middot; Claude Certified Architects')]
+spec = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in SPEC)
 hero = f'''<section class="kit-hero" aria-labelledby="hero-h">
-<div class="kit-scene-wrap">{SCENE}</div>
+<div class="kit-scene-wrap">{SCENE}<div class="kit-panes" aria-hidden="true">{panes}</div></div>
 <div class="wrap kit-hero-in">
 <div class="kit-hero-copy">
 <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">AI-Native Engineering</li></ol></nav>
 <p class="kit-h1-k"><span class="kit-dot"></span><b>AI-Native Engineering</b>&middot; for CTOs and CIOs</p>
 <h1 id="hero-h" class="kit-h1"><span class="sr">AI-Native Engineering: </span><span class="kit-line"><span>The AI executes.</span></span> <span class="kit-line kit-accent"><span>People decide.</span></span></h1>
 <p class="kit-lead">We build your features with the Upcore AI Engineering Kit: <b>your rulebook loads before any code, a person approves at four gates and every step is logged.</b></p>
-<div class="kit-ctas">{C.btn('hero', cls='btn btn--signal')}<a class="kit-ghost" href="#pipeline"><i>{ic('play', True)}</i>Watch a feature go through</a></div>
+<div class="kit-ctas">{C.btn('hero', cls='btn btn--signal')}<a class="kit-ghost" href="#pipeline"><i>{ic('play', True)}</i>See the 11 steps</a></div>
 <p class="kit-micro">45 minutes &middot; a written plan, whether or not we work together</p>
-<ul class="kit-trust"><li>ISO 27001</li><li>ISO 9001</li><li>CMMI Level 3</li><li>Claude Certified Architects</li></ul>
 </div>
 </div>
-</div></section>'''
+<div class="wrap kit-hero-spec"><dl>{spec}</dl></div>
+</section>'''
 
 # ------------------------------------------------------------------ 2. the problem
 SYMPTOMS = [('chat', 'Silent choices', 'It picks a session strategy, a library or a pattern without asking.'),
@@ -171,53 +182,75 @@ rules = f'''<section class="kit-sec kit-light kit-rules-sec" aria-labelledby="ru
 <div class="kit-principles-wrap"><p class="kit-mini-k" data-kit-rv>Six working principles</p><ol class="kit-principles">{pr}</ol></div>
 </div></section>'''
 
-# ------------------------------------------------------------------ 7. the 11 steps (pinned) + try a gate
+# ------------------------------------------------------------------ 7. the 11 steps: the run sheet + try a gate
+# Rebuilt 2026-12-04 (the pinned sideways scene read as empty and fought the scroll). One feature's run sheet,
+# grouped by SDLC phase: each row sits on the AI lane or the People lane, a line runs down the sheet and steps
+# across to the People lane at every gate, and a gate is stamped "approved" when the line reaches it. The page
+# scrolls normally; with no JS, no GSAP or reduced motion the sheet renders finished (all rows stamped).
 PHASES = [('Planning', '1&ndash;2 weeks', '1&ndash;2 days*'), ('Requirements', '3&ndash;5 days', 'Hours*'),
           ('Design', '3&ndash;5 days', 'Hours*'), ('Implementation', '2&ndash;4 weeks', '1&ndash;3 days*'),
           ('Testing', '1&ndash;2 weeks', '1&ndash;2 days*'), ('UAT', '3&ndash;5 days', '1 day*'),
           ('Production', '1&ndash;2 days', 'Same day*'), ('Maintenance', 'Days per bug', 'Hours per bug*')]
-# (phase, kind, num, key label, title, description, live text, step label)
-NODES = [
-    (0, 'setup', 'Setup', 'Setup', 'CLAUDE.md rulebook', 'Stack, structure, naming, quality gates and hard bans. Written once per project.', '', 'Setup'),
-    (1, 'ai', '01', '01 &middot; AI', 'Feature check', 'Looks for what already exists before anything is built.', '', 'Step 01 / 11'),
-    (1, 'ai', '02', '02 &middot; AI', 'Scope', 'Assumptions, what is in and out, security notes.', '', 'Step 02 / 11'),
-    (2, 'ai', '03', '03 &middot; AI', 'Task breakdown', 'An ordered checklist of the work.', '', 'Step 03 / 11'),
-    (2, 'gate', '04', '04 &middot; Gate', 'Task review', 'A person approves the scope and the tasks.', 'approved', 'Step 04 / 11'),
-    (2, 'ai', '05', '05 &middot; AI', 'Plan', 'How each task will be built.', '', 'Step 05 / 11'),
-    (3, 'ai', '06', '06 &middot; AI', 'Coding, test-first', 'Tests first, then the minimum code that passes them.', '', 'Step 06 / 11'),
-    (3, 'hooks', 'Hooks', 'Hooks', 'Enforced checks', 'Lint and type checks run on every edit and block on errors.', 'check-package &#10003;', 'Hooks'),
-    (4, 'auto', '07', '07 &middot; Auto', 'Automated tests + SCA', 'The full test suite and a dependency scan.', '70 tests pass', 'Step 07 / 11'),
-    (4, 'gate', '08', '08 &middot; Gate', 'Human testing', 'A person tests the feature in the browser.', 'approved', 'Step 08 / 11'),
-    (4, 'gate', '09', '09 &middot; Gate', 'Review &amp; break', 'A reviewer tries to break it before sign-off.', 'approved', 'Step 09 / 11'),
-    (5, 'stage', 'Staging', 'Staging', 'Client tests', 'Your team tests it on staging.', '', 'Staging'),
-    (5, 'gate', '10', '10 &middot; Gate', 'Completion check + SAST', 'A code scan, then the final sign-off.', 'approved', 'Step 10 / 11'),
-    (6, 'you', '11', '11 &middot; You', 'Developer decides, then releases', 'Nothing ships until your developer says so.', 'released', 'Step 11 / 11'),
-    (7, 'loop', 'Bug loop', 'Bug loop', 'Reproduce, test, fix', 'Reproduce, write a failing test, fix, retest, log.', '', 'Bug loop'),
+# (phase, kind, lane a=AI p=people, label, title, description, sign-off: (type, text, who))
+SHEET = [
+    (0, 'setup', 'p', 'Setup &middot; once per project', 'Your rulebook', 'Stack, structure, naming, quality gates and hard bans, written into CLAUDE.md with your team.', ('note', 'Loaded every session', '')),
+    (1, 'ai', 'a', '01 &middot; AI step', 'Feature check', 'Looks for what already exists before anything is built.', ('log', 'Logged', '')),
+    (1, 'ai', 'a', '02 &middot; AI step', 'Scope', 'Assumptions, what is in and out, security notes.', ('log', 'Logged', '')),
+    (2, 'ai', 'a', '03 &middot; AI step', 'Task breakdown', 'An ordered checklist of the work.', ('log', 'Logged', '')),
+    (2, 'gate', 'p', '04 &middot; Human gate', 'Task review', 'A person approves the scope and the tasks.', ('stamp', 'approved', 'Approver')),
+    (2, 'ai', 'a', '05 &middot; AI step', 'Plan', 'How each task will be built.', ('log', 'Logged', '')),
+    (3, 'ai', 'a', '06 &middot; AI step', 'Coding, test-first', 'Tests first, then the minimum code that passes them.', ('log', 'Logged', '')),
+    (3, 'hooks', 'a', 'Hooks &middot; every edit', 'Enforced checks', 'Lint and type checks run on every edit and block on errors.', ('check', 'Blocks on errors', '')),
+    (4, 'auto', 'a', '07 &middot; Automated', 'Tests and dependency scan', 'The full test suite and a package scan (SCA).', ('check', 'Blocks on failure', '')),
+    (4, 'gate', 'p', '08 &middot; Human gate', 'Human testing', 'A person tests the feature in the browser.', ('stamp', 'approved', 'Tester')),
+    (4, 'gate', 'p', '09 &middot; Human gate', 'Review and break', 'A reviewer tries to break it before sign-off.', ('stamp', 'approved', 'Reviewer')),
+    (5, 'stage', 'p', 'Staging', 'Your team tests', 'Your team tries it on staging before the final gate.', ('note', 'Your call', '')),
+    (5, 'gate', 'p', '10 &middot; Human gate', 'Completion check', 'A code scan (SAST), then the final sign-off.', ('stamp', 'approved', 'Approver')),
+    (6, 'you', 'p', '11 &middot; You decide', 'Release', 'Nothing ships until your developer says so.', ('stamp', 'released', 'Your developer')),
+    (7, 'loop', 'a', 'Bug loop', 'Reproduce, test, fix', 'Reproduce, write a failing test, fix, retest, log.', ('log', 'Logged', '')),
 ]
 LOCK = ic('lock')
-track = ['<div class="kit-rail" aria-hidden="true"><span class="kit-rail-fill"></span></div>']
+CHECK = ic('check')
+
+
+def sign(s):
+    t, txt, who = s
+    if t == 'stamp':
+        return (f'<span class="kit-wait" aria-hidden="true">Waiting for a person</span>'
+                f'<span class="kit-stamp"><b>{txt}</b><small>{who}</small></span>')
+    if t == 'check':
+        return f'<span class="kit-logged is-check">{CHECK}{txt}</span>'
+    return f'<span class="kit-logged">{CHECK if t == "log" else ""}{txt}</span>'
+
+
+sheet_rows = ''
 for pi, (name, was, now) in enumerate(PHASES):
-    members = [i for i, n in enumerate(NODES) if n[0] == pi]
-    track.append(f'<div class="kit-phase" style="grid-column:{members[0] + 1}/span {len(members)}"><h3>{name}</h3><span class="was"><span class="kit-sr">Was </span>{was}</span><span class="now"><span class="kit-sr">, now </span>{now}</span></div>')
-    for i in members:
-        ph, kind, num, k, title, desc, live, step = NODES[i]
-        track.append(f'<div class="kit-node" data-kind="{kind}" data-phase="{ph}" data-num="{num}" data-label="{title}" data-step="{step}" data-live="{live}" style="grid-column:{i + 1}">'
-                     f'<span class="kit-node-dot">{LOCK if kind == "gate" else ""}</span><span class="kit-node-k">{k}</span><b>{title}</b><p class="kit-node-d">{desc}</p><span class="kit-node-live"></span></div>')
-steps = f'''<section class="kit-steps" id="pipeline" aria-labelledby="steps-h">
-<div class="kit-stage">
-<div class="wrap kit-steps-head">
-<div>{eb('11 steps &middot; mapped to the SDLC')}<h2 id="steps-h" class="kit-h2">A person at every risky step.</h2></div>
-<div><ul class="kit-legend"><li data-kind="ai">5 AI steps</li><li data-kind="gate">4 human gates</li><li data-kind="auto">1 automated</li><li data-kind="you">1 you decide</li></ul>
-<p class="kit-steps-note">*Illustrative estimates per feature, to be validated in your pilot.</p></div>
+    rows = ''
+    for ph, kind, lane, label, title, desc, s in SHEET:
+        if ph != pi:
+            continue
+        dot = LOCK if kind == 'gate' else ''
+        rows += (f'<li class="kit-row" data-kind="{kind}" data-lane="{lane}"><span class="kit-row-t"><span class="kit-row-dot">{dot}</span></span>'
+                 f'<div class="kit-row-m"><p class="kit-row-k">{label}</p><b>{title}</b><p class="kit-row-d">{desc}</p></div>'
+                 f'<div class="kit-row-s">{sign(s)}</div></li>')
+    sheet_rows += (f'<li class="kit-ph"><div class="kit-ph-k"><h3>{name}</h3><p><span class="was"><span class="kit-sr">Was </span>{was}</span>'
+                   f'<span class="now"><span class="kit-sr">, now </span>{now}</span></p></div><ol class="kit-rows">{rows}</ol></li>')
+
+steps = f'''<section class="kit-sec kit-dark kit-steps" id="pipeline" aria-labelledby="steps-h"><div class="wrap">
+<div class="kit-head kit-steps-head"><div data-kit-rv>{eb('11 steps &middot; mapped to your SDLC')}<h2 id="steps-h" class="kit-h2">A person at every risky step.</h2></div>
+<div data-kit-rv><p class="kit-steps-sub">Every feature runs on one sheet. The AI does the groundwork and stops at each gate until a person types &ldquo;approved&rdquo;. Every line lands in the approval log, with who and when.</p>
+<ul class="kit-legend"><li data-kind="ai">AI step</li><li data-kind="auto">Automated check</li><li data-kind="gate">Human gate</li><li data-kind="you">You decide</li></ul></div></div>
+<div class="kit-sheet" data-kit-sheet>
+<div class="kit-sheet-bar"><p><span>Run sheet</span><span>Feature: Login</span><span>Lane: Full SDLC</span><span>Rulebook: CLAUDE.md</span></p><p>Example</p></div>
+<div class="kit-sheet-cols" aria-hidden="true"><span>SDLC phase</span><span class="kit-lanes-h"><i>AI</i><i>People</i></span><span>Step</span><span>Sign-off</span></div>
+<div class="kit-sheet-body">
+<svg class="kit-sheet-line" aria-hidden="true" focusable="false"><path class="bg" d=""/><path class="fg" d=""/></svg><span class="kit-sheet-tip" aria-hidden="true"></span>
+<ol class="kit-sheet-list">{sheet_rows}</ol>
 </div>
-<div class="kit-vp">
-<div class="kit-track">{''.join(track)}</div>
-<div class="kit-token" aria-hidden="true"><span>Login</span></div>
+<div class="kit-sheet-foot"><p class="kit-sheet-sum"><span><b>5</b> AI steps</span><span><b>1</b> automated</span><span><b>4</b> human gates</span><span><b>1</b> release decision</span></p>
+<p class="kit-sheet-end">Nothing ships until a person says so.</p></div>
 </div>
-<div class="kit-big" aria-hidden="true"></div>
-<div class="kit-log" aria-hidden="true"><p>Approval log</p><ol></ol></div>
-<div class="kit-gate" aria-hidden="true"><p class="kit-gate-k">{LOCK.replace('<svg ', '<svg width="14" height="14" ')}Gate <b class="kit-gate-n">04</b> &middot; <span class="kit-gate-t">Task review</span></p>
-<p class="kit-gate-q">The AI stops here and waits for a person.</p><div class="kit-gate-in"><span class="kit-gate-txt"></span><span class="kit-caret"></span></div><p class="kit-gate-v"></p></div>
+<p class="kit-steps-note">*Illustrative estimates per feature, to be validated in your pilot.</p>
 </div>
 <div class="wrap kit-try">
 <div class="kit-try-copy">{eb('Gates open only with the exact word')}<h3>Try to open a gate.</h3>
@@ -354,7 +387,7 @@ pilot = f'''<section class="kit-sec kit-dark kit-pilot-sec" id="engagement" aria
 <p class="kit-mini-k">Coming next</p><ul class="kit-stackchips is-next"><li>Next.js</li><li>Django</li><li>Mobile</li></ul></div>
 <div class="kit-pilot-card" data-kit-rv><p class="kit-mini-k">The pilot</p><ul>{pl}</ul>
 <div class="kit-pilot-cta">{C.btn('engagement', cls='btn btn--signal')}</div>
-<p class="kit-pilot-note">No price list: we agree pricing and terms on the discovery call, then send a written proposal with a fixed scope and price before any build starts.</p></div>
+<p class="kit-pilot-note">No price list: we agree pricing and terms on the discovery call, then send a written proposal with a fixed scope and price before any build starts. The AI tools and model usage run on your own accounts.</p></div>
 </div>
 </div></section>'''
 
@@ -363,15 +396,16 @@ FAQ = [
     ('How is this different from giving developers Copilot or Cursor?', 'Those tools generate code. AI-native engineering is the governed process around the AI: your rulebook loaded before any code, an 11-step workflow with four human gates, checks that block on every edit, security scans that fail closed and a written trail for every feature. Without that process, AI-written code still depends on someone catching its guesses in review.'),
     ('What is the Upcore AI Engineering Kit?', 'The rules, workflow, enforced checks and optional documentation we build with. It has a CLAUDE.md rulebook for your project and a feature workflow of 11 steps. Hooks lint and type-check on every edit and run the full check before the AI may finish. An optional documentation skill writes scope, tasks, the approval log and test cases after every gate.'),
     ('Who decides what ships?', 'People do. Four human gates open only with the exact word &ldquo;approved&rdquo;, and every decision is logged with who and when. Nothing is released until your developer decides at step 11.'),
-    ('Which stacks does it support?', 'The first rule sets cover Vite + React and Node + Express. Next.js, Django and mobile rule sets are coming next. Your standards travel with the project, so the same rules apply in every session.'),
+    ('Which stacks does it support?', 'The first rule sets cover Vite + React and Node + Express, and Next.js, Django and mobile rule sets are coming next. On another stack, such as Java, .NET, Go or Python, we write its rule set from your codebase and conventions during pilot setup, before the first feature. Your standards travel with the project, so the same rules apply in every session.'),
     ('Can our developers work alongside yours?', 'Yes. Upcore builds with the kit, tuned to your codebase and conventions. For joint teams, your developers and ours work under one rulebook, so the same rules and gates apply to everyone, whether the team is 1 person or 10.'),
     ('How much faster is it?', 'The kit maps each SDLC phase to new estimates, for example implementation in 1 to 3 days instead of 2 to 4 weeks per feature. These are illustrative estimates, and the pilot measures them on your team before you commit.'),
-    ('How do you handle security and intellectual property?', 'Five protections run in every lane: a secret scan on every commit, a package scan at step 7, a code scan at step 10, no AI access to .env files and a rule that outside text is information, never instructions. If a scanner cannot run, the commit is blocked. Code stays in your repositories, and our security and quality management are certified to ISO 27001 and ISO 9001. <a class="link" href="/security">Security details</a>'),
+    ('How do you handle security and intellectual property?', 'Five protections run in every lane: a secret scan on every commit, a package scan at step 7, a code scan at step 10, no AI access to .env files and a rule that outside text is information, never instructions. If a scanner cannot run, the commit is blocked. Builds run in your environment, on your servers or the machines you provide, and the AI runs on your own model accounts, so nothing is copied to Upcore machines. Our security and quality management are certified to ISO 27001 and ISO 9001. <a class="link" href="/security">Security details</a>'),
+    ('Who pays for the AI tools and model usage?', 'You do, directly. The AI tools and model usage run on your own accounts, so you see the spend as it happens and the keys and data stay under your control. Our fee covers the engineering work, and we agree it on the discovery call.'),
     ('Can our team take it over later?', 'Yes. The rulebook, the workflow and the checks live in your repository, and in a joint team your developers already work under the same rulebook as ours.'),
     ('How soon can a pilot start?', 'A first team can usually run a pilot within weeks. We agree length and pricing on the discovery call.'),
     ('How does this relate to AI Governance?', 'AI Governance controls the AI your teams already use, across engineering and beyond: tools, spend, data and an audit trail. AI-Native Engineering is how we build your features. You can start with either. <a class="link" href="/ai-engineering-governance">AI Governance</a>'),
     ('Is this the right service for us?', 'Choose AI Governance if you want AI use across the company inventoried and controlled, a Fractional FDE if you have one AI pilot to take to production, and a Fractional AI Officer if you haven&rsquo;t decided where AI should go yet.'),
-    ('Where is your team, and how do you work across time zones?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia, Mauritius and India. Working hours and your point of contact are agreed in the pilot plan.'),
+    ('Where is your team, and how do you work across time zones?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia, the UAE, New Zealand, Mauritius and India. Working hours and your point of contact are agreed in the pilot plan.'),
     ('What does it cost?', 'We don&rsquo;t publish a price list. You start with a one-team pilot on real features from your backlog, measured on time per feature, human minutes at gates and issues caught before merge. We agree pricing and terms on the discovery call, then send a written proposal with a fixed scope and price before any build starts.'),
 ]
 fq = ''.join(f'<details><summary>{a}<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>{b}</p></div></details>' for a, b in FAQ)
@@ -384,7 +418,7 @@ final = f'''<section class="band band--flow cta-band h-cta kit-final" aria-label
 <h2 id="cta-h" class="t-display" data-reveal>The AI executes. <span class="hl">People decide.</span></h2>
 <p class="t-lead" data-reveal style="--d:1">Book a 45-minute discovery call. We&rsquo;ll look at your codebase and conventions and send a written plan for a one-team pilot, whether or not we work together.</p>
 <div class="hero-ctas" data-reveal style="--d:2">{C.btn("cta_final", cls="btn btn--cyan")}</div>
-<p class="cta-alt" data-reveal style="--d:3">Not ready for a call? <a href="/lp/governance-index?utm_source=website&amp;utm_medium=ai-native-engineering&amp;utm_campaign=cta_secondary">Score your AI code governance in 2 minutes <span aria-hidden="true">&rarr;</span></a></p>
+<p class="cta-alt" data-reveal style="--d:3">Not ready for a call? <a href="/lp/governance-index">Score your AI code governance in 2 minutes <span aria-hidden="true">&rarr;</span></a></p>
 </div></section>'''
 
 page = '\n'.join([hero, problem, research, three, layers, rules, steps, hooks, security, docs, proof, lanes, pilot, faq, K.further_reading('aine'), final])

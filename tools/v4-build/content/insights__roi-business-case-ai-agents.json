@@ -57,7 +57,7 @@
   [
    "number-3-risk-cost-avoided",
    "Number 3: Risk Cost Avoided",
-   "<p>This is where most business cases get weak. They don't account for the costs that don't happen. The compliance risks that don't materialize. The SLA breaches that don't occur. The customer churn that doesn't happen. These are real costs that are just harder to quantify.</p>\n\n      <p>Example: a fintech company handles loan applications. Compliance risk is high, if they miss regulatory deadlines or documentation requirements, the regulator fines them. Currently, deadline tracking is manual: a person maintains a spreadsheet of key dates, sends reminders, follows up. Miss rate: 5% of deadlines slip. Average fine when a deadline slips: ₹25L. Average missed deadline per quarter: 3. Cost of missed compliance: ₹75L per quarter = ₹3 crore per year.</p>\n\n      <p>A <a href=\"/platform\">Deadline Tracker Agent</a> monitors all deadlines automatically, sends escalating reminders, and flags at-risk deadlines to a compliance officer before the deadline. Miss rate drops to 0.5% (99.5% of deadlines are met). You save 2.5 × ₹25L = ₹62.5L per quarter = ₹2.5 crore per year in fines avoided. That's Number 3.</p>\n\n      <p>Now the business case is: ₹27L labor savings + ₹5.4 crore revenue uplift + ₹2.5 crore compliance risk reduction = ₹8.17 crore in annual benefit, set against the implementation and running costs in your written proposal. These are illustrative figures, not a quote: your own baseline decides the case.</p>"
+   "<p>This is where most business cases get weak. They don't account for the costs that don't happen. The compliance risks that don't materialize. The SLA breaches that don't occur. The customer churn that doesn't happen. These are real costs that are just harder to quantify.</p>\n\n      <p>Example: a fintech company handles loan applications. Compliance risk is high, if they miss regulatory deadlines or documentation requirements, the regulator fines them. Currently, deadline tracking is manual: a person maintains a spreadsheet of key dates, sends reminders, follows up. Miss rate: 5% of deadlines slip. Average fine when a deadline slips: ₹25L. Average missed deadline per quarter: 3. Cost of missed compliance: ₹75L per quarter = ₹3 crore per year.</p>\n\n      <p>A <a href=\"/business-process-automation\">Deadline Tracker Agent</a> monitors all deadlines automatically, sends escalating reminders, and flags at-risk deadlines to a compliance officer before the deadline. Miss rate drops to 0.5% (99.5% of deadlines are met). You save 2.5 × ₹25L = ₹62.5L per quarter = ₹2.5 crore per year in fines avoided. That's Number 3.</p>\n\n      <p>Now the business case is: ₹27L labor savings + ₹5.4 crore revenue uplift + ₹2.5 crore compliance risk reduction = ₹8.17 crore in annual benefit, set against the implementation and running costs in your written proposal. These are illustrative figures, not a quote: your own baseline decides the case.</p>"
   ],
   [
    "how-to-frame-the-decision",
@@ -73,6 +73,7 @@
  "lead": "",
  "eyebrow": "Platform",
  "date_label": "",
+ "author": "saswata-sengupta",
  "kind": "framework",
  "h1": "How to Build the Business Case for AI Agents: The 3-Number Framework Your Finance Team Will Approve",
  "aside": [

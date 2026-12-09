@@ -82,7 +82,11 @@ def build(path):
         parts.append(K.final('Want this applied <span class="hl">to your business?</span>',
                              'Book a 45-minute discovery call. We&rsquo;ll look at where you are with AI and send a written plan, whether or not we work together.'))
     if legal:
-        ld = C.graph(key, [{'@type': 'WebPage', 'name': name, 'url': C.SITE + d['path'], 'about': {'@id': C.ORG_ID}, 'dateModified': '2026-10-07'}], crumb=name)
+        # dateModified follows the "Last updated: <d Month yyyy>" line the page shows (fixed 2026-10-07 before).
+        import datetime as _dt
+        _m = re.search(r'Last updated:\s*(\d{1,2} [A-Z][a-z]+ \d{4})', d.get('date_label') or '')
+        _mod = _dt.datetime.strptime(_m.group(1), '%d %B %Y').date().isoformat() if _m else '2026-10-07'
+        ld = C.graph(key, [{'@type': 'WebPage', 'name': name, 'url': C.SITE + d['path'], 'about': {'@id': C.ORG_ID}, 'dateModified': _mod}], crumb=name)
     else:
         ld = C.graph(key, A.ld_article(key, name, plain(d['meta']), mins, d['faq'] or None, published=published or None,
                                        modified=updated or None, author=author or None, reviewer=reviewer or None),

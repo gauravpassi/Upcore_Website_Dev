@@ -1,7 +1,9 @@
 """Homepage (2026-10-06 rethink; 2026-12-04 aligned with the Upcore AI Engineering Kit): one buyer, one story, one action.
-CTO/CIO lens: outcome hero with a real artifact (the login build at two human gates) -> proof strip -> problem ->
+CTO/CIO lens: outcome hero with a real artifact (the login build at two human gates) -> proof strip -> problem with
+independent research (2026-12-04) ->
 review-cost estimator -> how it works (the kit's four layers, artifacts not paragraphs) -> number-led proof ->
-the pilot -> security -> compact router -> 4 objection FAQs -> further reading (reading.py) -> final CTA.
+the pilot -> security (your environment, your AI accounts) -> compact router -> 6 objection FAQs -> further reading
+(reading.py) -> final CTA with the leadership line.
 Facts follow docs/BRAND-VOICE.md section 4: no auto-merge, no Jira/Linear install, no feature flags, no pods.
 Depth lives on /ai-native-engineering, /results and the segment pages.
 Run from the repo root: python tools/v4-build/build_home.py"""
@@ -11,7 +13,7 @@ import chrome as C
 import tools as TL
 import flow as FL
 import calm as K
-from v4parts import TESTIMONIALS
+from v4parts import TESTIMONIALS, LEADERS
 
 ARROW = C.ARROW
 CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -75,10 +77,15 @@ PAINS = [('neck', 'Review becomes the bottleneck', 'Thousands of AI-written line
          ('drift', 'The AI guesses your standards', 'Every session starts blank. It picks a library, a pattern or a session strategy without asking.'),
          ('blind', 'Nobody signed off', 'No record of who instructed the AI, what it decided or who approved it.')]
 pains = ''.join(f'<li data-reveal style="--d:{i}"><svg class="h-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{ICON[k]}</svg><span class="h-n">0{i + 1}</span><h3>{t}</h3><p>{p}</p></li>' for i, (k, t, p) in enumerate(PAINS))
+EVIDENCE = [('45%', 'of test cases where AI-written code introduced a top-10 security flaw', 'Veracode, GenAI Code Security Report, 2025'),
+            ('46%', 'of developers distrust the accuracy of AI output', 'Stack Overflow Developer Survey, 2025'),
+            ('7.2%', 'estimated drop in delivery stability for every 25% rise in AI adoption', 'Google DORA, 2024 &middot; a correlation, not proof of cause')]
+evidence = ''.join(f'<li data-reveal style="--d:{i}"><b>{n}</b><p>{t}</p><cite>{c}</cite></li>' for i, (n, t, c) in enumerate(EVIDENCE))
 problem = f'''<section class="h-sec" aria-labelledby="prob-h"><div class="wrap">
 {eyebrow("The problem")}
 <h2 id="prob-h" class="h-h2" data-reveal>AI coding is fast. <span class="mute">But it guesses.</span></h2>
-<ol class="h-pains">{pains}</ol></div></section>'''
+<ol class="h-pains">{pains}</ol>
+<ul class="h-evidence" aria-label="Independent research">{evidence}</ul></div></section>'''
 
 # ------------------------------------------------------------------ 2b. estimator: the visitor puts a number on today's review load
 FIELDS = [('eng', 'Engineers using AI coding tools', 5, 300, 5, 40, ''),
@@ -140,13 +147,13 @@ how = f'''<section class="h-sec h-sec--alt" id="how" aria-labelledby="how-h"><di
 <div class="h-head"><h2 id="how-h" class="h-h2" data-reveal>Four layers keep the AI on your standards.</h2>
 <p class="h-lead" data-reveal style="--d:1">The Upcore AI Engineering Kit. Your standards travel with the project, the AI follows them in every session and a person approves every risky step.</p></div>
 {STORY}
-<div class="h-works"><span>Runs with Claude Code in your repository &middot; checks by Gitleaks, pnpm audit and Semgrep</span><a class="link" href="{C.URL["aine"]}#pipeline">See the 11 steps</a></div>
+<div class="h-works"><span>Runs with Claude Code in your environment, on your AI accounts &middot; checks by Gitleaks, pnpm audit and Semgrep</span><a class="link" href="{C.URL["aine"]}#pipeline">See the 11 steps</a></div>
 </div></section>'''
 
 # ------------------------------------------------------------------ 4. proof (number-led; anonymised, 2026-10-08)
 RESULTS = [('Engineering', '4.9&#9733;', 'App Store rating, 89 ratings', 'A booking and payments app for barbers, built with AI-first engineering', 'United Kingdom'),
-           ('Automation', '60%+', 'fewer delivery-support tickets', 'A national retailer: a WhatsApp order-status agent', 'South Africa'),
-           ('Automation', '&asymp;$210K', 'a year of licensed tooling replaced', 'An automotive compliance firm: a compliance-check agent', 'India')]
+           ('Engineering', 'Rehired', 'to add test and DevOps agents to their release pipeline', 'A dental implant network across nine states', 'United States'),
+           ('Automation', '60%+', 'fewer delivery-support tickets', 'A national retailer: a WhatsApp order-status agent', 'South Africa')]
 res = ''.join(f'<li data-reveal style="--d:{i}"><span class="h-tag">{tg}</span><b data-count>{n}</b><span class="what">{w}</span><span class="who">{who} &middot; {geo}</span></li>' for i, (tg, n, w, who, geo) in enumerate(RESULTS))
 q = TESTIMONIALS['eng'][0]
 quote_txt = 'I have worked with Upcore many times on projects big and small. Their expertise, network, and professionalism is second to none.'
@@ -179,7 +186,7 @@ pilot = f'''<section class="h-sec" id="pilot" aria-labelledby="pilot-h"><div cla
 <ul>{"".join(f"<li>{m}</li>" for m in MEASURES)}</ul><span class="h-measures-note">Time savings in our materials are illustrative until your pilot measures them.</span></div></div></section>'''
 
 # ------------------------------------------------------------------ 5b. security, visible rather than buried in the FAQ
-SEC = [('<path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="M9 13h6"/>', 'Your code stays yours', 'It stays in your repositories. The AI is denied access to .env files.'),
+SEC = [('<path d="M4 7h16v12H4z"/><path d="M8 7V5h8v2"/><path d="M9 13h6"/>', 'Your code stays in your environment', 'Builds run on your servers or the machines you provide, on your own AI accounts. Nothing is copied to Upcore machines, and the AI is denied access to .env files.'),
        ('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>', 'Not used to train models', 'Model providers are configured so your data is never used for training.'),
        ('<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>', 'Scans that fail closed', 'Secret, package and code scans at every commit and gate. If a scanner can&rsquo;t run, the commit is blocked.'),
        ('<circle cx="12" cy="9" r="5"/><path d="m8.5 13-1.5 8 5-3 5 3-1.5-8"/>', 'Certified processes', 'ISO 27001 and ISO 9001 certified, with delivery run to CMMI Level 3.')]
@@ -206,8 +213,10 @@ router = f'''<section class="h-sec h-sec--tight" id="who-we-help" aria-labelledb
 
 # ------------------------------------------------------------------ 7. objections
 FAQ = [('How is this different from giving developers Copilot or Cursor?', 'Those tools generate code. The kit is the governed process around the AI: your rulebook loaded before any code, an 11-step workflow with four human gates, checks that block on every edit, scans that fail closed and a written trail for every feature. Without that process, AI-written code still depends on someone catching its guesses in review.'),
-       ('Do we have to change our stack?', 'The kit runs with Claude Code inside your repository. The first rule sets cover Vite + React and Node + Express; Next.js, Django and mobile rule sets are coming next. Documentation can mirror to a Google Drive folder your managers already use.'),
-       ('Where is your team, and how do you handle time zones?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia, Mauritius and India. Working hours and your point of contact are agreed in the pilot plan.'),
+       ('Do we have to change our stack?', 'No. The kit runs with Claude Code in your environment. The first rule sets cover Vite + React and Node + Express, with Next.js, Django and mobile next; for another stack, such as Java, .NET, Go or Python, we write its rule set from your codebase during pilot setup. Documentation can mirror to a Google Drive folder your managers already use.'),
+       ('Who pays for the AI tools and model usage?', 'You do, directly. The AI tools and model usage run on your own accounts, so you see the spend as it happens and your keys and data stay under your control. Our fee covers the engineering work.'),
+       ('Can our team take it over later?', 'Yes. The rulebook, the workflow and the checks live in your repository, and your developers can work under the same rulebook as ours from the first pilot.'),
+       ('Where is your team, and how do you handle time zones?', 'Our delivery team is in India, with clients in the USA, UK, South Africa, Australia, the UAE, New Zealand, Mauritius and India. Working hours and your point of contact are agreed in the pilot plan.'),
        ('What does it cost?', 'We don&rsquo;t publish a price list. You start with a one-team pilot measured on time per feature, human minutes at gates and issues caught before merge. After the discovery call you get a written proposal with a fixed scope and price before any build starts.')]
 fq = ''.join(f'<details><summary>{a}<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>{b}</p></div></details>' for a, b in FAQ)
 faq = f'''<section class="h-sec" aria-labelledby="faq-h"><div class="wrap h-faq">
@@ -219,7 +228,8 @@ final = f'''<section class="band band--flow cta-band h-cta" aria-labelledby="cta
 <h2 id="cta-h" class="t-display" data-reveal>The AI executes. <span class="hl">People decide.</span></h2>
 <p class="t-lead" data-reveal style="--d:1">Book a 45-minute discovery call. We&rsquo;ll look at your codebase and conventions and send a written plan for a one-team pilot, whether or not we work together.</p>
 <div class="hero-ctas" data-reveal style="--d:2">{C.btn("cta_final", cls="btn btn--cyan")}</div>
-<p class="cta-alt" data-reveal style="--d:3">Not ready for a call? <a href="/lp/governance-index?utm_source=website&amp;utm_medium=home&amp;utm_campaign=cta_secondary">Score your AI code governance in 2 minutes <span aria-hidden="true">&rarr;</span></a></p>
+<p class="cta-alt" data-reveal style="--d:3">Not ready for a call? <a href="/lp/governance-index">Score your AI code governance in 2 minutes <span aria-hidden="true">&rarr;</span></a></p>
+{LEADERS}
 </div></section>'''
 
 home = '\n'.join([hero, problem, estimate, how, proof, pilot, security, router, faq, K.further_reading('home'), final])

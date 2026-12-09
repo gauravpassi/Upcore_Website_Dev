@@ -98,12 +98,17 @@ PAGES = [
      'What it takes to build an AI-native engineering process in-house, when that is the right call and when bringing in Upcore saves time. An honest comparison.',
      ('AI-native engineering vs AI coding tools', C.URL['cmp-tools']))]
 
+# Byline and dates (2026-12-04): both pages first went live 2026-10-07 and were revised in the December overhaul.
+AUTHOR, PUBLISHED, UPDATED = 'saswata-sengupta', '2026-10-07', '2026-12-04'
+import authors as AU
+
 for key, fname, crumb, h1, lead, secs, faqs, title, meta, other in PAGES:
     aside = f'<div class="ar-aside-cta"><p class="h-col">Also compare</p><a class="link" href="{other[1]}">{other[0]}</a></div>'
-    hero, body, mins = A.page(TRAIL(crumb), 'Comparison', h1, lead, secs, meta_line='<span>Updated December 2026</span>', aside=aside)
+    hero, body, mins = A.page(TRAIL(crumb), 'Comparison', h1, lead, secs, meta_line=A.byline(AUTHOR, PUBLISHED, UPDATED), aside=aside)
     faq = K.faq(faqs, 'Common questions.')
     final = K.final('Measure it on <span class="hl">one team first.</span>',
                     'Book a 45-minute discovery call. We&rsquo;ll review your delivery process and outline a pilot on one team, whether or not we work together.',
                     f'Not ready for a call? <a href="{C.URL["guide-aine"]}">Read the guide to AI-native engineering <span aria-hidden="true">&rarr;</span></a>')
-    ld = C.graph(key, A.ld_article(key, crumb, meta, mins, faqs), crumb=crumb, parents=[('Insights', C.FINAL_URL['insights'])])
-    print(key, C.write(fname, key, title, meta, '\n'.join([hero, body, faq, final]), active='insights', ld=ld, group='comparison', spine=False, main_cls='is-calm'))
+    ld = C.graph(key, A.ld_article(key, crumb, meta, mins, faqs, published=PUBLISHED, modified=UPDATED, author=AUTHOR), crumb=crumb, parents=[('Insights', C.FINAL_URL['insights'])])
+    print(key, C.write(fname, key, title, meta, '\n'.join([hero, body, faq, final]), active='insights', ld=ld, group='comparison', spine=False, main_cls='is-calm',
+                         article={'published': PUBLISHED, 'modified': UPDATED, 'author': AU.PEOPLE[AUTHOR]['name']}))

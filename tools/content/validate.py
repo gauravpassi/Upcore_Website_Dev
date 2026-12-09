@@ -200,7 +200,7 @@ def check(fn, strict_flag, built, all_paths, pending):
     if strict:
         if len(internal) < 3:
             E(f'strict: {len(internal)} internal links in the body (want 3+, one to a service page)')
-        if not any(h.split('#')[0] in ('/ai-native-engineering', '/ai-engineering-governance', '/platform', '/fractional-ai-officer',
+        if not any(h.split('#')[0] in ('/ai-native-engineering', '/ai-engineering-governance', '/business-process-automation', '/fractional-ai-officer',
                                        '/forward-deployed-engineer') for h in internal):
             E('strict: no link to a service page in the body')
         stat_like = re.findall(r'\b\d+(?:\.\d+)?\s?%|\$\s?\d', plain(''.join(s[2] for s in d['sections'])))

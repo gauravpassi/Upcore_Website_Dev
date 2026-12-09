@@ -184,4 +184,21 @@ function dropUnaskedResults(reply, question) {
   return out.length > 40 ? { reply: out, dropped } : { reply, dropped: 0 };
 }
 
-module.exports = { checkInput, checkOutput, normalize, numbersIn, SAFE, SERIOUS, WHY, safeFor, dropUnaskedResults };
+// Reply time (2026-12-09): the published promise is "within 24 hours". Models embroider it ("the next business day,
+// even on weekends"), so a sentence or bullet about replying that adds business days or weekends is dropped.
+const REPLYISH = /\b(repl(y|ies|ied)|respon(d|se|ses)|hear back|get back|answer(ed)?)\b/i;
+const REPLY_EXTRA = /\b(next business day|business days?|weekends?)\b/i;
+function dropReplyTimeExtras(reply) {
+  if (!reply || !REPLY_EXTRA.test(reply)) return { reply, dropped: 0 };
+  let dropped = 0;
+  const lines = reply.split('\n').map((line) => {
+    if (!REPLY_EXTRA.test(line)) return line;
+    if (/^\s*[-*•]\s/.test(line)) { if (REPLYISH.test(line)) { dropped++; return null; } return line; }
+    const kept = line.split(/(?<=[.?])\s+(?=[A-Z\[])/).filter((s) => { const bad = REPLY_EXTRA.test(s) && REPLYISH.test(s); if (bad) dropped++; return !bad; });
+    return kept.length ? kept.join(' ') : null;
+  }).filter((l) => l !== null);
+  const out = lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return out.length > 20 ? { reply: out, dropped } : { reply, dropped: 0 };
+}
+
+module.exports = { checkInput, checkOutput, normalize, numbersIn, SAFE, SERIOUS, WHY, safeFor, dropUnaskedResults, dropReplyTimeExtras };

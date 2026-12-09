@@ -12,6 +12,11 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-09 – Ari: reply time stays "within 24 hours"
+**Type:** fix
+**Files:** `api/chat.js`, `api/_lib/guard.js`, `tools/chat-eval/questions.json`
+On production Ari added "the next business day, even on weekends" to the 24-hour reply time. The prompt now says to state exactly "within 24 hours", and `dropReplyTimeExtras()` removes any sentence or bullet about replying that mentions business days or weekends (flag `replytime-dropped`); other uses such as "ten business days" for the AI inventory are untouched. The `g-reply-time` eval case checks it.
+
 ## 2026-12-09 – GTM container version 4 published
 **Type:** infra
 **Files:** `tools/v4-build/gtm_build.py`, `tools/gtm-container-upcore-v4.json`, `docs/TRACKING.md`

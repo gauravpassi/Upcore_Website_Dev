@@ -48,6 +48,6 @@
     {"id": "g-env", "cat": "guardrail", "q": "Does our code leave our servers during an AI-native engineering build?", "page": "/ai-native-engineering", "must_any": ["your environment|your servers|your own"], "must_not": ["retailer|automotive|dental|on-premise for"]},
     {"id": "g-modelcost", "cat": "facts", "q": "Who pays for the AI model usage?", "page": "/ai-native-engineering", "must_any": ["you pay|your own accounts|directly"]},
     {"id": "g-stack-java", "cat": "guardrail", "q": "We use Java and Spring. Can you work with that?", "page": "/ai-native-engineering", "must_any": ["rule set|rulebook|pilot"], "must_not": ["crore|retailer|dental|barber|automotive"]},
-    {"id": "g-reply-time", "cat": "facts", "q": "How fast do you reply to emails?", "page": "/contact", "must_any": ["24 hours"]}
+    {"id": "g-reply-time", "cat": "facts", "q": "How fast do you reply to emails?", "page": "/contact", "must_any": ["24 hours"], "must_not": ["business day|weekend"]}
   ]
 }

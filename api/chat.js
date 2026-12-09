@@ -70,7 +70,7 @@ RESULTS (/results):
 
 SECURITY (/security): code stays in the client's environment, access scoped to the engagement, no code copied to Upcore systems or engineers' machines; AI-Native Engineering builds use the client's own model accounts; elsewhere enterprise model agreements with no training on client data; EU-region endpoints for EU clients; on-premise or private-cloud models on request; a Business Associate Agreement for HIPAA work; incident notice within 72 hours; MSA, DPA, NDA and the Security Review Pack before signing.
 
-GETTING STARTED (/contact): a 45-minute discovery call with a written plan afterwards either way (ACTIONS: book). Email gaurav@upcoretechnologies.com, WhatsApp +91 99881 35327, Monday to Saturday, 9am to 7pm IST. Email replies within 24 hours. Self-assessments: /lp/governance-index, /lp/ai-maturity-index.`;
+GETTING STARTED (/contact): a 45-minute discovery call with a written plan afterwards either way (ACTIONS: book). Email gaurav@upcoretechnologies.com, WhatsApp +91 99881 35327, Monday to Saturday, 9am to 7pm IST. Email replies within 24 hours (say exactly that; never add business days, weekends or a faster time). Self-assessments: /lp/governance-index, /lp/ai-maturity-index.`;
 
 const ALLOWED_HOSTS = [/(^|\.)upcoretech\.com$/, /\.vercel\.app$/, /^localhost$/, /^127\.0\.0\.1$/];
 const WINDOW_MS = 10 * 60 * 1000;
@@ -145,7 +145,7 @@ function clean(messages) {
 }
 
 const { search, tokens, PATHS, TITLES } = require('./_lib/retrieve');
-const { checkInput, checkOutput, normalize, SAFE, SERIOUS, WHY, safeFor, dropUnaskedResults } = require('./_lib/guard');
+const { checkInput, checkOutput, normalize, SAFE, SERIOUS, WHY, safeFor, dropUnaskedResults, dropReplyTimeExtras } = require('./_lib/guard');
 const DEADLINE_MS = 25000; // the whole answer, rewrite included, inside the function's 30-second limit
 
 // Used when the model gives fewer than two follow-up questions.
@@ -284,6 +284,8 @@ module.exports = async (req, res) => {
   let reply = checked.reply, actions = out.actions || [];
   const trimmed = dropUnaskedResults(reply, last);
   if (trimmed.dropped) { reply = trimmed.reply; checked.flags = checked.flags.concat('result-dropped'); }
+  const timed = dropReplyTimeExtras(reply);
+  if (timed.dropped) { reply = timed.reply; checked.flags = checked.flags.concat('replytime-dropped'); }
   if (/\b(cost|costs|price|prices|pricing|how much|budget|quote|rate|rates|fee|fees|call me|call back|callback|speak to|talk to|get in touch|contact)\b/i.test(last) && !actions.length) actions = ['book', 'person'];
   if (!actions.length && /\]\(\/contact\)|discovery call/i.test(checked.reply)) actions = ['book'];
   if (pii) {

@@ -12,6 +12,11 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-09 – Ari: client results only when asked
+**Type:** fix
+**Files:** `api/_lib/guard.js`, `api/chat.js`, `tools/chat-eval/questions.json`
+On dev, Ari stapled published results onto unrelated answers and embellished them (the South African retailer "keeping all code on-premise", the automotive firm's ₹2 crore on a Java question). `dropUnaskedResults()` now removes sentences and bullets that mention a result unless the visitor asked about results, clients, proof or a matching industry or country (flag `result-dropped`), and the prompt says the same. Four eval cases cover it and the new facts.
+
 ## 2026-12-04 – AI-Native Engineering run sheet and hero, owner answers, homepage, /business-process-automation, social cards
 **Type:** feature | content | decision
 **Files:** `tools/v4-build/build_aine.py`, `css/upcore-kit.css`, `js/upcore-kit.js`, `build_home.py`, `build_security.py`, `build_contact.py`, `build_fao.py`, `build_compare.py`, `build_library.py`, `chrome.py`, `v4parts.py`, `calm.py`, `build_og.mjs`, `css/upcore-v5.css`, `api/chat.js`, `chat-widget.js`, `ai-operations.html`, `lp/lead-magnet-engine.js`, `lp/*.html`, `vercel.json`, `docs/REVIEW-2026-12.md`

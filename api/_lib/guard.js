@@ -165,4 +165,23 @@ function safeFor(flags) {
   return SAFE.other;
 }
 
-module.exports = { checkInput, checkOutput, normalize, numbersIn, SAFE, SERIOUS, WHY, safeFor };
+// Client results only when asked (2026-12-09): models like to staple a result onto unrelated answers ("we did the same for
+// a retailer in South Africa, keeping all code on-premise"), which invents how a result was delivered. Unless the
+// visitor asked about results, clients, proof, examples or a matching industry or country, sentences and bullets that
+// mention a published result are dropped from the reply.
+const RESULT_REF = /\b(national (food and fashion )?retailer|food and fashion retailer|automotive compliance|residential developer|creator[- ]marketing|luxury real estate|short-stay|dental implant|wealth manager|employer[- ]of[- ]record|staffing firm|barbers?\b|booking and payments app|field[- ]service|app store|crore|\$?210,?000|10,000\+? queries|delivery-support tickets|rehired)/i;
+const ASKS_RESULTS = /\b(results?|proof|examples?|case stud|clients?|customers?|references?|worked with|track record|portfolio|done (this|it|that) before|experience|similar|testimonials?|reviews?|retail\w*|e-?commerce|real estate|property|dental|health\w*|wealth|financ\w*|staffing|automotive|compliance firm|saas|south africa|mauritius|uk|britain|australia|india|usa|united states|america)\b/i;
+function dropUnaskedResults(reply, question) {
+  if (!reply || ASKS_RESULTS.test(question || '') || !RESULT_REF.test(reply)) return { reply, dropped: 0 };
+  let dropped = 0;
+  const lines = reply.split('\n').map((line) => {
+    if (!RESULT_REF.test(line)) return line;
+    if (/^\s*[-*•]\s/.test(line)) { dropped++; return null; }
+    const kept = line.split(/(?<=[.?])\s+(?=[A-Z\[])/).filter((s) => { const bad = RESULT_REF.test(s); if (bad) dropped++; return !bad; });
+    return kept.length ? kept.join(' ') : null;
+  }).filter((l) => l !== null);
+  const out = lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return out.length > 40 ? { reply: out, dropped } : { reply, dropped: 0 };
+}
+
+module.exports = { checkInput, checkOutput, normalize, numbersIn, SAFE, SERIOUS, WHY, safeFor, dropUnaskedResults };

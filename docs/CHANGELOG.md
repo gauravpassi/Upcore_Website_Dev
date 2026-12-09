@@ -12,6 +12,11 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-09 – Legal article: unsourced salary figure removed
+**Type:** content
+**Files:** `tools/v4-build/content/insights__legal-ai-contract-review.json`
+The "₹25-40L per year fully loaded" junior-associate cost had no source (owner chose to remove it); the sentence now tells the reader to set an AI system against their own firm's fully loaded associate cost. Owner decisions the same day: the two rewritten guides stay live with "Drafted with AI assistance." until Saswata reviews them; production secrets stay as they are for now.
+
 ## 2026-12-09 – Homepage consistency pass before production
 **Type:** design | content
 **Files:** `tools/v4-build/build_home.py`, `css/upcore-v5.css`, `tools/v4-build/build_library.py`, `tools/content/validate.py`, `content/learn__ai-workforce-platform.json`, `content/learn__how-ai-agents-work.json`, `chrome.py`

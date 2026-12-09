@@ -80,12 +80,13 @@ pains = ''.join(f'<li data-reveal style="--d:{i}"><svg class="h-ico" viewBox="0 
 EVIDENCE = [('45%', 'of test cases where AI-written code introduced a top-10 security flaw', 'Veracode, GenAI Code Security Report, 2025'),
             ('46%', 'of developers distrust the accuracy of AI output', 'Stack Overflow Developer Survey, 2025'),
             ('7.2%', 'estimated drop in delivery stability for every 25% rise in AI adoption', 'Google DORA, 2024 &middot; a correlation, not proof of cause')]
-evidence = ''.join(f'<li data-reveal style="--d:{i}"><b>{n}</b><p>{t}</p><cite>{c}</cite></li>' for i, (n, t, c) in enumerate(EVIDENCE))
+# Same stat list as /ai-engineering-governance and /fractional-ai-officer (.gv-stats), beside the heading like the
+# Fractional AI Officer page's "The gap" section, so the homepage uses no one-off component (2026-12-09).
+evidence = ''.join(f'<div><dt>{n}</dt><dd>{t} <span>{c}</span></dd></div>' for n, t, c in EVIDENCE)
 problem = f'''<section class="h-sec" aria-labelledby="prob-h"><div class="wrap">
-{eyebrow("The problem")}
-<h2 id="prob-h" class="h-h2" data-reveal>AI coding is fast. <span class="mute">But it guesses.</span></h2>
-<ol class="h-pains">{pains}</ol>
-<ul class="h-evidence" aria-label="Independent research">{evidence}</ul></div></section>'''
+<div class="h-head"><div>{eyebrow("The problem")}<h2 id="prob-h" class="h-h2" data-reveal>AI coding is fast. <span class="mute">But it guesses.</span></h2></div>
+<dl class="gv-stats fo-stats" data-reveal style="--d:1">{evidence}</dl></div>
+<ol class="h-pains">{pains}</ol></div></section>'''
 
 # ------------------------------------------------------------------ 2b. estimator: the visitor puts a number on today's review load
 FIELDS = [('eng', 'Engineers using AI coding tools', 5, 300, 5, 40, ''),

@@ -18,7 +18,7 @@ import authors as AU  # noqa: E402
 REQUIRED = {'file': str, 'path': str, 'title': str, 'meta': str, 'robots': str, 'published': str, 'faq': list,
             'related': list, 'stats': list, 'sections': list, 'lead': str, 'eyebrow': str, 'date_label': str,
             'kind': str, 'h1': str, 'aside': list}
-OPTIONAL = {'author': str, 'reviewer': str, 'updated': str, 'ai_assisted': bool, 'sources': list, 'backlog_id': str}
+OPTIONAL = {'author': str, 'reviewer': str, 'updated': str, 'ai_assisted': bool, 'sources': list, 'backlog_id': str, 'reviewed': bool}  # reviewed: false until the named person has read it (2026-12-09)
 KINDS = {'guide', 'comparison', 'framework', 'playbook'}
 SECTIONS = {'insights', 'learn', 'compare'}
 TAGS = {'p', 'h3', 'h4', 'ul', 'ol', 'li', 'strong', 'b', 'em', 'br', 'a', 'div', 'span', 'table', 'thead', 'tbody',

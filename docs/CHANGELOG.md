@@ -12,6 +12,12 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-09 – Homepage consistency pass before production
+**Type:** design | content
+**Files:** `tools/v4-build/build_home.py`, `css/upcore-v5.css`, `tools/v4-build/build_library.py`, `tools/content/validate.py`, `content/learn__ai-workforce-platform.json`, `content/learn__how-ai-agents-work.json`, `chrome.py`
+- Compared the homepage with every page (desktop and phone). Its research figures now use the shared stat list (`.gv-stats.fo-stats`) beside the heading, exactly like /fractional-ai-officer's "The gap"; the one-off `.h-evidence` row is gone. The "How it works" steps are tighter (`min(40vh,360px)`), as they were sparser than any other section. `V` 33.
+- New optional article field `"reviewed": false`: the disclosure reads "Drafted with AI assistance." without claiming a review until the named person has read it. Set on the two rewritten guides (R08, R12); remove it once Saswata has reviewed them.
+
 ## 2026-12-09 – Ari: client results only when asked
 **Type:** fix
 **Files:** `api/_lib/guard.js`, `api/chat.js`, `tools/chat-eval/questions.json`

@@ -867,7 +867,7 @@ a.btn--cyan:hover{box-shadow:none;}
    path to results + measures, security strip.
    ========================================================================== */
 .h-hero + .h-sec{padding-top:clamp(64px,7vw,104px);}
-.story-step{min-height:min(52vh,480px);}
+.story-step{min-height:min(40vh,360px);}  /* 2026-12-09: was min(52vh,480px), which left the steps sparser than any other section */
 
 /* estimator */
 .h-calc-sec{background:linear-gradient(180deg,var(--canvas),var(--paper));}
@@ -2387,13 +2387,6 @@ body{font-size:var(--fs-md);line-height:1.6;}
 .fl-log li.is-old,.fl-log li.is-old code,.fl-log li.is-old em,.fl-log .r-hi.is-old em{color:#5D6B73;}
 /* quiz pages: the engine re-renders and grows the page after load; reserving a screen keeps the footer from jumping (CLS) */
 #lm-root{min-height:calc(100svh - 120px);}
-
-/* Homepage problem, 2026-12-04: independent research under the three pains (same sources as /ai-native-engineering). */
-.h-evidence{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin:clamp(40px,5vw,64px) 0 0;padding:28px 0 0;border-top:1px solid var(--hair);}
-.h-evidence b{display:block;font-size:var(--fs-h3);line-height:1;font-weight:600;letter-spacing:-.035em;color:var(--ink);}
-.h-evidence p{margin:12px 0 0;max-width:34ch;font-size:var(--fs-sm);line-height:1.5;color:var(--muted);}
-.h-evidence cite{display:block;margin-top:10px;font:500 var(--fs-micro)/1.45 var(--f-mono);font-style:normal;color:var(--muted);}
-@media (max-width:760px){.h-evidence{grid-template-columns:1fr;gap:24px;}}
 
 /* Insights hub topic groups (2026-12-04, moved from build_insights.py): jump links, group spacing, and a topic
    with no visible rows after filtering is hidden. */

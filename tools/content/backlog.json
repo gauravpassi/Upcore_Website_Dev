@@ -1449,7 +1449,7 @@
     {
       "id": "R08",
       "type": "refresh",
-      "status": "in_review",
+      "status": "published",
       "drafted": "2026-12-04",
       "queue": 23,
       "week": 8,
@@ -2164,7 +2164,7 @@
     {
       "id": "R12",
       "type": "refresh",
-      "status": "in_review",
+      "status": "published",
       "drafted": "2026-12-04",
       "queue": 35,
       "week": 12,

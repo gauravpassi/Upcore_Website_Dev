@@ -1,6 +1,6 @@
 {
   "exportFormatVersion": 2,
-  "exportTime": "2026-10-07 17:01:52",
+  "exportTime": "2026-12-09 14:37:48",
   "containerVersion": {
     "path": "accounts/6000000000/containers/200000000/versions/0",
     "accountId": "6000000000",
@@ -15,7 +15,7 @@
       "usageContext": [
         "WEB"
       ],
-      "fingerprint": "1791372712564",
+      "fingerprint": "1796807268446",
       "tagManagerUrl": "",
       "tagIds": [
         "GTM-MH5PB32L"
@@ -25,7 +25,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "tagId": "1",
         "name": "Google tag - GA4 (G-TVRF5M70ES)",
         "type": "googtag",
@@ -86,7 +86,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "tagId": "2",
         "name": "Google tag - Google Ads (AW-16546427858)",
         "type": "googtag",
@@ -111,7 +111,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "tagId": "3",
         "name": "Conversion Linker",
         "type": "gclidw",
@@ -146,7 +146,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "tagId": "4",
         "name": "GA4 event - V4 site events",
         "type": "gaawe",
@@ -499,6 +499,36 @@
                     "value": "{{DLV - action}}"
                   }
                 ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "result"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - result}}"
+                  }
+                ]
+              },
+              {
+                "type": "MAP",
+                "map": [
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameter",
+                    "value": "kind"
+                  },
+                  {
+                    "type": "TEMPLATE",
+                    "key": "parameterValue",
+                    "value": "{{DLV - kind}}"
+                  }
+                ]
               }
             ]
           }
@@ -517,7 +547,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "tagId": "5",
         "name": "Microsoft Clarity (xtvhi9nvqa)",
         "type": "html",
@@ -559,7 +589,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "triggerId": "11",
         "name": "Init - V4 pages (tagging=gtm)",
         "type": "INIT",
@@ -584,7 +614,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "triggerId": "12",
         "name": "Page view - V4 pages (tagging=gtm)",
         "type": "PAGEVIEW",
@@ -609,7 +639,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "triggerId": "13",
         "name": "CE - V4 site events",
         "type": "CUSTOM_EVENT",
@@ -651,7 +681,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "triggerId": "14",
         "name": "CE - consent_update",
         "type": "CUSTOM_EVENT",
@@ -695,7 +725,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "101",
         "name": "DLV - tagging",
         "type": "v",
@@ -721,7 +751,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "102",
         "name": "DLV - content_group",
         "type": "v",
@@ -747,7 +777,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "103",
         "name": "DLV - cta_id",
         "type": "v",
@@ -773,7 +803,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "104",
         "name": "DLV - cta_type",
         "type": "v",
@@ -799,7 +829,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "105",
         "name": "DLV - cta_section",
         "type": "v",
@@ -825,7 +855,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "106",
         "name": "DLV - cta_text",
         "type": "v",
@@ -851,7 +881,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "107",
         "name": "DLV - cta_url",
         "type": "v",
@@ -877,7 +907,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "108",
         "name": "DLV - page_path",
         "type": "v",
@@ -903,7 +933,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "109",
         "name": "DLV - percent_scrolled",
         "type": "v",
@@ -929,7 +959,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "110",
         "name": "DLV - section_id",
         "type": "v",
@@ -955,7 +985,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "111",
         "name": "DLV - section_title",
         "type": "v",
@@ -981,7 +1011,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "112",
         "name": "DLV - tab_id",
         "type": "v",
@@ -1007,7 +1037,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "113",
         "name": "DLV - method",
         "type": "v",
@@ -1033,7 +1063,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "114",
         "name": "DLV - menu",
         "type": "v",
@@ -1059,7 +1089,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "115",
         "name": "DLV - faq_question",
         "type": "v",
@@ -1085,7 +1115,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "116",
         "name": "DLV - open_seconds",
         "type": "v",
@@ -1111,7 +1141,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "117",
         "name": "DLV - iframe_engaged",
         "type": "v",
@@ -1137,7 +1167,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "118",
         "name": "DLV - seconds_to_engage",
         "type": "v",
@@ -1163,7 +1193,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "119",
         "name": "DLV - load_count",
         "type": "v",
@@ -1189,7 +1219,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "120",
         "name": "DLV - lead_source",
         "type": "v",
@@ -1215,7 +1245,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "121",
         "name": "DLV - topic",
         "type": "v",
@@ -1241,7 +1271,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "122",
         "name": "DLV - source",
         "type": "v",
@@ -1267,7 +1297,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "123",
         "name": "DLV - mode",
         "type": "v",
@@ -1293,7 +1323,7 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "124",
         "name": "DLV - action",
         "type": "v",
@@ -1319,8 +1349,60 @@
       {
         "accountId": "6000000000",
         "containerId": "200000000",
-        "fingerprint": "1791372712564",
+        "fingerprint": "1796807268446",
         "variableId": "125",
+        "name": "DLV - result",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "event_params.result"
+          }
+        ],
+        "formatValue": {}
+      },
+      {
+        "accountId": "6000000000",
+        "containerId": "200000000",
+        "fingerprint": "1796807268446",
+        "variableId": "126",
+        "name": "DLV - kind",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "event_params.kind"
+          }
+        ],
+        "formatValue": {}
+      },
+      {
+        "accountId": "6000000000",
+        "containerId": "200000000",
+        "fingerprint": "1796807268446",
+        "variableId": "127",
         "name": "JS - traffic_type",
         "type": "jsm",
         "parameter": [
@@ -1365,7 +1447,7 @@
         "name": "Event"
       }
     ],
-    "fingerprint": "1791372712564",
+    "fingerprint": "1796807268446",
     "tagManagerUrl": ""
   }
 }

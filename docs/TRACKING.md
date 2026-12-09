@@ -43,13 +43,13 @@ Shared senders (all check `window.upcGTM` first):
 | `consent_update` | cookie banner choice | `consent_choice` (dataLayer only) |
 
 
-> **2026-12-04:** `chat_tease` and `kit_gate_try` were added to the "V4 site events" trigger regex in `tools/gtm-container-upcore-v4.json`. They reach GA4 only after that container is re-imported and published.
+> **2026-12-04 / 12-09:** `chat_tease` (param `kind`) and `kit_gate_try` (param `result`) are in the "V4 site events" trigger and `gtm_build.py` (`EVENTS`/`PARAMS`), and live since container version 4 (2026-12-09).
 
 ## 3. GTM container: import & publish
 
 File: [`tools/gtm-container-upcore-v4.json`](../tools/gtm-container-upcore-v4.json) (regenerate with `python tools/v4-build/gtm_build.py`).
 
-Contents: Google tag GA4 `G-TVRF5M70ES` (with `content_group` and `traffic_type`), Google tag Ads `AW-16546427858`, Conversion Linker, one GA4 event tag (`{{Event}}`) for every event in §2 except `booking_completed`, Microsoft Clarity (Custom HTML, requires `analytics_storage`, re-fires on `consent_update`), 4 triggers, 25 variables. **Published:** version 3 "V4 site tagging + website assistant events (2026-10-07)" is live in GTM-MH5PB32L (imported from this file with Overwrite into Default Workspace, then published). After changing `gtm_build.py`, re-import the regenerated file the same way and publish a new version.
+Contents: Google tag GA4 `G-TVRF5M70ES` (with `content_group` and `traffic_type`), Google tag Ads `AW-16546427858`, Conversion Linker, one GA4 event tag (`{{Event}}`) for every event in §2 except `booking_completed`, Microsoft Clarity (Custom HTML, requires `analytics_storage`, re-fires on `consent_update`), 4 triggers, 25 variables. **Published:** version 4 "Ari teaser + AI-Native Engineering gate events (2026-12-09)" is live in GTM-MH5PB32L (imported from this file with **Merge → Overwrite conflicting** into Default Workspace: 2 modified, 2 added, 0 deleted; then published). Version 3 (2026-10-07) was the V4 rollout. After changing `gtm_build.py`, re-import the regenerated file the same way and publish a new version.
 
 1. tagmanager.google.com → container **GTM-MH5PB32L** → **Admin → Import container**.
 2. Choose the JSON file. Workspace: **New** ("V4 rollout"). Option: **Merge → Rename conflicting tags, triggers and variables**.

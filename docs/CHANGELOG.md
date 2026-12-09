@@ -12,6 +12,16 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-09 – GTM container version 4 published
+**Type:** infra
+**Files:** `tools/v4-build/gtm_build.py`, `tools/gtm-container-upcore-v4.json`, `docs/TRACKING.md`
+`gtm_build.py` had never been given `chat_tease` / `kit_gate_try` (they were hand-added to the JSON), so regenerating would have dropped them; both are now in `EVENTS`, with `kind` and `result` in `PARAMS` (new `DLV - kind`, `DLV - result`). Imported into GTM-MH5PB32L with Merge → Overwrite conflicting (2 modified, 2 added, 0 deleted) and published as version 4; the live gtm.js carries both events.
+
+## 2026-12-09 – Two rewritten guides reviewed
+**Type:** content
+**Files:** `content/learn__ai-workforce-platform.json`, `content/learn__how-ai-agents-work.json`, `tools/content/backlog.json`
+Saswata Sengupta reviewed both guides (owner confirmed); `"reviewed": false` removed, so they read "Drafted with AI assistance. Reviewed by Saswata Sengupta before publication." again. Backlog R08 and R12 are `published`.
+
 ## 2026-12-09 – Legal article: unsourced salary figure removed
 **Type:** content
 **Files:** `tools/v4-build/content/insights__legal-ai-contract-review.json`

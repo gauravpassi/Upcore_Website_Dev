@@ -1,0 +1,126 @@
+{
+ "file": "learn/ai-code-review-bottleneck.html",
+ "path": "/learn/ai-code-review-bottleneck",
+ "title": "AI Code Review Bottleneck: Capacity Math, 5 Fixes | Upcore",
+ "meta": "AI made code review the bottleneck. Work out how many senior hours your team loses to pull request review, fix it with five changes in order of effort.",
+ "robots": "",
+ "published": "2026-12-15",
+ "updated": "",
+ "date_label": "",
+ "author": "saswata-sengupta",
+ "reviewer": "",
+ "ai_assisted": true,
+ "backlog_id": "N03",
+ "sources": [
+  "https://www.faros.ai/blog/ai-software-engineering",
+  "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report",
+  "https://dora.dev/research/2025/dora-report/",
+  "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+  "https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/",
+  "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+  "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners",
+  "https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team"
+ ],
+ "kind": "guide",
+ "eyebrow": "AI-Native Engineering",
+ "h1": "AI made code review your bottleneck: <span class=\"hl\">the capacity math and five fixes</span>",
+ "lead": "Coding agents write code faster than your senior engineers can read it, so the queue has moved to review. This guide puts a number on the senior hours your team loses to pull request review. It explains why an AI reviewer alone does not clear the queue and gives five structural fixes, in order of effort.",
+ "stats": [
+  [
+   "91%",
+   "Longer pull request review time on high-AI-adoption teams (Faros AI, 2025)"
+  ],
+  [
+   "98%",
+   "More pull requests merged on those same teams (Faros AI, 2025)"
+  ],
+  [
+   "90%",
+   "Of DORA survey respondents use AI at work (Google DORA, 2025)"
+  ]
+ ],
+ "sections": [
+  [
+   "short-answer",
+   "",
+   "<div class=\"ar-call\"><p class=\"ar-call-k\">Short answer</p><p>AI coding tools made writing code cheap, so the slow step in delivery is now a senior engineer reading it. Faros AI&rsquo;s 2025 telemetry found teams with high AI adoption merged 98% more pull requests while review time rose 91%. Put a number on your own load with one formula: engineers &times; pull requests per engineer per week &times; review minutes per pull request, divided by 60. Then fix the structure, not the reviewers: smaller specs, a rulebook loaded before any code, blocking checks, risk-based approval gates and code owner routing. An AI reviewer on its own only moves the queue.</p></div>\n<p>This guide is for CTOs and engineering leaders whose senior people now spend their weeks in the review queue. It explains why the bottleneck moved, gives you the capacity math with three illustrative team sizes, shows why adding an AI reviewer is not enough on its own, and lists five structural fixes in order of effort, with what to measure once they are in place. For the line-by-line reviewer checklist, see our companion guide on <a href=\"/learn/how-to-review-ai-generated-code\">how to review AI-generated code</a>.</p>"
+  ],
+  [
+   "why-the-bottleneck-moved",
+   "Why AI moved the bottleneck from writing to reviewing",
+   "<p>Every delivery system has one step that sets its pace. For most teams that used to be writing the code. Coding agents shortened that step sharply, and the work now piles up at the next one: a person reading the change, deciding whether it is right and approving it.</p>\n<p>The published data points the same way.</p>\n<ul><li><strong>More changes arrive.</strong> GitHub&rsquo;s <a href=\"https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/\">Octoverse 2025 report</a> (October 2025) counted an average of 43.2 million pull requests merged each month in 2025, up 23% year over year.</li>\n<li><strong>Review slows down as they do.</strong> In <a href=\"https://www.faros.ai/blog/ai-software-engineering\">Faros AI&rsquo;s AI Productivity Paradox report</a> (telemetry from over 10,000 developers across 1,255 teams, analysis as of June 2025), developers on teams with high AI adoption completed 21% more tasks and merged 98% more pull requests, while pull request review time rose 91%. Average pull request size rose 154% and bugs per developer rose 9%. Faros also found no significant correlation between AI adoption and improvement at the company level. These are correlations across teams, not a controlled experiment.</li>\n<li><strong>Stability pays for the speed.</strong> Google&rsquo;s <a href=\"https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report\">2025 DORA report</a> (September 2025) reported that 90% of respondents use AI at work, and found a positive relationship between AI adoption and software delivery throughput, and a continuing negative relationship with delivery stability. DORA&rsquo;s reading is that AI speeds up development but can expose weaknesses downstream, and its report calls AI <a href=\"https://dora.dev/research/2025/dora-report/\">an amplifier of an organization&rsquo;s existing strengths and weaknesses</a>.</li></ul>\n<p>Put together: more pull requests, bigger pull requests, the same number of senior people. The queue is where the speed goes to wait.</p>\n<h3>Why it lands on your senior engineers</h3>\n<p>Review is not spread evenly. The people who know the authorization model, the data model and the history of a module are the ones asked to approve changes to it, and they are usually your most senior engineers. AI-written changes also arrive without the context a colleague would carry: the reasoning that produced them sits in a chat session, not in the pull request. So the reviewer has to rebuild the intent from the diff, which takes longer than reviewing a colleague&rsquo;s change of the same size.</p>\n<p>There is a perception problem too. In <a href=\"https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/\">METR&rsquo;s July 2025 randomized study</a> of 16 experienced open-source developers working on 246 real issues, developers took 19% longer when allowed to use AI tools, yet afterward believed AI had sped them up by 20%. METR now describes those results as out of date, because the tools have changed. The lasting lesson is that how fast a team feels is a poor guide to where its time goes. Measure the queue.</p>"
+  ],
+  [
+   "capacity-math",
+   "The capacity math: senior hours lost to review",
+   "<p>You can estimate your review load from three numbers you already know. This is the same formula our <a href=\"/#estimate\">review-cost calculator on the homepage</a> uses.</p>\n<pre><code>Review hours per week = engineers using AI coding tools\n                        &times; pull requests per engineer per week\n                        &times; minutes of senior review per pull request\n                        &divide; 60\n\nSenior engineers lost to review (FTE) = review hours per week &divide; 40\nReview hours per year                 = review hours per week &times; 52</code></pre>\n<p>The table runs it for three illustrative teams. The inputs are examples, not benchmarks; use your own from your Git platform.</p>\n<div class=\"lx-table\"><table><thead><tr><th>Illustrative team</th><th>Engineers</th><th>PRs per engineer per week</th><th>Review minutes per PR</th><th class=\"is-hi\">Review hours per week</th><th>Full-time seniors</th><th>Hours per year</th></tr></thead><tbody>\n<tr><td>Product squad</td><td>10</td><td>4</td><td>25</td><td class=\"is-hi\">16.7</td><td>0.4</td><td>867</td></tr>\n<tr><td>Mid-size engineering org (the calculator&rsquo;s default)</td><td>40</td><td>4</td><td>25</td><td class=\"is-hi\">66.7</td><td>1.7</td><td>3,467</td></tr>\n<tr><td>Large platform org</td><td>150</td><td>5</td><td>30</td><td class=\"is-hi\">375</td><td>9.4</td><td>19,500</td></tr>\n</tbody></table></div>\n<h3>What happens when AI doubles the pull requests</h3>\n<p>Now run the mid-size team again with twice the pull requests per engineer, which is roughly the direction the Faros data above points. At 8 pull requests per engineer per week and the same 25 minutes each, review rises from 66.7 to 133.3 hours a week: from 1.7 to 3.3 full-time senior engineers, or 6,933 hours a year (illustrative). And that assumes review minutes per pull request stay flat, when bigger AI-written pull requests usually take longer to read.</p>\n<h3>How much of it is routine</h3>\n<p>Not all of those hours need a senior engineer. Add one more estimate: the share of review time spent on things a machine could check (formatting, a missing test, a known-unsafe pattern, a dependency nobody approved, a change outside the ticket). If you judge that share at 40% for the mid-size team, about 26.7 of its 66.7 weekly hours are routine (illustrative). That is the first slice the fixes below take back. The rest, the judgment calls on high-risk changes, is review you want a senior person doing.</p>\n<p>To get real inputs, pull the last 90 days from your Git platform: merged pull requests per author per week, and the time from first review to approval as a rough proxy for review effort. Ask two or three senior reviewers to log their review time for a fortnight to calibrate the minutes.</p>"
+  ],
+  [
+   "ai-reviewer-alone",
+   "Why an AI reviewer alone only moves the queue",
+   "<p>The obvious answer to too much review is to have AI do the review. An AI reviewer is worth having as a first reader: it is fast, it does not get tired, and it catches readability problems and some obvious bugs. But adding one to an unchanged process rarely shrinks the senior queue, for four reasons.</p>\n<ol class=\"lx-checks\">\n<li><p><strong>It does not remove the approval.</strong> Your branch rules still require a person to approve, and the person who has to approve a change to the payments module is still the payments owner. The AI&rsquo;s comments become more input for that person to read.</p></li>\n<li><p><strong>It reviews against the diff, not the intent.</strong> The questions that take senior time are &ldquo;is this what we asked for?&rdquo; and &ldquo;is this safe in our system?&rdquo;. Both depend on a spec and an authorization model the reviewer model usually cannot see.</p></li>\n<li><p><strong>It adds noise as well as signal.</strong> A reviewer that leaves ten comments, two of them useful, still costs someone the time to read all ten and dismiss eight.</p></li>\n<li><p><strong>It leaves the input unchanged.</strong> If pull requests stay large, vague and unscoped, the queue fills at the same rate. In the language of the theory of constraints, speeding up a step that is not the constraint just moves work to the constraint faster.</p></li>\n</ol>\n<p>Our guide on <a href=\"/learn/how-to-review-ai-generated-code\">reviewing AI-generated code</a> covers where an AI reviewer fits in the checks before a person reads. The fixes below shrink what reaches the person in the first place.</p>"
+  ],
+  [
+   "five-fixes",
+   "Five structural fixes, in order of effort",
+   "<p>These are ordered from least to most effort to set up. Each one takes load off senior reviewers without asking them to read faster.</p>\n<div class=\"lx-steps\">\n<div class=\"lx-step\"><p class=\"lx-step-t\">1. Small specs, small pull requests</p><p>Cap the size of a change. One ticket, one behavior, one pull request, with written acceptance criteria the agent works from. A short spec lets the reviewer compare the diff against intent instead of reconstructing it, and a small diff gets read instead of skimmed. Set a soft limit on changed lines and make anything over it explain why. Effort: a team agreement and a template, this week.</p></div>\n<div class=\"lx-step\"><p class=\"lx-step-t\">2. A rulebook loaded before any code</p><p>Most comments a senior reviewer writes on AI code are conventions: the wrong HTTP client, logic in the wrong layer, a helper that already exists. Write those down once, in the instructions file your coding agents load at the start of every session (a <code>CLAUDE.md</code>, <code>AGENTS.md</code> or your tool&rsquo;s equivalent), so the agent follows them before it writes a line. Every rule there is a review comment nobody has to write again. Effort: a few days with your senior engineers.</p></div>\n<div class=\"lx-step\"><p class=\"lx-step-t\">3. Blocking checks before a person looks</p><p>Turn the routine share of review into required status checks: build, types, tests with a floor on changed-line coverage, static security analysis, secret scanning, a dependency check on lockfile changes and architecture rules. On GitHub, once status checks are required by a ruleset, all of them must pass before anyone can merge (<a href=\"https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets\">GitHub Docs</a>). Ask for a human review only after they are green. Effort: one to three weeks, depending on what you already run.</p></div>\n<div class=\"lx-step\"><p class=\"lx-step-t\">4. Human approval gates by risk</p><p>Stop sending every change to a senior person. Tier changes by what they touch: documentation and isolated UI need one reviewer who knows the area; authentication, payments, personal data, migrations and infrastructure need the owner and a second person. Put a person before the build as well as after it, approving the scope and the task list, so the wrong change is caught before it exists. Effort: a policy plus rules to enforce it, two to four weeks.</p></div>\n<div class=\"lx-step\"><p class=\"lx-step-t\">5. Code owners with load-balanced rotation</p><p>Route each change to the right people automatically and spread the load across them. A <code>CODEOWNERS</code> file maps paths to owners, and owners are requested for review automatically when a pull request touches their code (<a href=\"https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners\">GitHub Docs</a>). Assign teams rather than individuals as owners, then turn on team auto assignment: GitHub&rsquo;s load balance option weighs each member&rsquo;s outstanding reviews and aims for an equal number of reviews per member over 30 days (<a href=\"https://docs.github.com/en/organizations/organizing-members-into-teams/managing-code-review-settings-for-your-team\">GitHub Docs</a>). For your high-risk paths, a ruleset can require the code owner&rsquo;s approval before merge. Effort: a CODEOWNERS file is a day; growing a second reviewer for every critical area takes a quarter.</p></div>\n</div>\n<p>Fixes 1 to 3 cut the volume and routine share of review. Fixes 4 and 5 make sure the senior hours that remain go to the changes that need them. The order matters: tiering and rotation on top of large, unscoped pull requests just spreads an unreadable queue across more people.</p>\n<p>This is the process <a href=\"/ai-native-engineering\">Upcore&rsquo;s AI-native engineering</a> runs on: the Upcore AI Engineering Kit loads your rulebook before any code, and a person approves at four gates, including the scope and tasks before anything is built and a code scan before final sign-off, with every decision logged. Our <a href=\"/compare/ai-native-engineering-vs-ai-coding-tools\">comparison of AI-native engineering and AI coding tools</a> explains where the tools stop and the process starts.</p>"
+  ],
+  [
+   "what-to-measure",
+   "What to measure after the fix",
+   "<p>Measure the queue before you change anything, then again four to six weeks after each fix. Self-reported speed is not enough on its own; the METR study above is the reason.</p>\n<div class=\"lx-table\"><table><thead><tr><th>Measure</th><th>Where to get it</th><th class=\"is-hi\">What good looks like</th></tr></thead><tbody>\n<tr><td>Senior review hours per week</td><td>The formula above, recalibrated with a two-week time log</td><td class=\"is-hi\">Falling while merged changes hold or rise</td></tr>\n<tr><td>Time to first review</td><td>Pull request opened to first review event, from your Git platform</td><td class=\"is-hi\">Falling, and consistent across reviewers</td></tr>\n<tr><td>Median pull request size</td><td>Lines changed per merged pull request</td><td class=\"is-hi\">Falling after fix 1</td></tr>\n<tr><td>Review rounds per pull request</td><td>Count of &ldquo;changes requested&rdquo; reviews before approval</td><td class=\"is-hi\">Falling after fixes 2 and 3</td></tr>\n<tr><td>Share of pull requests by risk tier</td><td>A tier label from your pull request template</td><td class=\"is-hi\">Most changes in the low and medium tiers, and stable</td></tr>\n<tr><td>Change failure rate</td><td>Deployments that cause an incident or rollback (a DORA metric)</td><td class=\"is-hi\">Flat or falling while throughput rises</td></tr>\n<tr><td>Reviews per senior engineer</td><td>Review requests per person per week</td><td class=\"is-hi\">Spread across a team, not concentrated in one or two people</td></tr>\n</tbody></table></div>\n<p>Watch change failure rate alongside the speed numbers. A queue that drains because people approve faster without the checks in place is the instability DORA warns about, not a fix.</p>\n<p>If you would rather check these numbers with someone, start with the <a href=\"/#estimate\">homepage calculator</a> and bring the result to a call. A pilot of <a href=\"/ai-native-engineering\">AI-native engineering</a> measures time per feature, human minutes at the gates and issues caught before merge against that baseline.</p>"
+  ]
+ ],
+ "faq": [
+  [
+   "Why does AI-generated code take longer to review?",
+   "<p>The reasoning behind it is missing from the pull request. A colleague can explain why they made a choice; an agent&rsquo;s reasoning sits in a session nobody kept. AI-written pull requests also tend to be larger. The reviewer has to rebuild the intent from the diff and check context the model never had, such as your authorization rules and edge cases.</p>"
+  ],
+  [
+   "Should we stop requiring human review to clear the queue?",
+   "<p>Not for anything that matters. Removing approval trades a visible queue for invisible risk, and DORA&rsquo;s 2025 research links AI adoption to lower delivery stability. Reduce what needs a senior person instead: let blocking checks clear the routine issues, tier changes by risk, and keep two-person approval for authentication, payments, personal data and migrations.</p>"
+  ],
+  [
+   "How many pull requests should one senior engineer review a week?",
+   "<p>There is no reliable industry benchmark, and the right number depends on pull request size and risk. Track it rather than guess: count reviews per person per week and the hours behind them. If one or two people carry most of the load, that concentration is the problem to fix before any absolute number.</p>"
+  ],
+  [
+   "Does pair programming with AI remove the need for review?",
+   "<p>No. A developer steering an agent in real time reviews as they go, which helps, but they are reviewing their own work with the same blind spots the session had. Treat it like any self-review: the change still needs checks and, above the low-risk tier, a second person who did not write it.</p>"
+  ],
+  [
+   "Which fix gives the fastest relief?",
+   "<p>Usually small pull requests, because it costs nothing to start and every other fix works better on small changes. Blocking checks give the biggest lasting cut in routine review, but take longer to set up. Measure your baseline first so you can tell which change actually moved the numbers.</p>"
+  ]
+ ],
+ "related": [
+  [
+   "/learn/how-to-review-ai-generated-code",
+   "Guide",
+   "How to review AI-generated code",
+   "How AI-written pull requests fail, what to automate first and a copy-paste checklist per risk tier."
+  ],
+  [
+   "/learn/what-is-ai-native-engineering",
+   "Guide",
+   "What is AI-native engineering?",
+   "How it differs from AI-assisted coding, the building blocks of a governed delivery process and how to start."
+  ],
+  [
+   "/compare/ai-native-engineering-vs-ai-coding-tools",
+   "Comparison",
+   "AI-native engineering vs AI coding tools",
+   "What Copilot, Cursor and Claude Code do well, where they stop and when you need a delivery process around them."
+  ],
+  [
+   "/ai-native-engineering",
+   "Service",
+   "AI-Native Engineering",
+   "Run on the Upcore AI Engineering Kit: a rulebook before any code, four human gates and a record of every decision."
+  ]
+ ],
+ "aside": [
+  "AI-Native Engineering",
+  "/ai-native-engineering"
+ ]
+}

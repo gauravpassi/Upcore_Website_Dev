@@ -273,7 +273,7 @@
     {
       "id": "N03",
       "type": "new",
-      "status": "queued",
+      "status": "drafting",
       "queue": 4,
       "week": 2,
       "score": 20,

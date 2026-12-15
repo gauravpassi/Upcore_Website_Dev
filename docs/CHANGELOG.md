@@ -12,6 +12,11 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-15 – Articles: Risk-based code review (N01) and AI code review bottleneck (N03)
+**Type:** content
+**Files:** `tools/v4-build/content/learn__risk-based-merge-ai-pull-requests.json`, `tools/v4-build/content/learn__ai-code-review-bottleneck.json`, `tools/v4-build/content/learn__how-to-review-ai-generated-code.json`, `tools/v4-build/reading.py`
+Two learn guides: "risk-based code review" (a risk score rubric, merge limits, GitHub/GitLab settings, a decision log) and "code review bottleneck AI" (review-capacity math matching the homepage calculator, why an AI reviewer alone moves the queue, five fixes). Drafted by the content pipeline and published on Saswata's go-ahead in chat without a line-by-line review, so both carry `"reviewed": false`. N01's platform claims re-checked today (Copilot approvals now generally available). N01, N02 and N03 link to each other; both are on Further reading lists (home, /ai-native-engineering).
+
 ## 2026-12-15 – Content pipeline: 4 new + 1 refresh a week, auto-publish with gates
 **Type:** decision | content
 **Files:** `tools/content/WRITER.md`, `tools/content/PUBLISH.md`, `tools/content/README.md`, `tools/content/backlog.json` (cadence)

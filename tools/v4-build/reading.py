@@ -77,8 +77,8 @@ ARTICLES = {
 
 FURTHER_READING = {
     # Homepage: the AI-native engineering cluster, plus the CTO/CIO governance checklist
-    'home': ['/learn/what-is-ai-native-engineering', '/learn/how-to-review-ai-generated-code',
-             '/compare/ai-native-engineering-vs-ai-coding-tools', '/compare/upcore-vs-building-in-house'],
+    'home': ['/learn/what-is-ai-native-engineering', '/learn/ai-code-review-bottleneck',
+             '/learn/how-to-review-ai-generated-code', '/compare/ai-native-engineering-vs-ai-coding-tools'],
     # Services
     'aine': ['/learn/what-is-ai-native-engineering', '/learn/how-to-review-ai-generated-code',
              '/compare/ai-native-engineering-vs-ai-coding-tools', '/compare/upcore-vs-building-in-house'],

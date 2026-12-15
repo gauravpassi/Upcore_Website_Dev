@@ -6,14 +6,18 @@
     "research/02-competitors-and-keywords.md"
   ],
   "cadence": {
-    "new_per_week": 2,
+    "new_per_week": 4,
     "refresh_per_week": 1,
-    "max_publishes_per_week": 3,
+    "max_publishes_per_week": 5,
     "write_days": [
+      "Mon",
       "Tue",
-      "Thu"
+      "Thu",
+      "Fri"
     ],
-    "refresh_day": "Wed"
+    "refresh_day": "Wed",
+    "auto_publish": true,
+    "auto_publish_since": "2026-12-15"
   },
   "authors": {
     "A": {

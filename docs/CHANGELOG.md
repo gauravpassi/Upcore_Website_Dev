@@ -12,6 +12,11 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-15 – Content pipeline: 4 new + 1 refresh a week, auto-publish with gates
+**Type:** decision | content
+**Files:** `tools/content/WRITER.md`, `tools/content/PUBLISH.md`, `tools/content/README.md`, `tools/content/backlog.json` (cadence)
+Owner decision (Saswata, in chat): scheduled runs now write 4 new articles (Mon, Tue, Thu, Fri) and 1 refresh (Wed) and publish them without waiting for approval. The writer adds a 14-day trend check, an SEO and AI Overviews layer (WRITER §4a) and two humanize passes (§4b), and publishes only when every gate in WRITER §8 passes, else it holds the article for a person. Auto-published pages carry `"reviewed": false` ("Drafted with AI assistance.", no review claim). Never ships anyone else's unreleased commits.
+
 ## 2026-12-09 – Mobile speed pass: four pages to 98+
 **Type:** perf | decision
 **Files:** `tools/v4-build/chrome.py`, `css/upcore-v4.css`, `js/upcore-v4.js`, `tools/v4-build/build_aine.py`, `lp/lead-magnet-engine.js` (v22), `lp/governance-index.html`, `lp/ai-maturity-index.html`, `docs/TRACKING.md`, `docs/FEATURES.md`, `docs/ARCHITECTURE.md`

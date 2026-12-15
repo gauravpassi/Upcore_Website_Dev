@@ -20,12 +20,12 @@
 <meta property="og:url" content="https://www.upcoretech.com/learn/risk-based-merge-ai-pull-requests" />
 <meta property="og:title" content="Risk-Based Code Review: When AI PRs Can Auto-Merge | Upcore" />
 <meta property="og:description" content="Risk-based code review for AI-written pull requests: a scoring rubric, merge limits you loosen on evidence, GitHub and GitLab settings and a decision log." />
-<meta property="og:image" content="https://www.upcoretech.com/images/og/upcore-v4.png" />
+<meta property="og:image" content="https://www.upcoretech.com/images/og/pages/learn__risk-based-merge-ai-pull-requests.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Upcore: AI-native engineering, governed from spec to production." />
+<meta property="og:image:alt" content="Risk-Based Code Review: When AI PRs Can Auto-Merge | Upcore" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://www.upcoretech.com/images/og/upcore-v4.png" />
+<meta name="twitter:image" content="https://www.upcoretech.com/images/og/pages/learn__risk-based-merge-ai-pull-requests.jpg" />
 <meta name="theme-color" content="#FFFFFF" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -142,7 +142,7 @@
 <li><strong>Wide bypass lists.</strong> Every admin who can bypass the ruleset is a route around the policy that leaves no trace in the score.</li>
 <li><strong>Splitting work to stay under the limit.</strong> Three small changes to the same contract in an hour carry the risk of one large one. Score related pull requests together, or count recent changes to the same paths.</li>
 <li><strong>No way back.</strong> Auto-merged changes should ship behind the same feature flags and rollback paths as everything else. A merge limit assumes a mistake can be undone quickly.</li></ul></section><section class="ar-sec" id="ai-native-delivery" aria-labelledby="ai-native-delivery-h"><h2 id="ai-native-delivery-h" class="ar-h2">Where this fits in an AI-native delivery process</h2><p>Risk-scored merging is one stage of a larger process, and it works best when the stages before it are in place. A score is only as good as the rules it measures deviations from, which is why <a href="/learn/what-is-ai-native-engineering">AI-native engineering</a> starts with written specs and architecture rules a machine can check.</p>
-<p>In the nine-stage pipeline <a href="/ai-native-engineering">Upcore installs</a>, this is stage 6, risk-scored merge: every change gets a risk score based on how far it departs from your rules, low-risk changes merge on their own, and anything over your limit goes to a named approver. You set the limits. They start strict and loosen only as the pipeline proves itself on your own work, and every decision is recorded on the dashboard. An embedded Claude Certified Architect tunes the merge limits you set and reviews high-risk deviations. <a href="/ai-native-engineering#pipeline">See all nine stages</a>.</p>
+<p>Upcore&rsquo;s own delivery process sits at the strict end of this scale. In <a href="/ai-native-engineering">AI-native engineering with the Upcore AI Engineering Kit</a>, nothing merges on its own: every feature passes four human gates that open only with the word &ldquo;approved&rdquo;, checks run on every edit and block on errors, and your developer decides the release. A rubric like the one above still helps there, because it tells each reviewer where to look hardest. <a href="/ai-native-engineering#pipeline">See the 11 steps</a>.</p>
 <p>If you would rather build it yourself, the rubric and settings above are a sound place to start, and <a href="/compare/upcore-vs-building-in-house">building in-house versus bringing in Upcore</a> sets out when each makes sense. Either way, begin as we begin a pilot: one team, one service, measured against your current process.</p></section></article>
 </div></section>
 <section class="h-sec" aria-labelledby="faq-h"><div class="wrap h-faq">

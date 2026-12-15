@@ -12,6 +12,16 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-15 – Risk-based merge guide: old pipeline claim corrected before going live
+**Type:** content | fix
+**Files:** `tools/v4-build/content/learn__risk-based-merge-ai-pull-requests.json`, `images/og/pages/learn__*.jpg`
+N01 was drafted on 2026-10-28, before the AI Engineering Kit, and the pipeline auto-published it today with a paragraph claiming Upcore installs a "nine-stage pipeline" whose stage 6 merges low-risk changes on their own, with a dashboard and an embedded architect tuning merge limits. The paragraph now states the kit's facts: nothing merges on its own, four human gates that open only with "approved", checks on every edit, the developer decides the release, linking to the 11 steps. Both new guides got social cards. Pipeline note: Vercel blocks Git deploys not authored by gauravpassi, so auto-published articles reach the live site only with a CLI deploy; check new articles for pre-kit claims before deploying.
+
+## 2026-12-15 – Quiz pages: no layout shift from the kept hero
+**Type:** fix
+**Files:** `lp/lead-magnet-engine.js` (v23), `lp/governance-index.html`, `lp/ai-maturity-index.html`
+After the speed pass the quiz pages' LCP dropped from 2.8 s to 1.9 s, but the kept guarantee line moved when the engine's taller button row replaced the static one (CLS 0.159, mobile 92). The static row now has the same two items as the engine's, and the engine keeps only the eyebrow, headline and subhead (nothing below the button row), so CLS is 0.
+
 ## 2026-12-15 – Articles: Risk-based code review (N01) and AI code review bottleneck (N03)
 **Type:** content
 **Files:** `tools/v4-build/content/learn__risk-based-merge-ai-pull-requests.json`, `tools/v4-build/content/learn__ai-code-review-bottleneck.json`, `tools/v4-build/content/learn__how-to-review-ai-generated-code.json`, `tools/v4-build/reading.py`

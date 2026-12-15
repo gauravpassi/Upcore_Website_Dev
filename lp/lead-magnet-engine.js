@@ -1191,12 +1191,13 @@
     this._observeReveals();
   };
 
-  // Merge a freshly built hero into the static one: the static eyebrow, headline, subhead and guarantee line stay in
+  // Merge a freshly built hero into the static one: the static eyebrow, headline and subhead stay in
   // place when their text matches the config (they are never removed and re-added, so they are painted once), every
   // other built part is inserted in order around them, and static-only parts (the reload button, noscript) go.
   LeadMagnetEngine.prototype._hydrateHero = function (stat, wrap) {
     var keep = [];
-    ['lm-eyebrow', 'lm-h1', 'lm-sub', 'lm-guarantee-line'].forEach(function (k) {
+    // Only parts above the button row are kept: a kept element below it would move if the row's height changed.
+    ['lm-eyebrow', 'lm-h1', 'lm-sub'].forEach(function (k) {
       var o = stat.querySelector(':scope > .' + k), n = wrap.querySelector(':scope > .' + k);
       if (o && n && o.textContent.replace(/\s+/g, ' ').trim() === n.textContent.replace(/\s+/g, ' ').trim()) keep.push([o, n]);
     });

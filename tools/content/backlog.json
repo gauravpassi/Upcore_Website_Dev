@@ -273,7 +273,7 @@
     {
       "id": "N03",
       "type": "new",
-      "status": "drafting",
+      "status": "in_review",
       "queue": 4,
       "week": 2,
       "score": 20,
@@ -327,7 +327,10 @@
       "review_every_days": 180,
       "cta": "booking",
       "refresh_actions": [],
-      "notes": "Strategy #3 (5x4). Leader-level; the reviewer how-to stays in N02. The competitor report also suggests a standalone, indexable \"AI code review cost calculator\" page: that is a tool page outside this writing pipeline, so link to the homepage calculator until it exists."
+      "notes": "Strategy #3 (5x4). Leader-level; the reviewer how-to stays in N02. The competitor report also suggests a standalone, indexable \"AI code review cost calculator\" page: that is a tool page outside this writing pipeline, so link to the homepage calculator until it exists.",
+      "branch": "content/ai-code-review-bottleneck",
+      "preview": "https://upcore-website-7h3kqs3fp-gauravpassis-projects.vercel.app/learn/ai-code-review-bottleneck",
+      "drafted": "2026-12-15"
     },
     {
       "id": "R02",

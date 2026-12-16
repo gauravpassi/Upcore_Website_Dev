@@ -140,7 +140,7 @@
     {
       "id": "R01",
       "type": "refresh",
-      "status": "queued",
+      "status": "in_review",
       "queue": 2,
       "week": 1,
       "score": 20,
@@ -206,7 +206,10 @@
         "Add the stage-by-stage framework table (stage, input, check, owner, evidence)",
         "Link down to every cluster A spoke as it ships: N01, N02 (published, link still to add), N03, N08, N09, then N13, N18, N19, N26, N40, N46"
       ],
-      "notes": "Strategy R1, week 1, alongside site-wide fixes G1 (Person author plus reviewedBy) and G2 (real Published and Updated dates), which are generator changes in article.py done by a person, not by the writer. This page is Python-defined in tools/v4-build/build_guide.py, not a content JSON: the writer edits that builder, or a person first migrates it to tools/v4-build/content/learn__what-is-ai-native-engineering.json. Score 5x4=20 is an estimate; the strategy does not score refreshes. 2026-12-04: first pass done by hand in tools/v4-build/build_guide.py (byline, dates, DORA, kit wording; see refresh_actions). Status stays queued for the expansion."
+      "notes": "Strategy R1, week 1, alongside site-wide fixes G1 (Person author plus reviewedBy) and G2 (real Published and Updated dates), which are generator changes in article.py done by a person, not by the writer. This page is Python-defined in tools/v4-build/build_guide.py, not a content JSON: the writer edits that builder, or a person first migrates it to tools/v4-build/content/learn__what-is-ai-native-engineering.json. Score 5x4=20 is an estimate; the strategy does not score refreshes. 2026-12-04: first pass done by hand in tools/v4-build/build_guide.py (byline, dates, DORA, kit wording; see refresh_actions). Status stays queued for the expansion.",
+      "branch": "content/what-is-ai-native-engineering",
+      "preview": "https://upcore-website-4lma7ls29-gauravpassis-projects.vercel.app/learn/what-is-ai-native-engineering",
+      "drafted": "2026-12-16"
     },
     {
       "id": "N02",

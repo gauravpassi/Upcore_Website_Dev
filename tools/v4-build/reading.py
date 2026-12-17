@@ -36,6 +36,8 @@ ARTICLES = {
     '/learn/risk-based-merge-ai-pull-requests': ['Guide', 'Risk-based code review for AI pull requests',
         'A scoring rubric, merge limits you loosen on evidence, GitHub and GitLab settings, and a decision log.'],
     # Governance
+    '/learn/ai-coding-tools-cost-per-developer': ['Guide', 'AI coding tools cost per developer',
+        'Vendor prices, a cost model that includes review time and eight controls for the token bill.'],
     '/learn/ai-data-governance': ['Guide', 'AI Data Governance: Enterprise Checklist',
         'Data residency, access controls, audit logging and incident response, plus the questions every AI vendor must answer.'],
     '/learn/hipaa-compliant-ai': ['Guide', 'HIPAA-Compliant AI Agents for Healthcare',
@@ -84,7 +86,7 @@ FURTHER_READING = {
     # Services
     'aine': ['/learn/what-is-ai-native-engineering', '/learn/how-to-review-ai-generated-code',
              '/learn/risk-based-merge-ai-pull-requests', '/compare/ai-native-engineering-vs-ai-coding-tools'],
-    'gov': ['/learn/ai-data-governance', '/learn/hipaa-compliant-ai', '/learn/how-to-review-ai-generated-code',
+    'gov': ['/learn/ai-data-governance', '/learn/ai-coding-tools-cost-per-developer', '/learn/how-to-review-ai-generated-code',
             '/insights/human-in-the-loop'],
     'bpa': ['/learn/ai-workforce-platform', '/insights/choosing-first-ai-agent', '/insights/human-in-the-loop',
             '/learn/how-ai-agents-work'],

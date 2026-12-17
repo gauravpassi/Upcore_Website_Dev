@@ -478,7 +478,7 @@
     {
       "id": "N04",
       "type": "new",
-      "status": "queued",
+      "status": "drafting",
       "queue": 7,
       "week": 3,
       "score": 20,

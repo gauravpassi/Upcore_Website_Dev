@@ -478,7 +478,8 @@
     {
       "id": "N04",
       "type": "new",
-      "status": "in_review",
+      "status": "published",
+      "published": "2026-12-17",
       "branch": "content/ai-coding-tools-cost-per-developer",
       "preview": "https://upcore-website-opzdhjw0l-gauravpassis-projects.vercel.app",
       "drafted": "2026-12-17",

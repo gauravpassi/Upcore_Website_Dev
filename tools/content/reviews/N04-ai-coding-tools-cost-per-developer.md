@@ -1,6 +1,6 @@
 # N04: AI coding tools cost per developer (cluster B)
 
-**Status: HELD for review (not published).**
+**Status: published 2026-12-17 on a person's `approve N04` in chat.** It was first held for this reason:
 - **Gate 7 failed:** `deploy.py production` lists `0a89523` (quiz layout-shift fix and a correction in the risk-based merge guide), which is not an `[automated]` pipeline commit. Gates 1-6 and 8 passed.
 - **Evidence it is already live:** on 2026-12-17 the live copies of `lp/lead-magnet-engine.js`, both quiz landing pages and both 15 December guides were byte-identical (ignoring line endings) to that commit. It looks deployed by hand without an entry in `deploys.log`. The run did not override the gate on that basis. A person can clear it.
 

@@ -12,6 +12,11 @@ What changed and why (1–3 sentences). Anything future-Claude should know.
 
 ---
 
+## 2026-12-17 – Published: AI coding tools cost per developer
+**Type:** content
+**Files:** `tools/v4-build/content/learn__ai-coding-tools-cost-per-developer.json`
+New guide targeting "AI coding tools cost per developer" (backlog N04). Approved for publishing in chat on 2026-12-17; drafted with AI assistance and marked `reviewed: false`. Vendor prices are dated December 2026 and need a re-check within 90 days.
+
 ## 2026-12-15 – Risk-based merge guide: old pipeline claim corrected before going live
 **Type:** content | fix
 **Files:** `tools/v4-build/content/learn__risk-based-merge-ai-pull-requests.json`, `images/og/pages/learn__*.jpg`
